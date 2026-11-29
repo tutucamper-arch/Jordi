@@ -183,18 +183,24 @@ header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgrou
 @media (max-width:880px){.how{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.how{grid-template-columns:1fr}}
 
-/* Bases */
-.bases{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.base{position:relative;border-radius:10px;overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end;isolation:isolate;text-decoration:none}
-.base img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
-.base:hover img{transform:scale(1.04)}
-.base::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.15) 60%)}
+/* Rutas */
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.routes > *{min-width:0}
+.route-hero{position:relative;border-radius:10px;overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end;isolation:isolate;text-decoration:none}
+.route-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.route-hero:hover img{transform:scale(1.04)}
+.route-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.15) 60%)}
 .base-txt{padding:32px;display:grid;gap:12px}
 .base-txt p{color:#E5E3DE;max-width:46ch}
-.places{display:flex;flex-wrap:wrap;gap:8px}
-.places span{font-size:.8rem;font-weight:700;border:1px solid rgba(255,255,255,.5);padding:4px 10px;border-radius:999px}
 .base-link{font-weight:800;color:var(--amber)}
-@media (max-width:760px){.bases{grid-template-columns:1fr}.base{min-height:380px}}
+.dest{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dest a{display:grid;gap:4px;height:100%;padding:20px;border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:border-color .15s,background .15s}
+.dest a:hover{border-color:var(--ink);background:var(--sand)}
+.dest b{font:800 1.08rem var(--display);font-stretch:108%}
+.dest span{color:var(--muted);font-size:.92rem}
+.dest small{font-weight:800;color:var(--aqua-ink);font-variant-numeric:tabular-nums;margin-top:6px}
+@media (max-width:880px){.routes{grid-template-columns:1fr}.route-hero{min-height:360px}}
+@media (max-width:440px){.dest{grid-template-columns:1fr}}
 
 /* Tarifas */
 .table-box{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -280,7 +286,7 @@ body.show-notes .note{display:block}
     <ul class="menu">
       <li><a href="#campers">Campers</a></li>
       <li><a href="#ruta">Ruta gratis</a></li>
-      <li><a href="#bases">Málaga · Barcelona</a></li>
+      <li><a href="#rutas">Rutas desde Málaga</a></li>
       <li><a href="#tarifas">Tarifas</a></li>
       <li><a href="#opiniones">Opiniones</a></li>
       <li><a href="#faq">Preguntas</a></li>
@@ -298,10 +304,10 @@ body.show-notes .note{display:block}
   <div class="hero-bg"><img src="img/hero.webp" alt="Viajero mirando el mar desde la puerta abierta de una camper TutuCamper, con la taza de la marca junto a la cocina" fetchpriority="high"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="note"><b>Por qué así</b>Foto real a pantalla completa: vende la experiencia, no la furgoneta. El H1 lleva la búsqueda clave para Google. Precio y nota de Google en el primer pantallazo, porque son lo primero que busca alguien que compara.</p>
-      <span class="kicker">Alquiler de campers</span>
-      <h1>Alquiler de campers en <em>Málaga</em> y <em>Barcelona</em></h1>
-      <p class="lead">Despierta cada día frente a un paisaje distinto. Campers equipadas con cocina, ducha y nevera, y una ruta hecha a tu medida, gratis.</p>
+      <p class="note"><b>Por qué así · SEO</b>Foto real a pantalla completa: vende la experiencia, no la furgoneta. Toda la portada apunta a una sola búsqueda principal: "alquiler de campers en Málaga" (en el H1, el título SEO y la meta descripción), y de apoyo "Costa del Sol" y "Andalucía". Título SEO propuesto: <i>Alquiler de Campers en Málaga desde 80 €/día | TutuCamper</i>. Precio y nota de Google en el primer pantallazo.</p>
+      <span class="kicker">Costa del Sol · Andalucía</span>
+      <h1>Alquiler de campers en <em>Málaga</em></h1>
+      <p class="lead">Recorre la Costa del Sol y Andalucía a tu ritmo. Campers equipadas con cocina, ducha y nevera, recogida en Málaga y una ruta hecha a tu medida, gratis.</p>
       <div class="proof">
         <div class="g-badge"><span class="g" aria-hidden="true">G</span><span><span class="stars" aria-hidden="true">★★★★★</span><br>Excelente · 30 reseñas en Google</span></div>
         <div class="price-tag"><span>desde</span><b>80 €</b><span>/día</span></div>
@@ -317,10 +323,10 @@ body.show-notes .note{display:block}
 <div class="booker-wrap" id="reservar">
   <div class="wrap">
     <form class="booker" id="booker" novalidate>
-      <h2>Busca tu camper <span>Disponibilidad en tiempo real</span></h2>
+      <h2>Busca tu camper <span>Recogida en Málaga · Disponibilidad en tiempo real</span></h2>
       <div class="field">
-        <label for="b-base">Recogida</label>
-        <select id="b-base"><option>Málaga</option><option>Manresa (Barcelona)</option></select>
+        <label for="b-van">Camper</label>
+        <select id="b-van"><option>Todas</option><option>Miami · 2 plazas</option><option>Capri · 2 plazas</option><option>Ginevra · 4 plazas</option></select>
       </div>
       <div class="field">
         <label for="b-from">Salida</label>
@@ -357,7 +363,7 @@ body.show-notes .note{display:block}
         <span class="kicker">Nuestras campers</span>
         <h2>Elige la camper para tu viaje</h2>
       </div>
-      <p class="lead" style="max-width:420px">Todas incluyen 150 km al día acumulables, kit de cocina, mesa y sillas exteriores.</p>
+      <p class="lead" style="max-width:420px">Las tres se recogen en Málaga. Todas incluyen 150 km al día acumulables, kit de cocina, mesa y sillas exteriores.</p>
     </div>
     <div class="vans">
       <article class="van">
@@ -394,7 +400,7 @@ body.show-notes .note{display:block}
 <section class="band black" id="ruta">
   <div class="wrap split">
     <div class="photo-stack">
-      <img class="main" src="img/costa-brava.webp" alt="Vista de una bahía de la Costa Brava entre pinos" loading="lazy">
+      <img class="main" src="img/costa-brava.webp" alt="Cala mediterránea entre pinos" loading="lazy">
       <img class="float" src="img/interior-capri.webp" alt="Cama de la camper con ventana abierta al mar" loading="lazy">
     </div>
     <div class="sec-head" style="margin:0">
@@ -485,34 +491,34 @@ body.show-notes .note{display:block}
   </div>
 </section>
 
-<section class="band" id="bases">
+<section class="band" id="rutas">
   <div class="wrap">
-    <p class="note"><b>Por qué así</b>Un bloque por ciudad para posicionar en Google en las dos zonas. Cada uno enlaza a su landing propia ("alquiler camper Málaga" y "alquiler camper Barcelona").</p>
-    <div class="sec-head">
-      <span class="kicker">Dónde recogerla</span>
-      <h2>Dos puntos de salida, dos formas de viajar</h2>
+    <p class="note"><b>Por qué así · SEO</b>Cada destino enlazará a su propia landing ("alquiler camper Marbella", "ruta en camper por Granada"…). Así captamos a quien busca un destino concreto y lo traemos a Málaga a reservar. La portada reparte autoridad a esas páginas.</p>
+    <div class="sec-row">
+      <div class="sec-head">
+        <span class="kicker">Rutas desde Málaga</span>
+        <h2>Málaga es el mejor punto de partida del sur</h2>
+      </div>
+      <p class="lead" style="max-width:440px">Playa, montaña y pueblos blancos a menos de dos horas. Te preparamos la ruta gratis según los días que tengas.</p>
     </div>
-    <div class="bases">
-      <a class="base" href="#reservar">
-        <img src="img/malaga-playa.webp" alt="Camper TutuCamper junto a la playa" loading="lazy">
+    <div class="routes">
+      <a class="route-hero" href="#ruta">
+        <img src="img/malaga-playa.webp" alt="Camper TutuCamper aparcada junto a la playa" loading="lazy">
         <div class="base-txt">
-          <span class="kicker" style="color:var(--aqua)">Base sur</span>
-          <h3 style="font-size:2rem">Alquiler de campers en Málaga</h3>
-          <p>Costa, pueblos blancos y montaña. El punto de partida perfecto para recorrer Andalucía a tu ritmo.</p>
-          <div class="places"><span>Costa del Sol</span><span>Caminito del Rey</span><span>Granada</span><span>Cabo de Gata</span></div>
-          <span class="base-link">Ver campers en Málaga →</span>
+          <span class="kicker" style="color:var(--aqua)">Recogida en Málaga</span>
+          <h3 style="font-size:2rem">Costa del Sol en camper</h3>
+          <p>De Nerja a Estepona: calas, chiringuitos y atardeceres frente al mar, con la camper como casa.</p>
+          <span class="base-link">Ver ruta por la Costa del Sol →</span>
         </div>
       </a>
-      <a class="base" href="#reservar">
-        <img src="img/ruta-alpes.webp" alt="Lago de montaña rodeado de picos" loading="lazy">
-        <div class="base-txt">
-          <span class="kicker" style="color:var(--aqua)">Base norte</span>
-          <h3 style="font-size:2rem">Alquiler de campers en Barcelona</h3>
-          <p>Recogida en Manresa, a una hora de Barcelona. Salida directa al Pirineo, la Costa Brava y Europa.</p>
-          <div class="places"><span>Pirineo</span><span>Costa Brava</span><span>Montserrat</span><span>Alpes</span></div>
-          <span class="base-link">Ver campers en Barcelona →</span>
-        </div>
-      </a>
+      <ul class="dest">
+        <li><a href="#ruta"><b>Nerja y Frigiliana</b><span>Calas y pueblo blanco</span><small>≈ 55 km</small></a></li>
+        <li><a href="#ruta"><b>Marbella y Estepona</b><span>Costa del Sol occidental</span><small>≈ 60 km</small></a></li>
+        <li><a href="#ruta"><b>Caminito del Rey</b><span>Desfiladero y embalses</span><small>≈ 60 km</small></a></li>
+        <li><a href="#ruta"><b>Ronda y pueblos blancos</b><span>Serranía de Ronda</span><small>≈ 100 km</small></a></li>
+        <li><a href="#ruta"><b>Granada y Sierra Nevada</b><span>Alhambra y Alpujarra</span><small>≈ 125 km</small></a></li>
+        <li><a href="#ruta"><b>Cádiz y Tarifa</b><span>Playas salvajes del Atlántico</span><small>≈ 160 km</small></a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -560,7 +566,7 @@ body.show-notes .note{display:block}
       <details open><summary>¿Necesito un carnet especial?</summary><p>No. Nuestras campers se conducen con el carnet B normal de coche.</p></details>
       <details><summary>¿Cuántos kilómetros incluye?</summary><p>150 km por día, acumulables: en 7 días tienes 1.050 km. Si necesitas más, añade un pack de 500 km (109,95 €) o de 1.000 km (199,95 €). Sin pack, el km extra cuesta 0,25 €.</p></details>
       <details><summary>¿Puedo viajar con mi perro?</summary><p>Sí, somos pet friendly. El suplemento es de 13 € por día y cubre la limpieza especial para el siguiente viajero.</p></details>
-      <details><summary>¿Cómo son la recogida y la devolución?</summary><p>Recogida a partir de las 9:00 y devolución antes de las 19:00, con otros horarios bajo petición. En la entrega revisamos la camper juntos y te hacemos un tour completo.</p></details>
+      <details><summary>¿Dónde y cuándo recojo la camper?</summary><p>En Málaga, en C. del Jalón, 8 (Carretera de Cádiz). Recogida a partir de las 9:00 y devolución antes de las 19:00, con otros horarios bajo petición. En la entrega revisamos la camper juntos y te hacemos un tour completo.</p></details>
       <details><summary>¿Cuánto es la fianza?</summary><p>950 €. Se devuelve al entregar la camper en el mismo estado, con el depósito lleno y los depósitos de agua vacíos.</p></details>
       <details><summary>Es mi primera vez en camper. ¿Me ayudáis?</summary><p>Claro. Te lo explicamos todo en la recogida, te preparamos la ruta y tienes asistencia 24 h durante el viaje.</p></details>
     </div>
@@ -580,7 +586,7 @@ body.show-notes .note{display:block}
           <div class="field"><label for="l-name">Nombre</label><input id="l-name" type="text" autocomplete="given-name" placeholder="Tu nombre"></div>
           <div class="field"><label for="l-phone">Teléfono / WhatsApp</label><input id="l-phone" type="tel" autocomplete="tel" placeholder="600 000 000"></div>
           <div class="field"><label for="l-from">Fechas aproximadas</label><input id="l-from" type="text" placeholder="Ej.: 10-17 julio"></div>
-          <div class="field"><label for="l-base">Salida</label><input id="l-base" type="text" placeholder="Málaga o Barcelona"></div>
+          <div class="field"><label for="l-pax">Viajeros</label><input id="l-pax" type="text" placeholder="Ej.: 2 adultos y un perro"></div>
           <button class="btn btn-amber full" type="submit">Quiero mi propuesta gratis <span class="arrow">→</span></button>
           <small class="full" id="lead-msg">Sin compromiso. Solo usamos tus datos para responderte.</small>
         </form>
@@ -596,11 +602,11 @@ body.show-notes .note{display:block}
     <div class="foot-grid">
       <div style="display:grid;gap:16px;align-content:start">
         <a class="foot-logo" href="#inicio"><img src="img/logo.png" alt="TutuCamper" width="391" height="400" loading="lazy"></a>
-        <p>Alquiler de campers en Málaga y Barcelona. Jordi y Clara, hermanos y viajeros.</p>
+        <p>Alquiler de campers en Málaga y la Costa del Sol. Jordi y Clara, hermanos y viajeros.</p>
       </div>
       <div><h4>Campers</h4><ul><li><a href="#campers">Camper Miami</a></li><li><a href="#campers">Camper Ginevra</a></li><li><a href="#campers">Camper Capri</a></li><li><a href="#tarifas">Tarifas</a></li></ul></div>
-      <div><h4>Viajar</h4><ul><li><a href="#ruta">Creamos tu ruta</a></li><li><a href="#faq">Primera vez en camper</a></li><li><a href="#bases">Rutas desde Málaga</a></li><li><a href="#bases">Rutas desde Barcelona</a></li><li><a href="#inicio">Blog</a></li></ul></div>
-      <div><h4>Contacto</h4><ul><li>+34 668 536 313</li><li>C. del Jalón, 8 · 29004 Málaga</li><li>Manresa (Barcelona)</li><li><a href="#faq">Condiciones de alquiler</a></li></ul></div>
+      <div><h4>Viajar</h4><ul><li><a href="#ruta">Creamos tu ruta</a></li><li><a href="#faq">Primera vez en camper</a></li><li><a href="#rutas">Rutas por la Costa del Sol</a></li><li><a href="#rutas">Rutas por Andalucía</a></li><li><a href="#inicio">Blog</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li>+34 668 536 313</li><li>C. del Jalón, 8 · 29004 Málaga</li><li><a href="#faq">Condiciones de alquiler</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 TutuCamper</span><span>Aviso legal · Privacidad · Cookies</span></div>
   </div>
