@@ -1,0 +1,435 @@
+<title>TutuCamper Reserva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: flujo de reserva en 4 pasos. Barra de pasos arriba, contenido a la izquierda y resumen fijo a la derecha (en móvil, barra inferior con total y botón).
+   Mismo sistema que la portada: ámbar y negro del logo, aguamarina secundario, Archivo + Manrope. Tema claro único: es la maqueta de la web real. */
+:root{
+  --black:#111111; --ink:#1B1B1B; --amber:#F9AE00; --amber-deep:#E39C00;
+  --aqua:#9BCFCA; --aqua-ink:#2C716B; --aqua-soft:#E8F4F2;
+  --paper:#FFFFFF; --sand:#F6F4EF; --line:#E5E2DA; --muted:#5D5A54;
+  --ok:#1F7A4D; --bad:#B4441C;
+  --display:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--sand);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-stretch:110%;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900}
+h2{font-size:1.35rem;font-weight:850}
+h3{font-size:1.15rem;font-weight:800}
+p{margin:0}
+img{display:block;max-width:100%}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.top-row img{height:52px;width:auto}
+.help{font-size:.88rem;font-weight:700;text-align:right;line-height:1.3}
+.help small{display:block;color:var(--muted);font-weight:600}
+
+/* Pasos */
+.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0 0 14px;counter-reset:s}
+.steps li{flex:1;display:grid;gap:6px;font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.steps li::before{content:"";height:4px;border-radius:4px;background:var(--line)}
+.steps li.done::before,.steps li.on::before{background:var(--amber)}
+.steps li.on{color:var(--ink)}
+.steps li span{counter-increment:s}
+.steps li span::before{content:counter(s) ". "}
+@media (max-width:520px){.steps li{font-size:0}.steps li.on{font-size:.78rem}}
+
+main{padding-block:28px 140px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px);display:grid;gap:22px}
+.panel-head{display:grid;gap:6px}
+.panel-head p{color:var(--muted)}
+.back{justify-self:start;background:none;border:0;padding:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:.9rem}
+.back:hover{color:var(--ink)}
+
+/* Campos */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{font:600 1rem var(--body);color:var(--ink);background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:0 12px;height:52px;width:100%;min-width:0}
+.field input:focus,.field select:focus{border-color:var(--ink);outline:none;background:#fff}
+.hint{font-size:.88rem;color:var(--muted)}
+.err{font-size:.9rem;font-weight:700;color:var(--bad)}
+.pickup{display:flex;gap:12px;align-items:center;background:var(--aqua-soft);border-radius:10px;padding:14px 16px;font-size:.93rem}
+.pickup b{display:block}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 1rem/1 var(--body);padding:0 26px;height:54px;border-radius:8px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn-amber{background:var(--amber);color:var(--black)}
+.btn-amber:hover{background:var(--amber-deep)}
+.btn-black{background:var(--black);color:#fff}
+.btn-black:hover{background:#333}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn:disabled{background:var(--line);color:#9A968E;cursor:not-allowed}
+.btn.full{width:100%}
+
+/* Resultados */
+.results{display:grid;gap:16px}
+.res{display:grid;grid-template-columns:220px minmax(0,1fr);border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:border-color .15s}
+.res.sel{border-color:var(--amber);box-shadow:0 0 0 4px rgba(249,174,0,.18)}
+.res.off{opacity:.62}
+.res-photo{position:relative;min-height:170px}
+.res-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;font:800 .72rem var(--body);letter-spacing:.05em;text-transform:uppercase;padding:6px 9px;border-radius:4px;background:var(--black);color:#fff}
+.tag.free{background:var(--ok)}
+.tag.busy{background:var(--bad)}
+.res-body{padding:18px 20px;display:grid;gap:10px;min-width:0}
+.res-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.res-top span{font-weight:700;color:var(--muted);font-size:.9rem}
+.feats{display:flex;flex-wrap:wrap;gap:6px}
+.feats span{font-size:.8rem;font-weight:700;background:var(--sand);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.res-foot{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-top:4px}
+.total{line-height:1.15}
+.total small{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.total b{font:900 1.7rem var(--display);font-stretch:108%;font-variant-numeric:tabular-nums}
+.total .gift{display:block;font-size:.82rem;font-weight:800;color:var(--ok)}
+.res-foot .btn{height:48px;padding:0 20px}
+@media (max-width:640px){.res{grid-template-columns:1fr}.res-photo{min-height:190px}}
+
+/* Extras */
+.extras{display:grid;gap:10px}
+.extra{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.extra:hover{border-color:var(--ink)}
+.extra input{width:22px;height:22px;accent-color:var(--black);margin:0}
+.extra b{display:block;font-size:.98rem}
+.extra small{color:var(--muted);font-size:.85rem}
+.extra .p{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.extra:has(input:checked){border-color:var(--amber);background:#FFFBEF}
+.sub{font:800 .78rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.check input{width:20px;height:20px;accent-color:var(--black);margin:2px 0 0;flex:none}
+
+/* Pago */
+.pay-opts{display:grid;gap:10px}
+.pay-card{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;background:#fff}
+.card-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.card-row{grid-template-columns:1fr 1fr}.card-row .field:first-child{grid-column:1/-1}}
+.secure{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split div{background:var(--sand);border-radius:10px;padding:14px}
+.split small{display:block;color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.split b{font:900 1.35rem var(--display);font-variant-numeric:tabular-nums}
+
+/* Confirmación */
+.done-box{text-align:center;justify-items:center}
+.done-ico{width:74px;height:74px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:2.2rem}
+.next{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:left;width:100%;max-width:520px}
+.next li{display:flex;gap:12px;background:var(--sand);border-radius:10px;padding:14px 16px}
+.next li b{display:block}
+
+/* Resumen */
+.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 150px);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sum-photo{aspect-ratio:16/9;max-width:100%;background:var(--sand)}
+.sum-photo img{width:100%;height:100%;object-fit:cover}
+.sum-body{padding:18px 20px;display:grid;gap:12px}
+.sum-lines{display:grid;gap:8px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.sum-lines div{display:flex;justify-content:space-between;gap:12px}
+.sum-lines .neg{color:var(--ok);font-weight:700}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px}
+.sum-total b{font:900 1.6rem var(--display);font-variant-numeric:tabular-nums}
+.sum-note{font-size:.82rem;color:var(--muted)}
+.trust{display:grid;gap:6px;font-size:.85rem;font-weight:700;padding:14px 20px;background:var(--sand);border-top:1px solid var(--line)}
+.trust span::before{content:"✓ ";color:var(--ok)}
+@media (max-width:920px){.summary{position:static}}
+
+/* Barra móvil */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -12px 30px -18px rgba(0,0,0,.35);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));align-items:center;gap:12px}
+.mbar .total b{font-size:1.35rem}
+.mbar .btn{flex:1;height:50px}
+@media (max-width:920px){.mbar{display:flex}.panel .main-cta{display:none}}
+
+/* Notas */
+.note{display:none;background:#FFF6DC;border:1px dashed var(--amber-deep);color:#4A3500;border-radius:8px;padding:12px 14px;font-size:.88rem;line-height:1.5}
+.note b{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+body.show-notes .note{display:block}
+.notes-toggle{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:56;font:800 .85rem var(--body);background:var(--amber);color:var(--black);border:0;border-radius:6px;padding:11px 15px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+@media (max-width:920px){.notes-toggle{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:9px 12px;font-size:.78rem}}
+.demo{font-size:.78rem;font-weight:800;color:#9A5B00;background:#FFF1D6;padding:3px 8px;border-radius:6px;justify-self:start}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <img src="img/logo.png" alt="TutuCamper" width="391" height="400">
+      <p class="help"><small>¿Dudas? WhatsApp</small>+34 668 536 313</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="on"><span>Fechas</span></li>
+      <li><span>Camper</span></li>
+      <li><span>Extras y datos</span></li>
+      <li><span>Pago</span></li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <div>
+      <!-- PASO 1 -->
+      <section class="panel" id="s1">
+        <p class="note"><b>Paso 1 · Cómo se monta</b>Es el buscador de la portada. En WP Booking System se hace con el complemento de búsqueda (si tu licencia lo incluye): busca en los 3 calendarios a la vez y muestra solo las campers libres.</p>
+        <div class="panel-head">
+          <h1>¿Cuándo quieres viajar?</h1>
+          <p>Elige las fechas y te mostramos las campers libres con el precio final.</p>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="f-from">Recogida</label><input id="f-from" type="date"></div>
+          <div class="field"><label for="f-to">Devolución</label><input id="f-to" type="date"></div>
+        </div>
+        <div class="field" style="max-width:340px"><label for="f-pax">Viajeros</label><select id="f-pax"><option value="2">1 o 2 personas</option><option value="4">3 o 4 personas</option></select></div>
+        <div class="pickup"><span aria-hidden="true">📍</span><span><b>Recogida y devolución en Málaga</b>C. del Jalón, 8 · desde las 9:00, devolución antes de las 19:00</span></div>
+        <p class="err" id="e1" hidden></p>
+        <button class="btn btn-amber main-cta" id="go1" type="button">Ver campers disponibles →</button>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="panel" id="s2" hidden>
+        <p class="note"><b>Paso 2 · Cómo se monta</b>Resultados del buscador: una tarjeta por camper con foto, plazas y el precio TOTAL de esas fechas (no por día). Lo que más convierte es ver el total y la oferta del 7.º día gratis antes de dar ningún dato.</p>
+        <button class="back" type="button" data-go="1">← Cambiar fechas</button>
+        <div class="panel-head">
+          <h1>Elige tu camper</h1>
+          <p id="s2-sub"></p>
+        </div>
+        <div class="results" id="results"></div>
+        <span class="demo">Disponibilidad y temporadas de ejemplo</span>
+      </section>
+
+      <!-- PASO 3 -->
+      <section class="panel" id="s3" hidden>
+        <p class="note"><b>Paso 3 · Cómo se monta</b>Es el formulario de WP Booking System, simplificado: los extras pasan de desplegables "(0€)" a casillas con precio, los horarios especiales son opcionales y solo pedimos 3 datos. Antes eran 15 campos obligatorios.</p>
+        <button class="back" type="button" data-go="2">← Cambiar camper</button>
+        <div class="panel-head">
+          <h1>Personaliza tu viaje</h1>
+          <p>Todo es opcional. El total se actualiza al momento.</p>
+        </div>
+        <div class="extras" id="extras"></div>
+        <p class="sub">Tus datos</p>
+        <div class="grid2">
+          <div class="field"><label for="d-name">Nombre y apellidos</label><input id="d-name" type="text" autocomplete="name" placeholder="Laura García"></div>
+          <div class="field"><label for="d-phone">Teléfono / WhatsApp</label><input id="d-phone" type="tel" autocomplete="tel" placeholder="600 000 000"></div>
+        </div>
+        <div class="field"><label for="d-email">Email</label><input id="d-email" type="email" autocomplete="email" placeholder="laura@email.com"><span class="hint">Aquí te enviamos la confirmación y tu ruta personalizada.</span></div>
+        <p class="err" id="e3" hidden></p>
+        <button class="btn btn-amber main-cta" id="go3" type="button">Continuar al pago →</button>
+      </section>
+
+      <!-- PASO 4 -->
+      <section class="panel" id="s4" hidden>
+        <p class="note"><b>Paso 4 · Cómo se monta</b>Pago con Stripe, que ya tienes en WP Booking System, con el texto en español. Propuesta: cobrar una señal del 30 % para bajar la barrera de entrada, y el resto antes de salir. La fianza se retiene en tarjeta en la recogida (lo pedía un cliente en una reseña).</p>
+        <button class="back" type="button" data-go="3">← Volver a extras</button>
+        <div class="panel-head">
+          <h1>Confirma y paga la reserva</h1>
+          <p>Pagas ahora solo una parte para asegurar tus fechas.</p>
+        </div>
+        <div class="split">
+          <div><small>Hoy (30 %)</small><b id="p-now">0 €</b></div>
+          <div><small>7 días antes de salir</small><b id="p-later">0 €</b></div>
+        </div>
+        <div class="pay-card">
+          <div class="field"><label for="c-num">Número de tarjeta</label><input id="c-num" inputmode="numeric" placeholder="4242 4242 4242 4242"></div>
+          <div class="card-row">
+            <div class="field"><label for="c-name">Titular</label><input id="c-name" placeholder="Como aparece en la tarjeta"></div>
+            <div class="field"><label for="c-exp">Caducidad</label><input id="c-exp" placeholder="MM/AA"></div>
+            <div class="field"><label for="c-cvc">CVC</label><input id="c-cvc" inputmode="numeric" placeholder="123"></div>
+          </div>
+          <p class="secure">🔒 Pago seguro con Stripe. También Apple Pay y Google Pay.</p>
+        </div>
+        <label class="check"><input type="checkbox" id="c-ok"><span>Acepto las condiciones de alquiler. Fianza de 950 €, que se retiene en tarjeta en la recogida y se libera al devolver la camper.</span></label>
+        <p class="err" id="e4" hidden></p>
+        <button class="btn btn-amber main-cta" id="go4" type="button">Pagar y reservar</button>
+      </section>
+
+      <!-- CONFIRMACIÓN -->
+      <section class="panel done-box" id="s5" hidden>
+        <p class="note" style="text-align:left"><b>Confirmación · Cómo se monta</b>Página de "gracias" de WP Booking System + email automático. Aquí se mide la conversión en Google Analytics y Google Ads.</p>
+        <div class="done-ico" aria-hidden="true">✓</div>
+        <h1>¡Reserva confirmada!</h1>
+        <p id="done-txt" style="color:var(--muted);max-width:52ch"></p>
+        <ul class="next">
+          <li><span aria-hidden="true">📧</span><span><b>Email de confirmación</b>Con el resumen, la factura y las condiciones.</span></li>
+          <li><span aria-hidden="true">🗺️</span><span><b>Tu ruta personalizada</b>Te escribimos por WhatsApp para preparar la ruta contigo.</span></li>
+          <li><span aria-hidden="true">🔑</span><span><b>Día de recogida</b>C. del Jalón, 8, Málaga. Te enseñamos la camper con calma.</span></li>
+        </ul>
+        <button class="btn btn-ghost" type="button" data-go="1">Hacer otra reserva de prueba</button>
+      </section>
+    </div>
+
+    <aside class="summary" aria-label="Resumen de tu reserva">
+      <div class="sum-photo"><img id="sum-img" src="img/hero.webp" alt=""></div>
+      <div class="sum-body">
+        <h2 id="sum-title">Tu reserva</h2>
+        <p class="sum-note" id="sum-dates"></p>
+        <div class="sum-lines" id="sum-lines"></div>
+        <div class="sum-total"><span style="font-weight:800">Total</span><b id="sum-total">—</b></div>
+        <p class="sum-note">Incluye 150 km/día acumulables, seguro a todo riesgo, segundo conductor y ruta personalizada.</p>
+      </div>
+      <div class="trust"><span>Cancelación flexible</span><span>Asistencia 24 h</span><span>Excelente · 30 reseñas en Google</span></div>
+    </aside>
+  </div>
+</main>
+
+<div class="mbar" id="mbar">
+  <p class="total"><small id="mbar-lbl">Total</small><b id="mbar-total">—</b></p>
+  <button class="btn btn-amber" id="mbar-btn" type="button">Continuar</button>
+</div>
+<button class="notes-toggle" id="notes-toggle" type="button" aria-pressed="false">Ver cómo se monta</button>
+
+<script>
+(function(){
+  var VANS=[
+    {id:'miami',name:'Camper Miami',pax:2,img:'img/miami.webp',feats:['2 plazas','Ducha','Cocina','Nevera'],price:{baja:80,media:90,alta:95,extra:100},tag:'La más reservada'},
+    {id:'capri',name:'Camper Capri',pax:2,img:'img/capri.webp',feats:['2 plazas','Ducha y WC','Placa solar','A/A cabina'],price:{baja:80,media:90,alta:95,extra:100}},
+    {id:'ginevra',name:'Camper Ginevra',pax:4,img:'img/ginevra.webp',feats:['4 plazas','Ducha','Cocina','Ideal familias'],price:{baja:115,media:125,alta:135,extra:150},tag:'Familias'}
+  ];
+  var EXTRAS=[
+    {id:'pet',name:'Viajo con mascota',desc:'Limpieza especial incluida',per:'day',price:13},
+    {id:'km500',name:'Pack 500 km extra',desc:'Se suman a tus 150 km/día',price:109.95,group:'km'},
+    {id:'km1000',name:'Pack 1.000 km extra',desc:'Para rutas largas',price:199.95,group:'km'},
+    {id:'clean',name:'Limpieza final',desc:'Devuélvela sin preocuparte',price:45},
+    {id:'bed',name:'Ropa de cama',desc:'Sábanas y almohadas',price:20},
+    {id:'gas',name:'Bombona de gas',desc:'Para cocinar todo el viaje',price:39.95},
+    {id:'early',name:'Recogida antes de las 9:00',desc:'Para salir temprano',price:40},
+    {id:'late',name:'Devolución entre 19:00 y 23:00',desc:'Aprovecha el último día',price:40}
+  ];
+  var st={step:1,from:null,to:null,days:0,pax:2,van:null,extras:{}};
+  var $=function(id){return document.getElementById(id)};
+  var eur=function(n){return n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €'};
+  var pad=function(n){return (n<10?'0':'')+n};
+  var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  var parse=function(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])};
+  var fmt=function(d){return d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})};
+  // Temporadas de ejemplo por mes (0=enero)
+  var season=function(d){var m=d.getMonth();return (m===6||m===7)?'extra':(m===5||m===8)?'alta':(m===3||m===4||m===9)?'media':'baja'};
+
+  function quote(v){
+    var list=[],d=new Date(st.from);
+    for(var i=0;i<st.days;i++){list.push(v.price[season(d)]);d.setDate(d.getDate()+1)}
+    var base=list.reduce(function(a,b){return a+b},0);
+    var free=Math.floor(st.days/7), sorted=list.slice().sort(function(a,b){return a-b}), disc=0;
+    for(var k=0;k<free;k++)disc+=sorted[k];
+    return {base:base,disc:disc,free:free,total:base-disc};
+  }
+  function busy(v){ // ocupación de ejemplo: Ginevra ocupada si el viaje toca agosto
+    if(v.id!=='ginevra')return false;
+    var d=new Date(st.from);for(var i=0;i<st.days;i++){if(d.getMonth()===7)return true;d.setDate(d.getDate()+1)}return false;
+  }
+  function extrasTotal(){
+    var t=0;EXTRAS.forEach(function(e){if(st.extras[e.id])t+=e.per==='day'?e.price*st.days:e.price});return t;
+  }
+  function grand(){return st.van?quote(st.van).total+extrasTotal():0}
+
+  function show(n){
+    st.step=n;
+    for(var i=1;i<=5;i++)$('s'+i).hidden=(i!==n);
+    [].forEach.call($('steps').children,function(li,i){li.className=(i+1<n)?'done':(i+1===n?'on':'');if(n===5)li.className='done'});
+    if(n===2)renderResults();
+    if(n===3)renderExtras();
+    if(n===4){var g=grand(),now=Math.round(g*0.3*100)/100;$('p-now').textContent=eur(now);$('p-later').textContent=eur(Math.round((g-now)*100)/100)}
+    renderSummary();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function renderResults(){
+    $('s2-sub').textContent=st.days+' días · '+fmt(st.from)+' → '+fmt(st.to)+' · recogida en Málaga';
+    var box=$('results');box.innerHTML='';
+    VANS.forEach(function(v){
+      var q=quote(v),off=busy(v),small=v.pax<st.pax;
+      var el=document.createElement('article');
+      el.className='res'+(off?' off':'')+(st.van===v?' sel':'');
+      var tag=off?'<span class="tag busy">Ocupada en estas fechas</span>':(v.tag?'<span class="tag">'+v.tag+'</span>':'<span class="tag free">Disponible</span>');
+      el.innerHTML='<div class="res-photo"><img src="'+v.img+'" alt="'+v.name+'">'+tag+'</div>'+
+        '<div class="res-body"><div class="res-top"><h3>'+v.name+'</h3><span>desde '+v.price.baja+' €/día</span></div>'+
+        '<div class="feats">'+v.feats.map(function(f){return '<span>'+f+'</span>'}).join('')+'</div>'+
+        (small?'<p class="hint" style="color:var(--bad);font-weight:700">Solo 2 plazas: para 3 o 4 viajeros elige la Ginevra.</p>':'')+
+        '<div class="res-foot"><p class="total"><small>Total '+st.days+' días</small><b>'+(off?'—':eur(q.total))+'</b>'+
+        (!off&&q.free?'<span class="gift">🎁 '+q.free+' día'+(q.free>1?'s':'')+' gratis incluido'+(q.free>1?'s':'')+' (−'+eur(q.disc)+')</span>':'')+
+        (!off&&!q.free&&st.days>=4?'<span class="gift" style="color:var(--aqua-ink)">Reserva 7 días y uno te sale gratis</span>':'')+'</p>'+
+        (off?'<button class="btn btn-ghost" type="button" data-wa>Avisarme si se libera</button>':'<button class="btn btn-black" type="button" data-pick="'+v.id+'"'+(small?' disabled':'')+'>Elegir</button>')+'</div></div>';
+      box.appendChild(el);
+    });
+  }
+
+  function renderExtras(){
+    var box=$('extras');box.innerHTML='';
+    EXTRAS.forEach(function(e,i){
+      if(i===6){var s=document.createElement('p');s.className='sub';s.textContent='Horarios especiales';box.appendChild(s)}
+      var l=document.createElement('label');l.className='extra';
+      l.innerHTML='<input type="checkbox" id="x-'+e.id+'"'+(st.extras[e.id]?' checked':'')+'><span><b>'+e.name+'</b><small>'+e.desc+'</small></span><span class="p">'+(e.per==='day'?eur(e.price)+'/día':'+'+eur(e.price))+'</span>';
+      l.querySelector('input').addEventListener('change',function(ev){
+        st.extras[e.id]=ev.target.checked;
+        if(e.group&&ev.target.checked)EXTRAS.forEach(function(o){if(o.group===e.group&&o.id!==e.id){st.extras[o.id]=false;var x=$('x-'+o.id);if(x)x.checked=false}});
+        renderSummary();
+      });
+      box.appendChild(l);
+    });
+  }
+
+  function renderSummary(){
+    var lines=$('sum-lines'),v=st.van;lines.innerHTML='';
+    $('sum-dates').textContent=st.from?(fmt(st.from)+' → '+fmt(st.to)+' · '+st.days+' días · Málaga'):'Elige fechas para ver el precio';
+    $('sum-title').textContent=v?v.name:'Tu reserva';
+    $('sum-img').src=v?v.img:'img/hero.webp';
+    var add=function(a,b,cls){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML='<span>'+a+'</span><span>'+b+'</span>';lines.appendChild(d)};
+    if(v){var q=quote(v);add('Alquiler '+st.days+' días',eur(q.base));if(q.disc)add('Oferta 7.º día gratis','−'+eur(q.disc),'neg');
+      EXTRAS.forEach(function(e){if(st.extras[e.id])add(e.name,eur(e.per==='day'?e.price*st.days:e.price))});}
+    var g=grand();$('sum-total').textContent=v?eur(g):'—';
+    $('mbar-total').textContent=v?eur(g):(st.step===2?'Elige camper':'—');
+    $('mbar-lbl').textContent=v?'Total':'';
+    var lbl={1:'Ver campers',2:'Elige una camper',3:'Continuar al pago',4:'Pagar y reservar',5:'Nueva reserva'}[st.step];
+    $('mbar-btn').textContent=lbl;$('mbar-btn').disabled=(st.step===2&&!v);
+    $('mbar').style.display=(st.step===5)?'none':'';
+  }
+
+  function step1(){
+    var e=$('e1'),f=$('f-from').value,t=$('f-to').value;e.hidden=true;
+    if(!f||!t){e.textContent='Elige la fecha de recogida y la de devolución.';e.hidden=false;return}
+    var a=parse(f),b=parse(t),days=Math.round((b-a)/86400000);
+    if(days<2){e.textContent='El alquiler mínimo es de 2 días. Revisa las fechas.';e.hidden=false;return}
+    st.from=a;st.to=b;st.days=days;st.pax=+$('f-pax').value;
+    if(st.van&&(busy(st.van)||st.van.pax<st.pax))st.van=null;
+    show(2);
+  }
+  function step3(){
+    var e=$('e3');e.hidden=true;
+    if(!$('d-name').value.trim()||$('d-phone').value.replace(/\D/g,'').length<9||!/.+@.+\..+/.test($('d-email').value)){e.textContent='Escribe tu nombre, un teléfono de 9 cifras y un email válido.';e.hidden=false;return}
+    show(4);
+  }
+  function step4(){
+    var e=$('e4');e.hidden=true;
+    if(!$('c-ok').checked){e.textContent='Acepta las condiciones de alquiler para terminar la reserva.';e.hidden=false;return}
+    $('done-txt').textContent=st.van.name+' · '+fmt(st.from)+' → '+fmt(st.to)+'. Total '+eur(grand())+'. Esto es un prototipo: no se ha hecho ningún cargo.';
+    show(5);
+  }
+
+  $('go1').addEventListener('click',step1);
+  $('go3').addEventListener('click',step3);
+  $('go4').addEventListener('click',step4);
+  $('mbar-btn').addEventListener('click',function(){({1:step1,3:step3,4:step4})[st.step]&&({1:step1,3:step3,4:step4})[st.step]()});
+  document.addEventListener('click',function(ev){
+    var p=ev.target.closest('[data-pick]');if(p){st.van=VANS.filter(function(v){return v.id===p.dataset.pick})[0];show(3);return}
+    var g=ev.target.closest('[data-go]');if(g){var n=+g.dataset.go;if(n===1&&st.step===5){st.van=null;st.extras={}}show(n);return}
+    if(ev.target.closest('[data-wa]'))ev.target.closest('[data-wa]').textContent='Te avisaremos por WhatsApp';
+  });
+
+  // Fechas de ejemplo: dentro de un mes, 7 días
+  var a=new Date();a.setDate(a.getDate()+30);var b=new Date(a);b.setDate(b.getDate()+7);
+  $('f-from').value=iso(a);$('f-to').value=iso(b);$('f-from').min=iso(new Date());$('f-to').min=iso(new Date());
+  renderSummary();
+
+  var t=$('notes-toggle');
+  t.addEventListener('click',function(){var on=document.body.classList.toggle('show-notes');t.setAttribute('aria-pressed',on);t.textContent=on?'Ocultar notas':'Ver cómo se monta'});
+})();
+</script>
