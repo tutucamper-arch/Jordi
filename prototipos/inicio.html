@@ -703,8 +703,9 @@ body.show-notes .note{display:block}
     <div class="r-empty" id="r-empty" hidden>
       <h3>No hay campers libres en esas fechas</h3>
       <p>Prueba a mover un día la salida o el regreso, o escríbenos por WhatsApp y te buscamos una alternativa.</p>
+      <div><a class="btn btn-wa" href="#contacto">Escribir por WhatsApp</a></div>
     </div>
-    <p class="demo-tag">Ocupación de ejemplo: la Ginevra está reservada todo agosto.</p>
+    <p class="demo-tag">Ocupación de ejemplo para la demo (la Ginevra está reservada todo agosto). En tu web saldrán las reservas reales de tus calendarios.</p>
   </div>
 </section>
 
@@ -828,15 +829,15 @@ body.show-notes .note{display:block}
     miami:{name:'Camper Miami',pax:2,price:{baja:80,media:90,alta:95,extra:100},imgs:['img/miami.webp','img/interior-miami.webp','img/cafe.webp'],
       kicker:'Alquiler camper 2 plazas en Málaga',lead:'Cómoda, fácil de conducir y aparcar. La camper perfecta para escapadas en pareja por la Costa del Sol y Andalucía.',
       seo:'Alquiler Camper 2 plazas en Málaga desde 80 €/día | Miami · TutuCamper',
-      specs:['2 plazas','Ducha','Cocina','Nevera','Placa solar','WC','Pet friendly','Mesa y sillas exteriores'],det:['Nissan NV400','Gasóleo 130 CV','Cambio manual'],booked:[[3,6],[22,25]]},
+      specs:['2 plazas','Ducha','Cocina','Nevera','Placa solar','WC','Pet friendly','Mesa y sillas exteriores'],det:['Nissan NV400','Gasóleo 130 CV','Cambio manual'],booked:[[12,15],[47,53]]},
     capri:{name:'Camper Capri',pax:2,price:{baja:80,media:90,alta:95,extra:100},imgs:['img/capri.webp','img/interior-capri.webp','img/malaga-playa.webp'],
       kicker:'Alquiler camper 2 plazas con WC en Málaga',lead:'Más autonomía para dormir donde quieras: placa solar, WC y ducha con agua caliente. Ideal para viajes largos en pareja.',
       seo:'Alquiler Camper con WC y placa solar en Málaga | Capri · TutuCamper',
-      specs:['2 plazas','Ducha con agua caliente','WC portátil','Placa solar','A/A en cabina','Nevera y congelador','Radio Bluetooth','Mosquiteras y oscurecedores'],det:['Ford Transit','Gasóleo 140 CV','Cambio manual','Cama 1,45 × 1,85 m'],booked:[[14,19]]},
+      specs:['2 plazas','Ducha con agua caliente','WC portátil','Placa solar','A/A en cabina','Nevera y congelador','Radio Bluetooth','Mosquiteras y oscurecedores'],det:['Ford Transit','Gasóleo 140 CV','Cambio manual','Cama 1,45 × 1,85 m'],booked:[[22,28]]},
     ginevra:{name:'Camper Ginevra',pax:4,price:{baja:115,media:125,alta:135,extra:150},imgs:['img/ginevra.webp','img/interior-ginevra.webp','img/cama.webp'],
       kicker:'Alquiler camper 4 plazas en Málaga',lead:'Amplia y equipada para viajar en familia o con amigos. Espacio para dormir cuatro y para todo el equipaje.',
       seo:'Alquiler Camper 4 plazas en Málaga para familias | Ginevra · TutuCamper',
-      specs:['4 plazas','Ducha','Cocina','Nevera','Cama doble + literas','Pet friendly'],det:['Ideal para familias','Cambio manual'],booked:[[9,12]],months:[7]}
+      specs:['4 plazas','Ducha','Cocina','Nevera','Cama doble + literas','Pet friendly'],det:['Ideal para familias','Cambio manual'],booked:[[6,9]],months:[7]}
   };
   var ORDER=['miami','ginevra','capri'];
   var EXTRAS=[
@@ -860,12 +861,13 @@ body.show-notes .note{display:block}
   var fmt=function(d){return d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})};
   var days=function(){return st.from&&st.to?Math.round((st.to-st.from)/DAY)+1:0}; // como WP Booking System hoy: cuenta salida y regreso
   var season=function(d){var m=d.getMonth();return (m===6||m===7)?'extra':(m===5||m===8)?'alta':(m===3||m===4||m===9)?'media':'baja'};
-  function booked(v,d){var x=VANS[v];if(x.months&&x.months.indexOf(d.getMonth())>-1)return true;var n=d.getDate();return x.booked.some(function(r){return n>=r[0]&&n<=r[1]})}
+  // Ocupación de ejemplo: unos pocos bloques concretos (días desde hoy) + la Ginevra todo agosto. En la web real son tus calendarios.
+  function booked(v,d){var x=VANS[v];if(x.months&&x.months.indexOf(d.getMonth())>-1)return true;var k=Math.round((d-today())/DAY);return x.booked.some(function(r){return k>=r[0]&&k<=r[1]})}
   function rangeFree(v,a,b){for(var d=new Date(a);d<=b;d.setDate(d.getDate()+1))if(booked(v,d))return false;return true}
   function quote(v){
     var x=VANS[v],list=[],n=days();
     for(var d=new Date(st.from),i=0;i<n;i++,d.setDate(d.getDate()+1))list.push(x.price[season(d)]);
-    var base=list.reduce(function(a,b){return a+b},0),disc=n>=7?Math.min.apply(null,list):0;
+    var base=list.reduce(function(a,b){return a+b},0),disc=n>=7?Math.round(base*14.28)/100:0; // como el descuento del plugin: 14,28 % si son 7 días o más = 1 día gratis por semana
     var lines=[];EXTRAS.forEach(function(e){if(st.ex[e.id])lines.push([e.n+(e.day?' ('+n+' días)':''),e.day?e.p*n:e.p])});
     var k=KM.filter(function(k){return k.id===st.km})[0];if(k.p)lines.push([k.n,k.p]);
     var tot=base-disc+lines.reduce(function(a,l){return a+l[1]},0);
@@ -899,14 +901,15 @@ body.show-notes .note{display:block}
   }
   $('booker').addEventListener('submit',function(e){e.preventDefault();if(setDates($('b-from').value,$('b-to').value,$('booker-msg')))go('resultados')});
   $('m-toggle').addEventListener('click',function(){$('mini').classList.toggle('open')});
-  $('mini').addEventListener('submit',function(e){e.preventDefault();if(setDates($('m-from').value,$('m-to').value,$('m-err')))renderResults()});
+  $('mini').addEventListener('submit',function(e){e.preventDefault();if(setDates($('m-from').value,$('m-to').value,$('m-err'))){renderResults();$('mini').classList.remove('open');window.scrollTo(0,0)}});
+  function freeTxt(n){var f=Math.floor(n/7);return f===1?'1 día gratis incluido':f+' días gratis incluidos'}
 
   function renderResults(){
     if(!st.from){var a=today();a.setDate(a.getDate()+30);var b=new Date(a);b.setDate(b.getDate()+6);st.from=a;st.to=b}
     $('m-from').value=iso(st.from);$('m-to').value=iso(st.to);
     var free=ORDER.filter(function(v){return rangeFree(v,st.from,st.to)});
     $('r-title').textContent=free.length?(free.length===1?'1 camper libre':free.length+' campers libres')+' para tus fechas':'Sin campers libres';
-    $('r-sub').textContent=fmt(st.from)+' → '+fmt(st.to)+' · '+days()+' días · recogida en Málaga'+(days()>=7?' · 🎁 1 día gratis incluido':'');
+    $('r-sub').textContent=fmt(st.from)+' → '+fmt(st.to)+' · '+days()+' días · recogida en Málaga'+(days()>=7?' · 🎁 '+freeTxt(days()):'');
     var box=$('r-list');box.innerHTML='';$('r-empty').hidden=!!free.length;
     free.forEach(function(v){var x=VANS[v],el=document.createElement('article');el.className='van';
       el.innerHTML='<a class="van-photo" href="#camper-'+v+'"><img src="'+x.imgs[0]+'" alt="'+x.name+'"></a>'+
@@ -971,7 +974,7 @@ body.show-notes .note{display:block}
     if(!st.from||!st.to){t.innerHTML='<tr class="empty"><td colspan="2">Elige tus fechas en el calendario para ver el precio total.</td></tr>';btn.textContent='Reservar y pagar';return}
     var q=quote(st.van),r='';
     r+='<tr><td>Alquiler · '+q.n+' días<small>'+fmt(st.from)+' → '+fmt(st.to)+'</small></td><td>'+eur(q.base)+'</td></tr>';
-    if(q.disc)r+='<tr class="neg"><td>Oferta: 7.º día gratis</td><td>−'+eur(q.disc)+'</td></tr>';
+    if(q.disc)r+='<tr class="neg"><td>Oferta: '+freeTxt(q.n)+'</td><td>−'+eur(q.disc)+'</td></tr>';
     q.lines.forEach(function(l){r+='<tr><td>'+l[0]+'</td><td>'+eur(l[1])+'</td></tr>'});
     if(q.cp)r+='<tr class="neg"><td>Código de descuento</td><td>−'+eur(q.cp)+'</td></tr>';
     var now=Math.round(q.total*10)/100;
