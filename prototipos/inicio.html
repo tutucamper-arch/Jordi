@@ -724,7 +724,7 @@ body.show-notes .note{display:block}
       </div>
 
       <aside class="bk" id="bk" aria-label="Reserva">
-        <p class="note"><b>Cómo se monta · Caja de reserva</b>Calendario y formulario de WP Booking System, los mismos que ya tienes. En Elementor los subimos arriba (en el móvil, justo después de las fotos). En el plugin: extras como casillas, km como opciones, solo 3 datos, textos en español y botón "Reservar y pagar". El descuento del 7.º día sale del complemento Discounts y la señal del 30 % de los pagos parciales. Los colores y formas son el CSS que va dentro del archivo de Elementor.</p>
+        <p class="note"><b>Cómo se monta · Caja de reserva</b>Calendario y formulario de WP Booking System, los mismos que ya tienes. En Elementor los subimos arriba (en el móvil, justo después de las fotos). En el plugin: extras como casillas, km como opciones, solo 3 datos, textos en español y botón "Reservar y pagar". El descuento del 7.º día sale del complemento Discounts y la señal del 10 % de los pagos parciales. Los colores y formas son el CSS que va dentro del archivo de Elementor.</p>
         <div class="bk-head"><h2>Reserva tu camper</h2><span id="bk-from"></span></div>
         <div class="cal" id="cal">
           <div class="cal-nav">
@@ -974,9 +974,9 @@ body.show-notes .note{display:block}
     if(q.disc)r+='<tr class="neg"><td>Oferta: 7.º día gratis</td><td>−'+eur(q.disc)+'</td></tr>';
     q.lines.forEach(function(l){r+='<tr><td>'+l[0]+'</td><td>'+eur(l[1])+'</td></tr>'});
     if(q.cp)r+='<tr class="neg"><td>Código de descuento</td><td>−'+eur(q.cp)+'</td></tr>';
-    var now=Math.round(q.total*30)/100;
+    var now=Math.round(q.total*10)/100;
     r+='<tr class="tot"><td>Total</td><td>'+eur(q.total)+'</td></tr>';
-    r+='<tr class="now"><td>Pagas hoy (señal 30 %)</td><td>'+eur(now)+'</td></tr>';
+    r+='<tr class="now"><td>Pagas hoy (señal 10 %)</td><td>'+eur(now)+'</td></tr>';
     r+='<tr><td>Resto, 7 días antes de salir</td><td>'+eur(q.total-now)+'</td></tr>';
     t.innerHTML=r;btn.textContent='Reservar y pagar '+eur(now);
   }
@@ -989,7 +989,7 @@ body.show-notes .note{display:block}
       !/.+@.+\..+/.test($('bk-email').value)?'Escribe un email válido.':
       !$('bk-ok').checked?'Acepta las condiciones de alquiler para continuar.':'';
     if(msg){err.textContent=msg;err.hidden=false;return}
-    var q=quote(st.van);st.last={van:VANS[st.van].name,from:st.from,to:st.to,n:q.n,total:q.total,now:Math.round(q.total*30)/100};
+    var q=quote(st.van);st.last={van:VANS[st.van].name,from:st.from,to:st.to,n:q.n,total:q.total,now:Math.round(q.total*10)/100};
     go('gracias');
   });
   function renderThanks(){
