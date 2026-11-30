@@ -39,16 +39,16 @@ S.append(C([HT('<!-- ESTILOS TUTUCAMPER: no borrar este bloque -->\n<link rel="p
 S.append(C([C([
   K('Furgonetas camper · Costa del Sol','tc-kicker tc-kicker-light'),
   H('Alquiler de campers en <span class="tc-amber">Málaga</span>','h1','tc-h1'),
-  T('<p>Alquila una furgoneta camper en Málaga y recorre la Costa del Sol y Andalucía a tu ritmo. Cocina, ducha y WC a bordo, recogida cerca del aeropuerto y una ruta hecha a tu medida, gratis.</p>','tc-lead-light'),
+  T('<p>Alquila una furgoneta camper en Málaga y recorre la Costa del Sol y Andalucía a tu ritmo. Cocina, ducha y WC a bordo, <strong>recogida gratis en el aeropuerto de Málaga a cualquier hora</strong> y una ruta hecha a tu medida, gratis.</p>','tc-lead-light'),
   HT('<div class="tc-proof"><a class="tc-gbadge" href="https://www.google.com/search?q=TUTU+CAMPER+%7C+Alquiler+de+campers" target="_blank" rel="noopener">'+G+'<span><span class="tc-stars">★★★★★</span><br>Excelente · 30 reseñas en Google</span></a><div class="tc-from"><span>desde</span><b>80 €</b><span>/día</span></div></div>'),
   C([B('Ver disponibilidad →','#reservar'),B('Ver las campers',L['campers'],'tc-btn-ghost-light')],'tc-row',d='row')
  ],'tc-hero-copy')],'tc-hero',boxed=True,bg=IMG['hero'],inner=False))
 # 2 · Buscador
 S.append(C([C([
-  H('Busca tu camper de alquiler <span>Recogida en Málaga · Ves las campers libres al momento</span>','h2','tc-booker-title'),
+  H('Busca tu camper de alquiler <span>Recogida en Málaga o gratis en el aeropuerto · Ves las campers libres al momento</span>','h2','tc-booker-title'),
   W('shortcode',{'shortcode':'[wpbs-search calendars="all" language="auto" title="no" redirect="https://tutucamper.com/alquiler-de-campers/"]'}),
  ],'tc-booker'),
- tiles([]) if False else HT('<div class="tc-usps"><div><svg class="tc-ico"><use href="#i-route"/></svg><span>Ruta personalizada<small>Gratis con tu reserva</small></span></div><div><svg class="tc-ico"><use href="#a-people"/></svg><span>Trato directo<small>Hablas con Jordi y Clara</small></span></div><div><svg class="tc-ico"><use href="#i-shield"/></svg><span>Seguro a todo riesgo<small>Viaja tranquilo</small></span></div><div><svg class="tc-ico"><use href="#i-cal"/></svg><span>Cancelación gratis<small>Hasta 60 días antes</small></span></div><div><svg class="tc-ico"><use href="#i-phone"/></svg><span>Asistencia 24 h<small>Durante todo el viaje</small></span></div><div><svg class="tc-ico"><use href="#i-paw"/></svg><span>Pet friendly<small>Tu perro viaja gratis</small></span></div></div>')
+ tiles([]) if False else HT('<div class="tc-usps"><div class="tc-usp-hot"><svg class="tc-ico"><use href="#a-plane"/></svg><span>Recogida en el aeropuerto<small>Gratis y a cualquier hora</small></span></div><div><svg class="tc-ico"><use href="#i-route"/></svg><span>Ruta personalizada<small>Gratis con tu reserva</small></span></div><div><svg class="tc-ico"><use href="#i-shield"/></svg><span>Seguro a todo riesgo<small>Viaja tranquilo</small></span></div><div><svg class="tc-ico"><use href="#i-cal"/></svg><span>Cancelación gratis<small>Hasta 60 días antes</small></span></div><div><svg class="tc-ico"><use href="#i-phone"/></svg><span>Asistencia 24 h<small>Durante todo el viaje</small></span></div><div><svg class="tc-ico"><use href="#i-paw"/></svg><span>Pet friendly<small>Tu perro viaja gratis</small></span></div><div><svg class="tc-ico"><use href="#a-people"/></svg><span>Trato directo<small>Hablas con Jordi y Clara</small></span></div></div>')
 ],'tc-booker-sec',boxed=True,inner=False,extra={'_element_id':'reservar'}))
 # 3 · Campers
 def card(key,name,pax,tag,items,price,badge=''):
@@ -97,7 +97,7 @@ S.append(C([
 # 8 · Texto SEO Costa del Sol
 S.append(C([C([
   K('Alquiler de camper en la Costa del Sol'),H('Tu furgoneta camper en Málaga para recorrer toda la Costa del Sol','h2','tc-h2'),
-  T('<p>En TutuCamper alquilamos <strong>furgonetas camper en Málaga</strong> pensadas para viajar sin complicaciones: se conducen con carnet B, aparcan como un coche grande y llevan todo lo necesario para dormir donde quieras. Son una alternativa más ágil que una <strong>autocaravana</strong> para moverte por pueblos, calas y carreteras de montaña.</p><p>Recoges la camper en Málaga capital, cerca del aeropuerto, y en pocos minutos estás en la costa. Hacia el oeste tienes <strong>Torremolinos, Benalmádena, Fuengirola, Mijas, Marbella y Estepona</strong>. Hacia el este, <strong>Rincón de la Victoria, Nerja y Frigiliana</strong>. Y tierra adentro, el <strong>Caminito del Rey, Antequera y Ronda</strong>.</p><p>La Costa del Sol tiene más de 300 días de sol, así que el <strong>alquiler de campers en invierno</strong> es tan buena idea como en verano, y más barato. Con cada reserva te preparamos una ruta personalizada gratis.</p>','tc-seo-text'),
+  T('<p>En TutuCamper alquilamos <strong>furgonetas camper en Málaga</strong> pensadas para viajar sin complicaciones: se conducen con carnet B, aparcan como un coche grande y llevan todo lo necesario para dormir donde quieras. Son una alternativa más ágil que una <strong>autocaravana</strong> para moverte por pueblos, calas y carreteras de montaña.</p><p>Recoges la camper en Málaga capital y, si llegas en avión, <strong>te recogemos gratis en el aeropuerto de Málaga a cualquier hora</strong>. En pocos minutos estás en la costa. Hacia el oeste tienes <strong>Torremolinos, Benalmádena, Fuengirola, Mijas, Marbella y Estepona</strong>. Hacia el este, <strong>Rincón de la Victoria, Nerja y Frigiliana</strong>. Y tierra adentro, el <strong>Caminito del Rey, Antequera y Ronda</strong>.</p><p>La Costa del Sol tiene más de 300 días de sol, así que el <strong>alquiler de campers en invierno</strong> es tan buena idea como en verano, y más barato. Con cada reserva te preparamos una ruta personalizada gratis.</p>','tc-seo-text'),
   C([B('Ver disponibilidad →','#reservar'),B('Ver tarifas',L['tarifas'],'tc-btn-ghost')],'tc-row',d='row')],'tc-seo-main'),
  HT('<div class="tc-seo-side"><h3>Alquiler de camper para cada tipo de viaje</h3><ul><li><a href="'+L['miami']+'"><b>Camper para 2</b><span>Escapadas en pareja · Miami y Capri</span></a></li><li><a href="'+L['ginevra']+'"><b>Camper de 4 plazas</b><span>Familias y amigos · Ginevra</span></a></li><li><a href="'+L['cond']+'"><b>Camper con perro</b><span>Pet friendly, sin suplemento</span></a></li><li><a href="'+L['tarifas']+'"><b>Fin de semana en camper</b><span>Desde 2 días</span></a></li><li><a href="'+L['cond']+'"><b>Primera vez en camper</b><span>Te lo explicamos todo</span></a></li></ul></div>')
 ],'tc-sec tc-sand tc-split',d='row',boxed=True,inner=False))
@@ -111,7 +111,7 @@ S.append(C([
 ],'tc-sec',boxed=True,inner=False))
 # 10 · Preguntas frecuentes
 FAQ=[('¿Cuánto cuesta alquilar una camper en Málaga?','Desde 80 € al día la camper de 2 plazas y desde 115 € la de 4 plazas, en temporada baja. Incluye 150 km diarios y seguro a todo riesgo. Si alquilas 7 días, uno te sale gratis.'),
- ('¿Se puede alquilar una camper cerca del aeropuerto de Málaga?','Sí. Nuestra base está en Málaga capital, en la zona de Carretera de Cádiz, cerca del aeropuerto.'),
+ ('¿Me recogéis en el aeropuerto de Málaga?','Sí, y es gratis. Te recogemos en el aeropuerto de Málaga a la hora que llegue tu vuelo, sin coste extra, y te llevamos a tu camper.'),
  ('¿Necesito un carnet especial?','No. Se conducen con el carnet B de coche. Necesitas al menos 25 años y 2 años de carnet.'),
  ('¿Cuántos kilómetros incluye?','150 km por día, acumulables: en 7 días tienes 1.050 km. Si necesitas más, añade un pack de 500 km (109,95 €) o de 1.000 km (199,95 €).'),
  ('¿Puedo viajar con mi perro?','Sí, somos pet friendly y tu perro viaja sin suplemento. Solo avísanos al reservar.'),
@@ -124,7 +124,7 @@ biz={'@context':'https://schema.org','@type':'AutoRental','name':'TutuCamper','u
  'description':'Alquiler de furgonetas camper en Málaga para recorrer la Costa del Sol y Andalucía. Campers de 2 y 4 plazas con ducha, WC, cocina y placa solar.',
  'address':{'@type':'PostalAddress','streetAddress':'C. del Jalón, 8','addressLocality':'Málaga','postalCode':'29004','addressRegion':'Málaga','addressCountry':'ES'},
  'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],'opens':'09:00','closes':'20:00'}],
- 'areaServed':['Málaga','Costa del Sol','Torremolinos','Benalmádena','Fuengirola','Mijas','Marbella','Estepona','Nerja','Rincón de la Victoria','Andalucía'],
+ 'areaServed':['Aeropuerto de Málaga','Málaga','Costa del Sol','Torremolinos','Benalmádena','Fuengirola','Mijas','Marbella','Estepona','Nerja','Rincón de la Victoria','Andalucía'],
  'sameAs':['https://www.instagram.com/tutucamper/','https://www.google.com/search?q=TUTU+CAMPER+%7C+Alquiler+de+campers']}
 faqhtml+='<script type="application/ld+json">'+json.dumps(biz,ensure_ascii=False)+'</script>'
 S.append(C([
@@ -141,7 +141,7 @@ S.append(C([
 ],'tc-sec tc-dark tc-final',boxed=True,inner=False))
 
 MBARJS=open('mbar.js.html',encoding='utf8').read()+'<script>document.querySelectorAll(".tc-booker .wpbs_s-search-widget-field input[type=text]").forEach(function(i){if(!i.placeholder)i.placeholder="Elige fecha"});</script>'
-S.append(C([HT('<div class="tc-mbar"><a class="tc-mbar-go" href="#reservar"><span>Ver disponibilidad</span><small>desde 80 €/día · 7.º día gratis</small></a></div>'+MBARJS+'')],'tc-mbar-sec',inner=False))
+S.append(C([HT('<div class="tc-mbar"><a class="tc-mbar-go" href="#reservar"><span>Ver disponibilidad</span><small>desde 80 €/día · recogida gratis en el aeropuerto</small></a></div>'+MBARJS+'')],'tc-mbar-sec',inner=False))
 tpl={'version':'0.4','title':'TutuCamper · Inicio','type':'page','content':S,'page_settings':{'hide_title':'yes'}}
 json.dump(tpl,open(sys.argv[4],'w',encoding='utf8'),ensure_ascii=False,indent=1)
 print('secciones:',len(S))

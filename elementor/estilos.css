@@ -344,3 +344,13 @@ body:has(.tc-hero) .entry-header,body:has(.tc-hero) .ast-archive-description{dis
  .tc-booker .wpbs_s-search-widget-datepicker-submit{width:100%!important;height:54px!important;min-height:54px}
  .e-con.tc-booker{padding:16px!important}
 }
+/* v9: recogida gratis en el aeropuerto destacada */
+.tc-usps .tc-usp-hot{background:#FFF6DC;border-radius:10px;padding:10px 12px;margin:-10px -12px}
+.tc-usps .tc-usp-hot .tc-ico{stroke:var(--tc-amber-d)}
+.tc-hero .tc-lead-light strong{color:var(--tc-amber)}
+@media (max-width:767px){.tc-usps .tc-usp-hot{grid-column:1/-1;margin:0;padding:10px 12px}.tc-usps .tc-usp-hot small{display:inline!important;margin-left:6px;color:var(--tc-amber-d)!important;font-weight:700}}
+.tc-usps{grid-template-columns:repeat(7,1fr)}
+.tc-usps>div{padding:10px 12px;border-radius:10px}
+.tc-usps .tc-usp-hot{margin:0}
+@media(max-width:1024px){.tc-usps{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:767px){.tc-usps{grid-template-columns:1fr 1fr!important}.tc-usps>div{padding:4px 0}.tc-usps .tc-usp-hot{padding:10px 12px}}
