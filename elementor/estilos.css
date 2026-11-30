@@ -321,3 +321,9 @@
  .tc-faq summary h3{font-size:16px!important;line-height:1.35}
  .e-con.tc-faq-head .elementor-button{width:100%}
 }
+/* v7.1: anular márgenes laterales de Astra para que las secciones vayan de borde a borde */
+body:has(.tc-hero) .ast-container,body:has(.tc-hero) .site-content>.ast-container{padding-left:0!important;padding-right:0!important;max-width:100%!important;width:100%!important}
+body:has(.tc-hero) #primary,body:has(.tc-hero) .content-area{margin:0!important;padding:0!important;width:100%!important;max-width:100%!important}
+body:has(.tc-hero) .entry-header,body:has(.tc-hero) .ast-archive-description{display:none!important}
+.tc-booker .wpbs_s-search-widget-form>*{min-width:0!important}
+.tc-booker .wpbs_s-search-widget-field input{min-width:0!important;box-sizing:border-box!important;max-width:100%!important}
