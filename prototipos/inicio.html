@@ -517,6 +517,126 @@ td.n{font-weight:800;font-size:1.05rem}
 .timeline p{color:var(--muted)}
 .tl-tag{font:800 .74rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--aqua-ink)}
 @media (max-width:860px){.story-intro,.timeline{grid-template-columns:1fr}}
+/* Tarifas v3: tu precio en 2 toques */
+.tp-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.tp-from{background:var(--amber);color:var(--black);border-radius:16px;padding:20px 26px;display:grid;justify-items:center;text-align:center;line-height:1.1;min-width:180px}
+.tp-from b{font:900 3.4rem/1 var(--display);font-stretch:108%}
+.tp-from span{font-weight:700}
+.tp-from small{margin-top:10px;font-size:.85rem;font-weight:600}
+@media (max-width:760px){.tp-hero-grid{grid-template-columns:1fr}.tp-from{justify-items:start;text-align:left;grid-template-columns:auto auto auto;align-items:baseline;gap:6px;min-width:0}.tp-from b{font-size:2.4rem}.tp-from small{grid-column:1/-1;margin-top:4px}}
+.tp-board{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.5vw,36px);margin-top:-40px;box-shadow:0 30px 60px -36px rgba(0,0,0,.4);display:grid;gap:14px}
+.tp-h{font-size:clamp(1.5rem,3vw,2rem)}
+.tp-step{display:flex;align-items:center;gap:10px;font-weight:800;margin-top:6px}
+.tp-step b{width:28px;height:28px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.tp-vans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tp-van{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tp-van img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.tp-van b{display:block;font:800 1.05rem var(--display);font-stretch:106%}
+.tp-van small{color:var(--muted);font-weight:600}
+.tp-van[aria-checked="true"]{border-color:var(--amber);background:#FFFBEF;box-shadow:0 0 0 3px rgba(249,174,0,.2)}
+@media (max-width:700px){.tp-vans{grid-template-columns:1fr}}
+.tp-months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.tp-m{border:2px solid transparent;border-radius:10px;padding:10px 2px 8px;cursor:pointer;font:800 .9rem var(--body);display:grid;gap:6px;justify-items:center;background:var(--sand);color:var(--ink)}
+.tp-m i{display:block;width:80%;height:6px;border-radius:3px}
+.tp-m[aria-checked="true"]{border-color:var(--ink);background:#fff}
+@media (max-width:760px){.tp-months{grid-template-columns:repeat(6,1fr)}}
+.tp-result{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;background:var(--sand);border-radius:12px;padding:clamp(18px,3vw,28px);margin-top:6px;align-items:center}
+.tp-r-main{display:grid;gap:10px}
+.tp-r-main h3{font-size:1.2rem}
+.tp-r-price{font:900 clamp(2.4rem,5vw,3.4rem)/1 var(--display);font-stretch:108%;font-variant-numeric:tabular-nums}
+.tp-r-price small{font:700 1rem var(--body);color:var(--muted)}
+.tp-r-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tp-r-tags span{font-size:.82rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.tp-r-week{font-weight:700}
+.tp-r-week b{color:#1F7A4D}
+.tp-mini{display:grid;gap:4px}
+.tp-mini-w,.tp-mini-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.tp-mini-w span{text-align:center;font-size:.7rem;font-weight:800;color:var(--muted)}
+.tp-mini-g span{aspect-ratio:1.3;border-radius:5px;display:grid;place-items:center;font-size:.75rem;font-weight:700;position:relative}
+.tp-mini-g .sz-extra{color:#fff}
+.tp-mini-g .hol::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#C2410C}
+@media (max-width:760px){.tp-result{grid-template-columns:1fr}}
+.sz-baja{background:#CFE6E2}.sz-media{background:#FFE29A}.sz-alta{background:#F9AE00}.sz-extra{background:#1B1B1B;color:#fff}
+.tp-seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tp-s{border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden}
+.tp-s::before{content:"";position:absolute;inset:0 0 auto;height:8px}
+.tp-s.s1::before{background:#CFE6E2}.tp-s.s2::before{background:#FFE29A}.tp-s.s3::before{background:#F9AE00}.tp-s.s4::before{background:#1B1B1B}
+.tp-s h3{font-size:1.15rem;margin-top:6px}
+.tp-s .p{font:900 2.4rem/1 var(--display);font-stretch:108%;font-variant-numeric:tabular-nums}
+.tp-s .p small{font:700 .9rem var(--body);color:var(--muted)}
+.tp-s .when{color:var(--muted);font-size:.9rem}
+.tp-s .min{font-size:.82rem;font-weight:800;background:var(--sand);border-radius:6px;padding:4px 8px;justify-self:start}
+.tp-s .wk{font-size:.88rem;font-weight:700;color:#1F7A4D}
+@media (max-width:900px){.tp-seasons{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.tp-seasons{grid-template-columns:1fr}}
+.tp-timeline{display:grid;gap:6px}
+.tl-bar{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:28px}
+.tl-bar span{border-radius:4px}
+.tl-labels{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:.72rem;font-weight:800;color:var(--muted);text-align:center}
+.tp-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tp-col{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
+.tp-col h3{font-size:1.1rem}
+.tp-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tp-in{background:#F1F8F6;border-color:#CFE6E2}
+.tp-in li::before{content:"✓ ";color:#1F7A4D;font-weight:900}
+.tp-px li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.tp-px b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tp-out{background:var(--sand)}
+@media (max-width:900px){.tp-3{grid-template-columns:1fr}}
+
+/* Ficha de camper v3 */
+.cpx-crumbs{color:var(--muted);margin-bottom:14px}
+.cpx-crumbs a{color:var(--ink)}
+.cpx-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.cpx-head > div:first-child{display:grid;gap:10px;max-width:720px}
+.cpx-headside{display:grid;gap:4px;justify-items:end;text-align:right}
+.cpx-rating{font-weight:700;font-size:.92rem}
+.cpx-from{font-weight:700;color:var(--muted)}
+.cpx-from b{font:900 2.2rem var(--display);font-stretch:108%;color:var(--ink)}
+@media (max-width:700px){.cpx-headside{justify-items:start;text-align:left}}
+.cpx-gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:200px 200px;gap:10px;border-radius:14px;overflow:hidden}
+.cpx-gal button{padding:0;border:0;cursor:pointer;overflow:hidden;background:var(--sand)}
+.cpx-gal button:first-child{grid-row:1/3}
+.cpx-gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cpx-gal button:hover img{transform:scale(1.03)}
+@media (max-width:700px){.cpx-gal{grid-template-columns:1fr 1fr;grid-template-rows:230px 110px}.cpx-gal button:first-child{grid-row:auto;grid-column:1/3}}
+.cpx-facts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.cpx-facts li{background:var(--sand);border-radius:10px;padding:12px;display:grid;gap:2px;font-size:.85rem;color:var(--muted)}
+.cpx-facts b{font:800 1rem var(--display);font-stretch:106%;color:var(--ink)}
+.cpx-facts li.no b{color:#B4441C}
+.cpx-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"info bk";gap:40px;align-items:start;margin-top:32px}
+.cpx-grid .bk{grid-area:bk}
+.cpx-info{grid-area:info;display:grid;gap:34px;min-width:0}
+.cpx-info section{display:grid;gap:14px}
+.cpx-info h2{font-size:1.5rem}
+@media (max-width:920px){.cpx-grid{grid-template-columns:1fr;grid-template-areas:"bk" "info"}.cpx-grid .bk{position:static}}
+.cpx-hl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cpx-hl article{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:6px;align-content:start}
+.cpx-hl b{font:800 1.05rem var(--display);font-stretch:106%}
+.cpx-hl p{color:var(--muted);font-size:.93rem}
+.cpx-hl i{font-style:normal;font-size:1.5rem}
+@media (max-width:700px){.cpx-hl{grid-template-columns:1fr}}
+.cpx-zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cpx-zones div{background:var(--sand);border-radius:12px;padding:16px;display:grid;gap:4px}
+.cpx-zones span{font:800 .74rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--aqua-ink)}
+@media (max-width:520px){.cpx-zones{grid-template-columns:1fr}}
+.cpx-prices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cpx-prices div{border-radius:10px;padding:12px;display:grid;gap:2px;text-align:center}
+.cpx-prices b{font:900 1.5rem var(--display)}
+.cpx-prices small{font-weight:700;font-size:.78rem}
+@media (max-width:520px){.cpx-prices{grid-template-columns:1fr 1fr}}
+.cpx-alt{background:#FFF6DC;border:1px solid #F4D27A;border-radius:10px;padding:12px 14px;font-size:.92rem;display:grid;gap:8px}
+.cpx-alt div{display:flex;gap:8px;flex-wrap:wrap}
+.cpx-alt a{font-weight:800}
+.cpx-others{margin-top:56px;display:grid;gap:18px}
+.cpx-others-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cpx-other{display:grid;grid-template-columns:140px 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;background:#fff}
+.cpx-other img{width:100%;height:100%;object-fit:cover;min-height:120px}
+.cpx-other div{padding:16px;display:grid;gap:4px;align-content:center}
+.cpx-other b{font:800 1.1rem var(--display)}
+.cpx-other span{color:var(--muted);font-size:.9rem}
+@media (max-width:700px){.cpx-others-grid{grid-template-columns:1fr}}
+
 /* Pie */
 footer.site{background:var(--black);color:#A9A9A3;font-size:.93rem;padding-block:72px 120px;border-top:1px solid #222}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
@@ -933,20 +1053,24 @@ body.show-notes .note{display:block}
 <!-- ============ FICHA DE CAMPER ============ -->
 <section class="view" id="v-camper" hidden>
   <div class="wrap view-pad">
-    <a class="crumb" href="#resultados">← Volver a los resultados</a>
-    <div class="cp-grid">
-      <div class="cp-top">
+    <nav class="crumbs cpx-crumbs" aria-label="Migas de pan"><a href="#inicio">Inicio</a> › <a href="#campers">Campers</a> › <span id="cp-crumb"></span></nav>
+    <div class="cpx-head">
+      <div>
         <span class="kicker" id="cp-kicker"></span>
         <h1 class="view-title" id="cp-title"></h1>
         <p class="lead" id="cp-lead"></p>
-        <div class="gallery">
-          <img id="cp-img" src="img/miami.webp" alt="">
-          <div class="thumbs" id="cp-thumbs"></div>
-        </div>
       </div>
+      <div class="cpx-headside">
+        <p class="cpx-rating"><span class="stars">★★★★★</span> Excelente · 30 reseñas</p>
+        <p class="cpx-from">desde <b id="cp-price"></b> /día</p>
+      </div>
+    </div>
+    <div class="cpx-gal" id="cp-gal"></div>
+    <ul class="cpx-facts" id="cp-facts"></ul>
 
+    <div class="cpx-grid">
       <aside class="bk" id="bk" aria-label="Reserva">
-        <p class="note"><b>Cómo se monta · Caja de reserva</b>Calendario y formulario de WP Booking System, los mismos que ya tienes. En Elementor los subimos arriba (en el móvil, justo después de las fotos). En el plugin: extras como casillas, km como opciones, solo 3 datos, textos en español y botón "Reservar y pagar". El descuento del 7.º día sale del complemento Discounts y la señal del 10 % de los pagos parciales. Los colores y formas son el CSS que va dentro del archivo de Elementor.</p>
+        <p class="note"><b>Cómo se monta · Caja de reserva</b>Calendario y formulario de WP Booking System, con el CSS de tu marca. En el móvil va justo después de las fotos y los datos clave, no a 2,5 pantallas como ahora. Si la camper está ocupada en tus fechas, te sugiere las que sí están libres.</p>
         <div class="bk-head"><h2>Reserva tu camper</h2><span id="bk-from"></span></div>
         <div class="cal" id="cal">
           <div class="cal-nav">
@@ -959,7 +1083,7 @@ body.show-notes .note{display:block}
           <div class="cal-legend"><span class="lg av">Libre</span><span class="lg bkd">Reservado</span><span class="lg sel">Tus fechas</span></div>
         </div>
         <p class="cal-hint" id="cal-hint"></p>
-
+        <div class="cpx-alt" id="cp-alt" hidden></div>
         <form id="bk-form" novalidate>
           <p class="f-sub">Extras</p>
           <div class="opts" id="bk-extras"></div>
@@ -984,25 +1108,23 @@ body.show-notes .note{display:block}
         </form>
       </aside>
 
-      <div class="cp-info">
-        <p class="note"><b>Por qué así · SEO</b>Debajo de la reserva va el texto que lee Google: equipamiento, qué incluye y opiniones. Título SEO propuesto para esta ficha: <i id="cp-seo"></i>.</p>
-        <h2>Equipamiento</h2>
-        <ul class="cp-specs" id="cp-specs"></ul>
-        <h2>Qué incluye el alquiler</h2>
-        <ul class="cp-inc">
-          <li>150 km por día, acumulables</li><li>Seguro a todo riesgo</li><li>Segundo conductor gratis</li><li>Ruta personalizada gratis</li><li>Utensilios de cocina</li><li>Mesa y 2 sillas exteriores</li><li>Cuñas niveladoras y manguera</li><li>Kit de limpieza</li>
-        </ul>
-        <h2>Detalles del vehículo</h2>
-        <ul class="cp-det" id="cp-det"></ul>
-        <div class="cp-review">
-          <span class="stars" aria-label="5 estrellas">★★★★★</span>
-          <blockquote>"Alquilamos la camper durante una semana y hemos estado encantados. Está equipada con todo, incluso ducha. Jordi ha estado atento a todas nuestras dudas incluso durante el viaje."</blockquote>
-          <p><b>Katerin Ariza</b> · Reseña de Google · <a href="#nosotros">Ver las 30 reseñas</a></p>
-        </div>
+      <div class="cpx-info">
+        <p class="note"><b>SEO · Ficha</b>Título SEO: <i id="cp-seo"></i>. Debajo de la reserva va el texto que lee Google: lo que la hace especial, cómo es por dentro, precios y preguntas propias de esta camper.</p>
+        <section><h2>Por qué te va a encantar</h2><div class="cpx-hl" id="cp-hl"></div></section>
+        <section><h2>Cómo es por dentro</h2><div class="cpx-zones" id="cp-zones"></div></section>
+        <section><h2>Equipamiento</h2><ul class="cp-specs" id="cp-specs"></ul></section>
+        <section><h2>Incluido en el alquiler</h2><ul class="cp-inc"><li>150 km por día, acumulables</li><li>Seguro a todo riesgo</li><li>Segundo conductor gratis</li><li>Ruta personalizada gratis</li><li>Utensilios de cocina</li><li>Mesa y 2 sillas exteriores</li><li>Cuñas niveladoras y manguera</li><li>Asistencia 24 h</li></ul></section>
+        <section><h2 id="cp-ptitle">Precio en 2027</h2><div class="cpx-prices" id="cp-prices"></div><p class="hint">Por cada semana, 1 día gratis. <a href="#tarifas">Ver el calendario de temporadas</a></p></section>
+        <section class="cp-review"><span class="stars" aria-label="5 estrellas">★★★★★</span><blockquote id="cp-quote"></blockquote><p id="cp-qwho"></p></section>
+        <section><h2 id="cp-ftitle">Preguntas</h2><div class="faq" id="cp-faq"></div></section>
+        <section><h2>Detalles del vehículo</h2><ul class="cp-det" id="cp-det"></ul><p class="demo-tag" id="cp-demo" hidden></p></section>
       </div>
     </div>
+
+    <section class="cpx-others"><h2>Otras campers</h2><div class="cpx-others-grid" id="cp-others"></div></section>
   </div>
 </section>
+
 
 <!-- ============ GRACIAS ============ -->
 <section class="view" id="v-gracias" hidden>
@@ -1237,37 +1359,51 @@ body.show-notes .note{display:block}
 
 <!-- ============ TARIFAS ============ -->
 <section class="view" id="v-tarifas" hidden>
-  <div class="tf-hero">
+  <div class="tf-hero tp-hero">
     <div class="wrap">
-      <p class="note"><b>SEO · Página de tarifas</b>URL: <i>/tarifas/</i>. Título: <i>Precio alquiler camper Málaga 2027 · Desde 80 €/día | TutuCamper</i>. Meta descripción: <i>Tarifas 2027 de alquiler de campers en Málaga desde 80 €/día: calendario de temporadas con Semana Santa y puentes de Andalucía, extras y condiciones. 7.º día gratis.</i> Palabras clave: precio alquiler camper Málaga, cuánto cuesta alquilar una camper, alquiler camper Semana Santa Málaga, alquiler camper agosto Málaga.</p>
+      <p class="note"><b>SEO · Tarifas</b>URL: <i>/tarifas/</i>. Título: <i>Precio alquiler camper Málaga 2027 · Desde 80 €/día | TutuCamper</i>. Meta: <i>¿Cuánto cuesta alquilar una camper en Málaga? Desde 80 €/día con 150 km diarios y seguro a todo riesgo. Mira tu precio por mes en 2 toques: Semana Santa, verano, Feria y puentes de Andalucía.</i></p>
       <nav class="crumbs" aria-label="Migas de pan"><a href="#inicio">Inicio</a> › <span>Tarifas</span></nav>
-      <span class="kicker" style="color:var(--aqua)">Tarifas 2027</span>
-      <h1 class="view-title">Precio del alquiler de camper en Málaga</h1>
-      <p class="lead">Pagas por día, según la camper y la temporada, con IVA incluido. Aquí tienes los precios, el calendario de 2027 con Semana Santa y los puentes de Andalucía, qué va incluido y qué es opcional.</p>
-      <div class="tf-tabs" role="navigation" aria-label="Secciones de tarifas">
-        <button type="button" data-jump="tf-precios">Precios</button><button type="button" data-jump="tf-calc">Calcular</button><button type="button" data-jump="tf-cal">Calendario 2027</button><button type="button" data-jump="tf-extras">Extras</button><button type="button" data-jump="tf-cond">Condiciones</button>
+      <div class="tp-hero-grid">
+        <div>
+          <span class="kicker" style="color:var(--aqua)">Tarifas 2027 · IVA incluido</span>
+          <h1 class="view-title">¿Cuánto cuesta alquilar una camper en Málaga?</h1>
+          <p class="lead">Elige camper y mes, y lo ves al momento. Sin letra pequeña: el precio incluye kilómetros, seguro a todo riesgo y segundo conductor.</p>
+        </div>
+        <div class="tp-from"><span>desde</span><b>80 €</b><span>al día</span><small>Por cada semana,<br><strong>1 día gratis</strong></small></div>
       </div>
     </div>
   </div>
 
   <div class="wrap view-pad tf">
-    <!-- Precios por temporada -->
-    <section class="tf-sec" id="tf-precios">
-      <p class="note"><b>Por qué así</b>Como en la web de referencia, pero más fácil: una fila por temporada con cuándo es, el mínimo de días y el precio de cada camper. El cliente encuentra su precio en 5 segundos. Temporadas, mínimos y fechas son mi propuesta para Málaga: revísalos.</p>
-      <div class="season-table" role="table" aria-label="Precio por día según temporada">
-        <div class="st-row st-head" role="row"><span role="columnheader">Temporada</span><span role="columnheader">Miami · Capri<small>2 plazas</small></span><span role="columnheader">Ginevra<small>4 plazas</small></span></div>
-        <div class="st-row" role="row"><span class="st-name" role="cell"><i class="sw s-baja"></i><b>Baja</b><small>Enero, febrero, principios de marzo, noviembre y principios de diciembre · mínimo 2 días</small></span><span class="st-p" role="cell" data-l="Miami · Capri">80 €</span><span class="st-p" role="cell" data-l="Ginevra">115 €</span></div>
-        <div class="st-row" role="row"><span class="st-name" role="cell"><i class="sw s-media"></i><b>Media</b><small>Primavera y otoño, Reyes, puentes de Andalucía y Navidad · mínimo 3 días</small></span><span class="st-p" role="cell" data-l="Miami · Capri">90 €</span><span class="st-p" role="cell" data-l="Ginevra">125 €</span></div>
-        <div class="st-row" role="row"><span class="st-name" role="cell"><i class="sw s-alta"></i><b>Alta</b><small>Semana Santa, del 18 de junio al 15 de julio y del 1 al 15 de septiembre · mínimo 5 días</small></span><span class="st-p" role="cell" data-l="Miami · Capri">95 €</span><span class="st-p" role="cell" data-l="Ginevra">135 €</span></div>
-        <div class="st-row" role="row"><span class="st-name" role="cell"><i class="sw s-extra"></i><b>Extra</b><small>Del 16 de julio al 31 de agosto, con la Feria de Málaga · mínimo 7 días</small></span><span class="st-p" role="cell" data-l="Miami · Capri">100 €</span><span class="st-p" role="cell" data-l="Ginevra">150 €</span></div>
-      </div>
-      <p class="tf-foot">Precio por día con IVA incluido. Incluye 150 km diarios, seguro a todo riesgo, segundo conductor y asistencia 24 h. <b>Por cada semana, un día gratis.</b></p>
+    <!-- Tu precio en 2 toques -->
+    <section class="tp-board" aria-labelledby="tp-t">
+      <p class="note"><b>Por qué así</b>Nadie quiere leer una tabla de 40 modelos (como Piqueras) ni buscar su día en un calendario de 365 casillas. Aquí el cliente toca su camper y su mes y ve el precio y la temporada en un vistazo. El calendario día a día queda debajo para quien lo quiera.</p>
+      <h2 id="tp-t" class="tp-h">Tu precio en 2 toques</h2>
+      <p class="tp-step"><b>1</b>Elige camper</p>
+      <div class="tp-vans" id="tp-vans" role="radiogroup" aria-label="Camper"></div>
+      <p class="tp-step"><b>2</b>¿Cuándo viajas?</p>
+      <div class="tp-months" id="tp-months" role="radiogroup" aria-label="Mes"></div>
+      <div class="tp-result" id="tp-result" aria-live="polite"></div>
     </section>
 
-    <!-- Calculadora -->
+    <!-- Temporadas -->
+    <section class="tf-sec" id="tf-precios">
+      <div class="sec-head"><span class="kicker">Temporadas 2027</span><h2>Cuatro temporadas, precios claros</h2><p class="lead" id="tp-season-lead">Precios por día de la Camper Miami.</p></div>
+      <div class="tp-seasons" id="tp-seasons"></div>
+      <div class="tp-timeline" aria-hidden="true"><div class="tl-bar" id="tl-bar"></div><div class="tl-labels" id="tl-labels"></div></div>
+      <details class="exact">
+        <summary>Ver el calendario día a día, las fechas exactas y los festivos</summary>
+        <div class="cal-legend2"><span><i class="sw s-baja"></i>Baja</span><span><i class="sw s-media"></i>Media</span><span><i class="sw s-alta"></i>Alta</span><span><i class="sw s-extra"></i>Extra</span><span><i class="hol-dot"></i>Festivo</span></div>
+        <div class="year-wrap"><div class="year" id="year"></div></div>
+        <div class="exact-grid" id="exact"></div>
+        <p class="demo-tag">Festivos oficiales de Andalucía 2027 (BOJA) y locales de Málaga capital. Feria de Málaga prevista del 14 al 21 de agosto.</p>
+      </details>
+    </section>
+
+    <!-- Calculadora exacta -->
     <section class="calc" id="tf-calc" aria-labelledby="calc-t">
       <div class="calc-form">
-        <h2 id="calc-t">Calcula tu precio</h2>
+        <h2 id="calc-t">¿Ya tienes fechas? Calcula el total</h2>
         <div class="field"><label for="c-van">Camper</label>
           <select id="c-van"><option value="miami">Miami · 2 plazas</option><option value="capri">Capri · 2 plazas</option><option value="ginevra">Ginevra · 4 plazas</option></select></div>
         <div class="calc-2">
@@ -1287,83 +1423,34 @@ body.show-notes .note{display:block}
       </div>
     </section>
 
-    <!-- Calendario 2027 -->
-    <section class="tf-sec" id="tf-cal">
-      <div class="sec-head"><span class="kicker">Calendario 2027</span><h2>¿Qué temporada son tus fechas?</h2><p class="lead">Cada fila es un mes y cada casilla, un día. Busca tus fechas y el color te dice la temporada. Los puntos son festivos en Andalucía y Málaga.</p></div>
-      <div class="cal-legend2"><span><i class="sw s-baja"></i>Baja · 80 €</span><span><i class="sw s-media"></i>Media · 90 €</span><span><i class="sw s-alta"></i>Alta · 95 €</span><span><i class="sw s-extra"></i>Extra · 100 €</span><span><i class="hol-dot"></i>Festivo</span></div>
-      <div class="year-wrap"><div class="year" id="year"></div></div>
-      <p class="hint year-hint">Desliza para ver todo el mes →</p>
-      <details class="exact">
-        <summary>Ver las fechas exactas de cada temporada y los festivos</summary>
-        <div class="exact-grid" id="exact"></div>
-      </details>
-      <p class="demo-tag">Festivos: calendario oficial de Andalucía 2027 (BOJA) y locales de Málaga capital. Feria de Málaga 2027 prevista del 14 al 21 de agosto, pendiente de confirmar.</p>
-    </section>
-
-    <!-- Ofertas -->
-    <section class="tf-sec tf-2">
-      <div class="tf-offer">
-        <span class="kicker" style="color:var(--black)">Viajes largos</span>
-        <h2>Por cada semana, un día gratis</h2>
-        <p>Se descuenta solo al reservar, en cualquier temporada.</p>
-        <ul class="long"><li><b>7 días</b><span>1 día gratis</span></li><li><b>14 días</b><span>2 días gratis</span></li><li><b>21 días</b><span>3 días gratis</span></li></ul>
-        <p class="tf-ex"><b>Ejemplo:</b> Miami, 7 días en temporada baja → 560 € − 80 € = <b>480 €</b></p>
-      </div>
-      <div class="tf-pay">
-        <span class="kicker">Cómo se paga</span>
-        <h2>Reserva con solo un 10 %</h2>
-        <ol class="pay-steps">
-          <li><b>Hoy: 10 % de señal</b> con tarjeta, para asegurar tus fechas.</li>
-          <li><b>7 días antes de salir:</b> el resto del alquiler.</li>
-          <li><b>En la recogida: fianza de 950 €</b>, que se devuelve al entregar la camper en buen estado.</li>
-        </ol>
-        <p class="hint">Semana Santa y agosto se llenan antes. Si quieres esos días, no lo dejes para el final.</p>
-      </div>
-    </section>
-
-    <!-- Incluido -->
+    <!-- Incluido / Extras / Condiciones en 3 columnas -->
     <section class="tf-sec">
-      <div class="sec-head"><span class="kicker">Sin sorpresas</span><h2>Qué incluye el precio</h2></div>
-      <ul class="incl">
-        <li><b>150 km por día</b><span>Acumulables: 7 días = 1.050 km</span></li>
-        <li><b>Seguro a todo riesgo</b><span>Con asistencia 24 h</span></li>
-        <li><b>Segundo conductor</b><span>Sin coste extra</span></li>
-        <li><b>Ruta personalizada</b><span>La preparamos contigo</span></li>
-        <li><b>Ducha y WC portátil</b><span>En las 3 campers</span></li>
-        <li><b>Placa solar</b><span>Más autonomía</span></li>
-        <li><b>Cocina equipada</b><span>Utensilios, menaje y nevera</span></li>
-        <li><b>Mesa, sillas y kit camper</b><span>Cuñas, manguera y limpieza</span></li>
-      </ul>
-      <p class="tf-foot"><b>Corre de tu cuenta:</b> combustible, peajes y campings o áreas de autocaravanas.</p>
-    </section>
-
-    <!-- Extras -->
-    <section class="tf-sec" id="tf-extras">
-      <div class="sec-head"><span class="kicker">Opcional</span><h2>Extras</h2><p class="lead">Los añades al reservar, con una casilla.</p></div>
-      <div class="ex-groups">
-        <div class="ex-g"><h3>Los más pedidos</h3><ul><li><span>Mascota</span><b>13 €/día</b></li><li><span>Ropa de cama</span><b>20 €</b></li><li><span>Bombona de gas</span><b>39,95 €</b></li></ul></div>
-        <div class="ex-g"><h3>Para ir más lejos</h3><ul><li><span>Pack 500 km</span><b>109,95 €</b></li><li><span>Pack 1.000 km</span><b>199,95 €</b></li><li><span>Kilómetro extra sin pack</span><b>0,25 €</b></li></ul></div>
-        <div class="ex-g"><h3>Para ir más tranquilo</h3><ul><li><span>Limpieza final</span><b>45 €</b></li><li><span>Recogida antes de las 9:00</span><b>40 €</b></li><li><span>Devolución de 19:00 a 23:00</span><b>40 €</b></li></ul></div>
+      <div class="sec-head"><span class="kicker">Todo claro</span><h2>Qué pagas y qué no</h2></div>
+      <div class="tp-3">
+        <div class="tp-col tp-in"><h3>✓ Incluido siempre</h3><ul>
+          <li>150 km/día acumulables</li><li>Seguro a todo riesgo y asistencia 24 h</li><li>Segundo conductor</li><li>Ruta personalizada</li><li>Ducha, WC portátil y placa solar</li><li>Cocina equipada, mesa y sillas</li></ul></div>
+        <div class="tp-col"><h3>＋ Extras, si los quieres</h3><ul class="tp-px">
+          <li><span>Mascota</span><b>13 €/día</b></li><li><span>Pack 500 km</span><b>109,95 €</b></li><li><span>Pack 1.000 km</span><b>199,95 €</b></li><li><span>Limpieza final</span><b>45 €</b></li><li><span>Ropa de cama</span><b>20 €</b></li><li><span>Bombona de gas</span><b>39,95 €</b></li><li><span>Recogida antes de las 9 h</span><b>40 €</b></li><li><span>Devolución 19-23 h</span><b>40 €</b></li></ul></div>
+        <div class="tp-col tp-out"><h3>€ Corre de tu cuenta</h3><ul><li>Combustible</li><li>Peajes</li><li>Campings y áreas</li><li>Km extra sin pack: 0,25 €</li></ul>
+          <h3 style="margin-top:14px">💳 Cómo se paga</h3><ul><li><b>10 %</b> al reservar</li><li>El resto, 7 días antes</li><li>Fianza de 950 € en la recogida, se devuelve</li></ul></div>
       </div>
     </section>
 
     <!-- Condiciones -->
     <section class="tf-sec" id="tf-cond">
-      <div class="sec-head"><span class="kicker">Condiciones</span><h2>Lo importante, a la vista</h2></div>
+      <div class="sec-head"><span class="kicker">Condiciones</span><h2>Antes de reservar</h2></div>
       <div class="faq">
-        <details open><summary>Duración mínima: de 2 a 7 días según la temporada</summary><p>Baja: 2 días. Media: 3. Alta: 5. Extra: 7. Si necesitas menos días, escríbenos y lo miramos.</p></details>
-        <details><summary>Kilómetros: 150 al día, acumulables</summary><p>En 7 días tienes 1.050 km para usar como quieras. Si haces más, añade un pack de 500 km (109,95 €) o de 1.000 km (199,95 €). Sin pack, el kilómetro extra cuesta 0,25 €.</p></details>
-        <details><summary>Seguro y fianza</summary><p>Todas las reservas incluyen seguro a todo riesgo y asistencia 24 h. En la recogida se deja una fianza de 950 €, que se devuelve al entregar la camper en el mismo estado.</p></details>
-        <details><summary>Pago</summary><p>10 % de señal al reservar, con tarjeta. El resto, 7 días antes de la salida.</p></details>
-        <details><summary>Recogida y devolución en Málaga</summary><p>En C. del Jalón, 8 (Carretera de Cádiz), cerca del aeropuerto. Recogida desde las 9:00 y devolución antes de las 19:00. Se devuelve con el depósito de combustible lleno y los depósitos de aguas y del WC vacíos, o añade la limpieza final.</p></details>
-        <details><summary>Mascotas</summary><p>Bienvenidas en las 3 campers por 13 € al día, que cubren la limpieza especial.</p></details>
-        <details><summary>Cancelación flexible</summary><p>Te explicamos las condiciones exactas al reservar.</p></details>
+        <details open><summary>¿Cuántos días mínimo?</summary><p>Depende de la temporada: baja 2 días, media 3, alta 5 y extra 7. Si necesitas menos, escríbenos y lo miramos.</p></details>
+        <details><summary>¿Dónde y cuándo se recoge?</summary><p>En Málaga, C. del Jalón, 8 (Carretera de Cádiz), cerca del aeropuerto. Recogida desde las 9:00 y devolución antes de las 19:00.</p></details>
+        <details><summary>¿Cómo se devuelve?</summary><p>Con el depósito de combustible lleno y los de aguas y WC vacíos, o añade la limpieza final por 45 €.</p></details>
+        <details><summary>¿Y si viajo con mi perro?</summary><p>Bienvenido en las 3 campers por 13 € al día, que cubren la limpieza especial.</p></details>
+        <details><summary>¿Puedo cancelar?</summary><p>Sí, tenemos cancelación flexible. Te explicamos las condiciones exactas al reservar.</p></details>
       </div>
     </section>
 
     <div class="tf-cta">
-      <h2>¿Ya sabes tus fechas?</h2>
-      <p>Mira qué campers están libres y reserva en 2 minutos.</p>
+      <h2>Semana Santa y agosto vuelan</h2>
+      <p>Mira qué campers están libres y asegura tus fechas con solo un 10 %.</p>
       <div class="row"><a class="btn btn-amber" href="#reservar">Ver disponibilidad →</a><a class="btn btn-wa" href="#contacto">Preguntar por WhatsApp</a></div>
     </div>
   </div>
@@ -1446,8 +1533,8 @@ body.show-notes .note{display:block}
   // Temporadas 2027 (propuesta para Málaga): [desde, hasta, temporada, motivo]. Fuera de estos rangos: baja.
   var RANGES=[
     ['2026-12-04','2026-12-08','media','puente de diciembre'],['2026-12-18','2026-12-31','media','Navidad'],
-    ['2027-01-01','2027-01-10','media','Año Nuevo y Reyes'],['2027-02-26','2027-03-01','media','puente del Día de Andalucía'],
-    ['2027-03-19','2027-03-28','alta','Semana Santa'],['2027-03-29','2027-06-17','media','primavera'],
+    ['2027-01-01','2027-01-06','media','Año Nuevo y Reyes'],['2027-02-26','2027-03-01','media','puente del Día de Andalucía'],
+    ['2027-03-19','2027-03-28','alta','Semana Santa'],['2027-04-30','2027-06-17','media','puente de mayo y primavera'],
     ['2027-06-18','2027-07-15','alta','inicio del verano'],['2027-07-16','2027-08-31','extra','verano y Feria de Málaga'],
     ['2027-09-01','2027-09-15','alta','septiembre'],['2027-09-16','2027-11-01','media','otoño y puentes de octubre y noviembre'],
     ['2027-12-03','2027-12-08','media','puente de diciembre'],['2027-12-17','2027-12-31','media','Navidad']];
@@ -1520,18 +1607,53 @@ body.show-notes .note{display:block}
   }
 
   /* ---------- Ficha + calendario ---------- */
+  /* ---------- Ficha de camper: contenido propio de cada una ---------- */
+  var CP={
+    miami:{tag:'La escapada perfecta para dos por la Costa del Sol',heat:true,veh:'Nissan NV400',
+      hl:[['🚐','Fácil de conducir','Con carnet B y medidas de furgoneta. Ideal si es tu primera vez en camper.'],['🔥','Con calefacción','Para viajar también en invierno, cuando la Costa del Sol está tranquila y más barata.'],['🚿','Todo a bordo','Ducha, WC portátil, cocina y nevera: no dependes de campings.']],
+      zones:[['Dormir','Cama de matrimonio para dos.'],['Cocinar','Fogones, fregadero, nevera y menaje completo.'],['Asearse','Ducha y WC portátil.'],['Energía','Placa solar para luces y cargar el móvil.']],
+      quote:['"En mayo alquilamos una camper de 2 personas y la experiencia fue fantástica. Jordi ha sido flexible y súper atento en todo momento."','aparra · Reseña de Google']},
+    capri:{tag:'Autonomía total para dormir frente al mar',heat:false,veh:'Ford Transit',
+      hl:[['☀️','Duerme donde quieras','Placa solar, WC portátil y ducha con agua caliente: más días sin buscar enchufes.'],['❄️','A/A en cabina','Conduce fresco en verano, la época para la que está pensada.'],['🛏️','Cama de 1,45 × 1,85 m','Cama de matrimonio con mosquiteras y oscurecedores.']],
+      zones:[['Dormir','Cama de matrimonio de 1,45 × 1,85 m, mosquiteras y oscurecedores.'],['Cocinar','Cocina de gas, fregadero, nevera y congelador.'],['Asearse','Ducha con agua caliente y WC portátil.'],['Energía','Placa solar, tomas 12 V/USB y radio Bluetooth.']],
+      quote:['"La comunicación fue muy rápida y fácil. Todo fue como esperábamos y la camper era fácil de conducir y no dio ningún problema."','Davide · Reseña de Google (traducida)']},
+    ginevra:{tag:'Espacio para toda la familia',heat:true,veh:'Peugeot Boxer',
+      hl:[['👨‍👩‍👧‍👦','4 plazas para dormir','Cama doble y literas: viajad juntos sin renunciar a la comodidad.'],['🔥','Con calefacción','Escapadas en familia todo el año.'],['🎒','Sitio para todo','Espacio para equipaje, juegos y todo lo que necesitéis.']],
+      zones:[['Dormir','Cama doble y literas para 4 personas.'],['Cocinar','Fogones, fregadero, nevera y menaje para 4.'],['Asearse','Ducha y WC portátil.'],['Energía','Placa solar.']],
+      quote:['"¡Hemos pasado un fin de semana genial! La camper estaba muy limpia y bien equipada para 4 personas."','Lucas Arias · Reseña de Google'],demo:'Vehículo deducido de las fotos (Peugeot Boxer): confírmalo.'}
+  };
   function renderCamper(){
-    var x=VANS[st.van];
-    $('cp-kicker').textContent=x.kicker;$('cp-title').textContent=x.name;$('cp-lead').textContent=x.lead;$('cp-seo').textContent=x.seo;
-    $('bk-from').textContent='desde '+x.price.baja+' €/día';
-    $('cp-img').src=x.imgs[0];$('cp-img').alt=x.name;
-    $('cp-thumbs').innerHTML=x.imgs.map(function(s,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-img="'+s+'"><img src="'+s+'" alt="Foto '+(i+1)+' de la '+x.name+'"></button>'}).join('');
+    var x=VANS[st.van],c=CP[st.van];
+    $('cp-crumb').textContent=x.name;$('cp-kicker').textContent=x.kicker;$('cp-title').textContent=x.name;$('cp-lead').textContent=c.tag;$('cp-seo').textContent=x.seo;
+    $('cp-price').textContent=x.price.baja+' €';$('bk-from').textContent='desde '+x.price.baja+' €/día';
+    $('cp-gal').innerHTML=x.imgs.map(function(s,i){return '<button type="button" data-gal="'+i+'" aria-label="Ver foto '+(i+1)+'"><img src="'+s+'" alt="'+x.kicker+' · foto '+(i+1)+'"></button>'}).join('');
+    var f=[[x.pax+' plazas','para dormir'],['Ducha','a bordo'],['WC','portátil'],['Placa solar','más autonomía'],[c.heat?'Calefacción':'Sin calefacción',c.heat?'todo el año':'ideal primavera-otoño',!c.heat],['Carnet B','de coche'],['Manual',c.veh]];
+    $('cp-facts').innerHTML=f.map(function(a){return '<li'+(a[2]?' class="no"':'')+'><b>'+a[0]+'</b>'+a[1]+'</li>'}).join('');
+    $('cp-hl').innerHTML=c.hl.map(function(h){return '<article><i aria-hidden="true">'+h[0]+'</i><b>'+h[1]+'</b><p>'+h[2]+'</p></article>'}).join('');
+    $('cp-zones').innerHTML=c.zones.map(function(z){return '<div><span>'+z[0]+'</span>'+z[1]+'</div>'}).join('');
     $('cp-specs').innerHTML=x.specs.map(function(s){return '<li>'+s+'</li>'}).join('');
     $('cp-det').innerHTML=x.det.map(function(s){return '<li>'+s+'</li>'}).join('');
-    if(st.from&&st.to&&!rangeFree(st.van,st.from,st.to)){st.from=null;st.to=null;$('cal-hint').textContent='Esta camper está ocupada en las fechas que buscaste. Elige otras en el calendario.'}else hint();
-    var base=st.from||(function(){var d=today();d.setDate(d.getDate()+30);return d})();calY=base.getFullYear();calM=base.getMonth();
+    var dm=$('cp-demo');dm.hidden=!c.demo;dm.textContent=c.demo||'';
+    $('cp-ptitle').textContent='Precio de la '+x.name+' en 2027';
+    $('cp-prices').innerHTML=['baja','media','alta','extra'].map(function(s){return '<div class="sz-'+s+'"><small>'+s.charAt(0).toUpperCase()+s.slice(1)+'</small><b>'+x.price[s]+' €</b><small>mín. '+{baja:2,media:3,alta:5,extra:7}[s]+' días</small></div>'}).join('');
+    $('cp-quote').textContent=c.quote[0];$('cp-qwho').textContent=c.quote[1];
+    $('cp-ftitle').textContent='Preguntas sobre la '+x.name;
+    var fq=[['¿Qué carnet necesito?','El carnet B normal de coche.'],['¿Tiene calefacción?',c.heat?'Sí, para viajar cómodo también en invierno.':'No. Es perfecta de primavera a otoño; en invierno te recomendamos la Miami o la Ginevra, que sí la tienen.'],['¿Tiene ducha y WC?','Sí, ducha y WC portátil.'],['¿Puedo llevar a mi perro?','Sí, por 13 € al día.'],['¿Cuántos kilómetros incluye?','150 km por día, acumulables. Puedes añadir packs de 500 o 1.000 km.']];
+    $('cp-faq').innerHTML=fq.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('');
+    $('cp-others').innerHTML=ORDER.filter(function(v){return v!==st.van}).map(function(v){var o=VANS[v];return '<a class="cpx-other" href="#camper-'+v+'"><img src="'+o.imgs[0]+'" alt="'+o.name+'"><div><b>'+o.name+'</b><span>'+CP[v].tag+'</span><span>'+o.pax+' plazas · desde '+o.price.baja+' €/día</span></div></a>'}).join('');
+    var alt=$('cp-alt');alt.hidden=true;
+    if(st.from&&st.to&&!rangeFree(st.van,st.from,st.to)){
+      var free=ORDER.filter(function(v){return v!==st.van&&rangeFree(v,st.from,st.to)});
+      $('cal-hint').textContent='La '+x.name+' está ocupada del '+fmt(st.from)+' al '+fmt(st.to)+'. Elige otras fechas en el calendario.';
+      if(free.length){alt.innerHTML='<b>Libres en esas fechas:</b><div>'+free.map(function(v){return '<a href="#camper-'+v+'">'+VANS[v].name+' →</a>'}).join('')+'</div>';alt.hidden=false}
+      else{var keepF=st.from,keepT=st.to;alt.hidden=true}
+      st.from=null;st.to=null;
+    } else hint();
+    var base=st.from||window.__calStart||(function(){var d=today();d.setDate(d.getDate()+30);return d})();window.__calStart=null;calY=base.getFullYear();calM=base.getMonth();
     renderCal();renderOpts();renderPrice();
   }
+  document.addEventListener('click',function(e){var g=e.target.closest('[data-gal]');if(!g||+g.dataset.gal===0)return;var box=$('cp-gal'),first=box.children[0].querySelector('img'),im=g.querySelector('img'),t=first.src;first.src=im.src;im.src=t});
+
   function hint(){
     var h=$('cal-hint');
     if(!st.from)h.textContent='Toca el día de recogida y después el de devolución.';
@@ -1560,7 +1682,6 @@ body.show-notes .note{display:block}
   });
   $('cal-prev').addEventListener('click',function(){calM--;if(calM<0){calM=11;calY--}renderCal()});
   $('cal-next').addEventListener('click',function(){calM++;if(calM>11){calM=0;calY++}renderCal()});
-  $('cp-thumbs').addEventListener('click',function(e){var b=e.target.closest('button[data-img]');if(!b)return;$('cp-img').src=b.dataset.img;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)})});
 
   function renderOpts(){
     $('bk-extras').innerHTML=EXTRAS.map(function(e){return '<label class="opt"><input type="checkbox" data-ex="'+e.id+'"'+(st.ex[e.id]?' checked':'')+'><span>'+e.n+'<small>'+e.d+'</small></span><span class="p">'+(e.day?eur(e.p)+'/día':'+'+eur(e.p))+'</span></label>'}).join('');
@@ -1602,8 +1723,14 @@ body.show-notes .note{display:block}
     var l=st.last;$('t-sum').textContent=l?(l.van+' · '+fmt(l.from)+' → '+fmt(l.to)+' ('+l.n+' días). Total '+eur(l.total)+', pagado hoy '+eur(l.now)+'. Esto es un prototipo: no se ha cobrado nada.'):'Esto es un prototipo: no se ha cobrado nada.';
   }
 
-  /* ---------- Página de tarifas 2027 ---------- */
+  /* ---------- Tarifas: tu precio en 2 toques ---------- */
   var MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  var MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var SNAME={baja:'Baja',media:'Media',alta:'Alta',extra:'Extra'},SORD=['baja','media','alta','extra'];
+  var SWHEN={baja:'Invierno y abril después de Semana Santa',media:'Primavera, otoño, puentes y Navidad',alta:'Semana Santa, inicio del verano y septiembre',extra:'Pleno verano y Feria de Málaga'};
+  var tp={van:'miami',m:null};
+  function monthMix(m){var c={},n=new Date(2027,m+1,0).getDate();for(var d=1;d<=n;d++){var s=season(new Date(2027,m,d));c[s]=(c[s]||0)+1}return c}
+  function domSeason(m){var c=monthMix(m),best=null;SORD.forEach(function(s){if(c[s]&&(!best||c[s]>=c[best]))best=s});return best}
   function renderTarifas(){
     var y=$('year');
     if(!y.dataset.done){
@@ -1613,18 +1740,53 @@ body.show-notes .note{display:block}
           h+='<span class="yd '+s+(wd===0||wd===6?' we':'')+(hol?' hol':'')+'" title="'+dt.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})+' · '+s+(hol?' · '+hol:'')+'"></span>'}
         h+='</div>'}
       y.innerHTML=h;y.dataset.done='1';
-      var names={baja:'Temporada baja',media:'Temporada media',alta:'Temporada alta',extra:'Temporada extra'},g={baja:[],media:[],alta:[],extra:[]};
+      var g={baja:[],media:[],alta:[],extra:[]};
       RANGES.forEach(function(r){if(r[0].slice(0,4)==='2027')g[r[2]].push(fmtR(r)+(r[3]?' ('+r[3]+')':''))});
-      g.baja=['El resto de días del año'];
-      var ex='';Object.keys(names).forEach(function(k){ex+='<div><h4><i class="sw s-'+k+'"></i>'+names[k]+'</h4><ul>'+g[k].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>'});
+      var ex='';SORD.forEach(function(k){ex+='<div><h4><i class="sw s-'+k+'"></i>Temporada '+SNAME[k].toLowerCase()+'</h4><ul>'+(g[k].length?g[k]:['El resto de días del año']).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>'});
       ex+='<div><h4><i class="hol-dot"></i>Festivos 2027</h4><ul>'+Object.keys(HOL).map(function(k){return '<li>'+parse(k).toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' · '+HOL[k]+'</li>'}).join('')+'</ul></div>';
       $('exact').innerHTML=ex;
+      // barra del año
+      $('tl-bar').innerHTML=MES.map(function(x,m){var n=new Date(2027,m+1,0).getDate(),stops=[],cur=null,start=0;
+        for(var d=1;d<=n+1;d++){var s=d<=n?season(new Date(2027,m,d)):null;if(s!==cur){if(cur)stops.push(COL[cur]+' '+(start/n*100)+'% '+((d-1)/n*100)+'%');cur=s;start=d-1}}
+        return '<span style="background:linear-gradient(90deg,'+stops.join(',')+')"></span>'}).join('');
+      $('tl-labels').innerHTML=MES.map(function(x){return '<span>'+x+'</span>'}).join('');
+      // botones de camper y meses
+      $('tp-vans').innerHTML=ORDER.map(function(v){var x=VANS[v];return '<button type="button" class="tp-van" role="radio" data-tpvan="'+v+'"><img src="'+x.imgs[0]+'" alt=""><span><b>'+x.name.replace('Camper ','')+'</b><small>'+x.pax+' plazas · desde '+x.price.baja+' €</small></span></button>'}).join('');
+      $('tp-months').innerHTML=MES.map(function(x,m){return '<button type="button" class="tp-m" role="radio" data-tpm="'+m+'">'+x+'<i class="sz-'+domSeason(m)+'"></i></button>'}).join('');
     }
+    if(tp.m===null){var base=st.from||(function(){var d=today();d.setMonth(d.getMonth()+1);return d})();tp.m=base.getFullYear()===2027?base.getMonth():0}
+    tpUpdate();
     if(!$('c-from').value){var a=st.from||(function(){var d=today();d.setDate(d.getDate()+30);return d})();var b=st.to||(function(){var d=new Date(a);d.setDate(d.getDate()+6);return d})();$('c-from').value=iso(a);$('c-to').value=iso(b)}
     calc();
   }
-  function fmtR(r){var a=parse(r[0]),b=parse(r[1]),o={day:'numeric',month:'short'};return a.getTime()===b.getTime()?a.toLocaleDateString('es-ES',o):a.toLocaleDateString('es-ES',o)+' – '+b.toLocaleDateString('es-ES',o)}
-  document.addEventListener('click',function(e){var b=e.target.closest('[data-jump]');if(b){var el=$(b.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
+  var COL={baja:'#CFE6E2',media:'#FFE29A',alta:'#F9AE00',extra:'#1B1B1B'};
+  function tpUpdate(){
+    var x=VANS[tp.van];
+    [].forEach.call($('tp-vans').children,function(b){b.setAttribute('aria-checked',b.dataset.tpvan===tp.van)});
+    [].forEach.call($('tp-months').children,function(b){b.setAttribute('aria-checked',+b.dataset.tpm===tp.m)});
+    var mix=monthMix(tp.m),ss=SORD.filter(function(s){return mix[s]}),ps=ss.map(function(s){return x.price[s]}),lo=Math.min.apply(null,ps),hi=Math.max.apply(null,ps);
+    var notes=[];RANGES.forEach(function(r){var a=parse(r[0]);if(a.getFullYear()===2027&&(a.getMonth()===tp.m||parse(r[1]).getMonth()===tp.m)&&r[3])notes.push(r[3])});
+    var hols=Object.keys(HOL).filter(function(k){return parse(k).getMonth()===tp.m&&parse(k).getFullYear()===2027}).map(function(k){return parse(k).getDate()+' · '+HOL[k]});
+    var first=new Date(2027,tp.m,1),off=(first.getDay()+6)%7,n=new Date(2027,tp.m+1,0).getDate(),g='';
+    for(var i=0;i<off;i++)g+='<span></span>';
+    for(var d=1;d<=n;d++){var dt=new Date(2027,tp.m,d);g+='<span class="sz-'+season(dt)+(HOL[iso(dt)]?' hol':'')+'" title="'+(HOL[iso(dt)]||'')+'">'+d+'</span>'}
+    var minD=Math.min.apply(null,ss.map(function(s){return {baja:2,media:3,alta:5,extra:7}[s]}));
+    $('tp-result').innerHTML='<div class="tp-r-main"><h3>'+x.name+' en '+MESL[tp.m]+' de 2027</h3>'+
+      '<p class="tp-r-price">'+(lo===hi?lo+' €':lo+'–'+hi+' €')+' <small>al día</small></p>'+
+      '<div class="tp-r-tags">'+ss.map(function(s){return '<span class="sz-'+s+'">Temporada '+SNAME[s].toLowerCase()+' · '+mix[s]+' días</span>'}).join('')+'</div>'+
+      '<p class="tp-r-week">Una semana desde <b>'+eur(lo*6)+'</b> <span style="color:var(--muted);font-weight:600">(7 días con 1 gratis)</span></p>'+
+      '<p class="hint">'+(notes.length?'Incluye: '+notes.filter(function(v,i,a){return a.indexOf(v)===i}).join(', ')+'. ':'')+'Mínimo '+minD+' días.'+(hols.length?' Festivos: '+hols.join(', ')+'.':'')+'</p>'+
+      '<div><a class="btn btn-amber" href="#camper-'+tp.van+'" data-tpgo="1">Ver fechas libres en '+MESL[tp.m]+' →</a></div></div>'+
+      '<div class="tp-mini"><div class="tp-mini-w"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="tp-mini-g">'+g+'</div></div>';
+    $('tp-season-lead').textContent='Precio por día de la '+x.name+'. Toca otra camper arriba para ver la suya.';
+    $('tp-seasons').innerHTML=SORD.map(function(s,i){return '<article class="tp-s s'+(i+1)+'"><h3>Temporada '+SNAME[s].toLowerCase()+'</h3><p class="p">'+x.price[s]+' € <small>/día</small></p><p class="when">'+SWHEN[s]+'</p><span class="min">Mínimo '+{baja:2,media:3,alta:5,extra:7}[s]+' días</span><p class="wk">7 días: '+eur(x.price[s]*6)+'</p></article>'}).join('');
+  }
+  document.addEventListener('click',function(e){
+    var v=e.target.closest('[data-tpvan]');if(v){tp.van=v.dataset.tpvan;$('c-van').value=tp.van;tpUpdate();calc();return}
+    var m=e.target.closest('[data-tpm]');if(m){tp.m=+m.dataset.tpm;tpUpdate();return}
+    var go=e.target.closest('[data-tpgo]');if(go){var a=new Date(2027,tp.m,1);if(a<today())a=today();if(!st.from||st.from.getMonth()!==tp.m){st.from=null;st.to=null}window.__calStart=a}
+  });
+  function fmtR(r){var a=parse(r[0]),b=parse(r[1]),o={day:'numeric',month:'short'};return +a===+b?a.toLocaleDateString('es-ES',o):a.toLocaleDateString('es-ES',o)+' – '+b.toLocaleDateString('es-ES',o)}
   function calc(){
     var err=$('c-err');err.hidden=true;
     var v=$('c-van').value,x=VANS[v],f=$('c-from').value,t=$('c-to').value;
