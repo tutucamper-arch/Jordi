@@ -146,3 +146,14 @@
 .e-con.tc-final .tc-row{justify-content:center}
 .tc-rline .pin:after{content:"";width:14px;height:14px;border-radius:50%;background:var(--zc)}
 .e-con.tc-sec .tc-seo-text p{margin:0 0 14px}
+/* v2: correcciones tras probar en la web real */
+.e-con.tc-card>.elementor-element:first-child.elementor-widget-html{position:absolute!important;top:14px;left:14px;z-index:3;width:auto!important;margin:0!important}
+.tc-badge{position:static}
+.e-con.tc-hero .elementor-button,.e-con.tc-sec .elementor-button,.e-con.tc-booker-sec .elementor-button{text-transform:none!important;letter-spacing:0!important}
+.tc-booker .wpbs_s-search-widget-results-wrap:empty,.tc-booker .wpbs-search-container-loaded{display:none!important}
+.tc-booker .wpbs_s-search-widget-form-wrap{margin:0!important;padding:0!important}
+.tc-booker .wpbs_s-search-widget-form{width:100%!important;max-width:none!important}
+.tc-booker .wpbs_s-search-widget-field{width:100%!important;max-width:none!important;margin:0!important;float:none!important}
+.tc-booker .wpbs_s-search-widget-field label{letter-spacing:.08em!important}
+.tc-booker .wpbs_s-search-widget-field-submit{width:auto!important}
+.tc-booker .wpbs_s-search-widget-field-submit button{text-transform:none!important;letter-spacing:0!important}
