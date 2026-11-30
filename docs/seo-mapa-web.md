@@ -30,10 +30,9 @@ está ordenada por intención de compra y por lo que ya posiciona la competencia
 | Camper Ginevra | `/alquiler-camper-ginevra/` | alquiler camper 4 plazas Málaga | Diseñada ✅ |
 | Tarifas | `/tarifas/` | precio alquiler camper Málaga | Diseñada ✅ |
 | Creamos tu ruta | `/creamos-tu-ruta/` | ruta camper Andalucía personalizada | Pendiente |
-| Preguntas frecuentes | `/preguntas-frecuentes/` | (dudas de alquiler) | Nueva |
+| Condiciones de alquiler (incluye las preguntas frecuentes) | `/condiciones-de-alquiler/` | condiciones alquiler camper Málaga | Diseñada ✅ |
 | Sobre nosotros | `/sobre-nosotros/` | (marca) | Pendiente |
 | Contacto | `/contacto/` | (marca) | Pendiente |
-| Condiciones de alquiler | `/condiciones-de-alquiler/` | — | Pendiente |
 
 Mantener las URL de las tres campers como están: ya tienen historial en Google.
 

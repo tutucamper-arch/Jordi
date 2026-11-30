@@ -73,9 +73,7 @@ posición.
 | Blog y **todos los artículos** | `/blog/` y cada artículo con su dirección actual |
 
 ### Nuevas
-| Página | Dirección |
-|---|---|
-| Preguntas frecuentes | `/preguntas-frecuentes/` |
+Ninguna: las preguntas frecuentes van dentro de Condiciones de alquiler (`/condiciones-de-alquiler/`).
 
 ### Redirecciones 301 (Herramientas → Redirection → Añadir nueva)
 | Dirección antigua | Redirigir a | Por qué |
