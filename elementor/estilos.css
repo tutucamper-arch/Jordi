@@ -269,3 +269,21 @@
  .e-con.tc-cards>.e-con.tc-card:first-child{margin-left:0!important}
  .e-con.tc-cards>.e-con.tc-card:last-child{margin-right:0!important}
 }
+/* v6: forzar filas (Elementor Pro da width:100% a los contenedores hijos) */
+@media (min-width:768px){
+ .e-con.tc-cards,.e-con.tc-steps4,.e-con.tc-routes{flex-wrap:nowrap!important}
+ .e-con.tc-cards>.e-con.tc-card,.e-con.tc-steps4>.e-con.tc-step{--width:auto!important;width:auto!important;flex:1 1 0!important;min-width:0!important;max-width:none!important}
+ .e-con.tc-routes>*{--width:auto!important;width:auto!important;flex:1 1 0!important;min-width:0!important}
+ .e-con.tc-split>.e-con-inner>.e-con{--width:auto!important;width:auto!important}
+}
+@media (min-width:768px) and (max-width:1024px){
+ .e-con.tc-cards{flex-wrap:wrap!important}
+ .e-con.tc-cards>.e-con.tc-card{flex:1 1 300px!important}
+}
+@media (max-width:767px){
+ .tc-from b{font-size:20px;white-space:nowrap}
+ .tc-from{white-space:nowrap}
+ .tc-kicker p{white-space:nowrap;font-size:10px;letter-spacing:.06em}
+ .tc-gbadge span{font-size:11.5px}
+ .e-con.tc-cards>.e-con.tc-card{--width:84%!important;width:84%!important}
+}
