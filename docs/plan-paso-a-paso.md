@@ -71,3 +71,11 @@ Pasos 12 a 16 de `docs/guia-migracion-seo.md`: publicar, quitar "Disuadir a los 
 ## FASE 5 · Las 2 semanas siguientes
 
 Enviar el sitemap en Search Console, pedir la indexación de las páginas principales y revisar los errores 404 en Redirection.
+
+---
+## Datos recogidos en la Fase 1 ✅
+- Copia de pruebas: `https://tutucamper.com/voyager/` (WP Staging). Contenedor de Elementor activo, oculta a Google y con Redirection configurado (registros de 1 mes, sin IP).
+- El día de publicar: instalar y configurar **Redirection igual en la web real** (mismas opciones).
+- Ficha de Google: `https://www.google.com/search?q=TUTU+CAMPER+%7C+Alquiler+de+campers`
+- Reseñas: se mantiene el widget de **Trustindex** (Widgets for Google Reviews) dentro del diseño nuevo.
+- Plugins a quitar tras migrar (probando antes en la copia): Cookie Consent, SimpleTOC, My Sticky Bar, Poptin, Sticky Header Effects, Importador de WordPress, Manage, WPBS Multiple Currencies, WPBS Pricelabs, WPBS SMS Notifications. A revisar: Cabeceras y pies de página de WP / WPCode / Fragmentos de código (juntar en uno), PowerPack Lite, Spectra Legacy, Fuentes personalizadas, Angie, AAA Autoload Optimizer.
