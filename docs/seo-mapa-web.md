@@ -325,3 +325,15 @@ Cada página tiene un solo H1 con su palabra clave principal; los H2 son las sec
     - **H3** Dirección de recogida en Málaga
     - **H3** Horario de recogida y devolución
   - **H2** Escríbenos y te ayudamos con tu reserva
+
+## 6. Condiciones de alquiler
+| Página | Título SEO | Meta descripción |
+|---|---|---|
+| Condiciones | Condiciones de alquiler de campers en Málaga · Requisitos, fianza y cancelación \| TutuCamper | Requisitos (25 años y 2 de carnet), fianza de 950 €, cancelación gratis hasta 60 días, 150 km/día, recogida y devolución en Málaga. Todo claro antes de reservar. |
+
+Datos a unificar en WordPress (aparecen distintos en tus páginas actuales):
+- Kit de cama 45 € (condiciones y tarifas) frente a "Ropa de cama 20 €" (formulario de reserva).
+- Bombona de gas 40 € frente a 39,95 € (formulario).
+- Packs de km 110/200 € (condiciones) frente a 109,95/199,95 € (tarifas y formulario).
+- "Segundo conductor gratis" (portada) frente a "es aconsejable que conduzca la persona de la reserva" (condiciones).
+- "Cancelación flexible" (portada) → la política real es gratis hasta 60 días y después 25/50/75/100 %.

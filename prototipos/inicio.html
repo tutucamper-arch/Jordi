@@ -677,6 +677,28 @@ td.n{font-weight:800;font-size:1.05rem}
 .cpx-other h3{font:800 1.1rem var(--display);margin:0}
 .h1-sub{display:block;font:700 clamp(1rem,2vw,1.25rem)/1.3 var(--body);letter-spacing:0;color:var(--aqua-ink);margin-top:8px}
 .cc-h{font-size:1.4rem}
+/* Condiciones de alquiler */
+.ess{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ess article{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:start;background:#fff}
+.ess-i{font-size:1.6rem;grid-row:span 2}
+.ess h3{font:800 1.08rem var(--display);font-stretch:106%;margin:0}
+.ess p{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.ess{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ess{grid-template-columns:1fr}}
+.cancel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cancel li{border-radius:10px;padding:16px 12px;display:grid;gap:6px;text-align:center}
+.cancel h3{font:700 .9rem var(--body);margin:0}
+.cancel b{font:900 1.6rem var(--display)}
+.cancel .c0{background:#DDF0E6;color:#145C38}.cancel .c1{background:#F4F1DE}.cancel .c2{background:#FCE7B8}.cancel .c3{background:#F9C97A}.cancel .c4{background:#1B1B1B;color:#fff}
+@media (max-width:760px){.cancel{grid-template-columns:1fr}.cancel li{grid-template-columns:1fr auto;text-align:left;align-items:center}}
+.rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rd{border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:10px;align-content:start}
+.rd ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.checklist{list-style:none;padding:0!important}
+.checklist li{display:flex;gap:10px;align-items:center;font-weight:700}
+.checklist li::before{content:"";width:20px;height:20px;border:2px solid var(--ink);border-radius:5px;flex:none}
+@media (max-width:760px){.rd-grid{grid-template-columns:1fr}}
+
 /* Pie */
 footer.site{background:var(--black);color:#A9A9A3;font-size:.93rem;padding-block:72px 120px;border-top:1px solid #222}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
@@ -779,7 +801,7 @@ body.show-notes .note{display:block}
       <div class="usp"><svg><use href="#i-route"/></svg><span>Ruta personalizada<small>Gratis con tu reserva</small></span></div>
       <div class="usp"><svg><use href="#i-users"/></svg><span>Segundo conductor<small>Sin coste extra</small></span></div>
       <div class="usp"><svg><use href="#i-shield"/></svg><span>Seguro a todo riesgo<small>Viaja tranquilo</small></span></div>
-      <div class="usp"><svg><use href="#i-cal"/></svg><span>Cancelación flexible<small>Si cambian tus planes</small></span></div>
+      <div class="usp"><svg><use href="#i-cal"/></svg><span>Cancelación gratis<small>Hasta 60 días antes</small></span></div>
       <div class="usp"><svg><use href="#i-phone"/></svg><span>Asistencia 24 h<small>Durante todo el viaje</small></span></div>
       <div class="usp"><svg><use href="#i-paw"/></svg><span>Pet friendly<small>Tu perro también viaja</small></span></div>
     </div>
@@ -1021,7 +1043,7 @@ body.show-notes .note{display:block}
     <div class="faq">
       <details open><summary><h3 class="q">¿Cuánto cuesta alquilar una camper en Málaga?</h3></summary><p>Desde 80 € al día la camper de 2 plazas y desde 115 € la de 4 plazas, en temporada baja. Incluye 150 km diarios, seguro a todo riesgo y segundo conductor. Si alquilas 7 días, uno te sale gratis. <a href="#tarifas">Calcula tu precio</a>.</p></details>
       <details><summary><h3 class="q">¿Se puede alquilar una camper cerca del aeropuerto de Málaga?</h3></summary><p>Sí. Nuestra base está en Málaga capital, en la zona de Carretera de Cádiz, cerca del aeropuerto. Si llegas en avión, te explicamos cómo llegar.</p></details>
-      <details><summary><h3 class="q">¿Necesito un carnet especial?</h3></summary><p>No. Nuestras campers se conducen con el carnet B normal de coche.</p></details>
+      <details><summary><h3 class="q">¿Necesito un carnet especial?</h3></summary><p>No. Se conducen con el carnet B de coche. Necesitas al menos 25 años y 2 años de carnet.</p></details>
       <details><summary><h3 class="q">¿Cuántos kilómetros incluye?</h3></summary><p>150 km por día, acumulables: en 7 días tienes 1.050 km. Si necesitas más, añade un pack de 500 km (109,95 €) o de 1.000 km (199,95 €). Sin pack, el km extra cuesta 0,25 €.</p></details>
       <details><summary><h3 class="q">¿Puedo viajar con mi perro?</h3></summary><p>Sí, somos pet friendly. El suplemento es de 13 € por día y cubre la limpieza especial para el siguiente viajero.</p></details>
       <details><summary><h3 class="q">¿Dónde y cuándo recojo la camper?</h3></summary><p>En Málaga, en C. del Jalón, 8 (Carretera de Cádiz). Recogida a partir de las 9:00 y devolución antes de las 19:00, con otros horarios bajo petición. En la entrega revisamos la camper juntos y te hacemos un tour completo.</p></details>
@@ -1136,10 +1158,10 @@ body.show-notes .note{display:block}
           </details>
           <table class="ptable" id="ptable"></table>
           <div class="pay-method"><span class="radio-dot" aria-hidden="true"></span><span><b>Tarjeta de crédito o débito</b><small>Pago seguro con Stripe</small></span></div>
-          <label class="check"><input type="checkbox" id="bk-ok"><span>Acepto las condiciones de alquiler. Fianza de 950 € en la recogida.</span></label>
+          <label class="check"><input type="checkbox" id="bk-ok"><span>Acepto las <a href="#condiciones-de-alquiler">condiciones de alquiler</a>. Fianza de 950 € en la recogida.</span></label>
           <p class="err" id="bk-err" hidden></p>
           <button class="btn btn-amber full" type="submit" id="bk-submit">Reservar y pagar</button>
-          <p class="secure">🔒 Pago seguro · Cancelación flexible · Asistencia 24 h</p>
+          <p class="secure">🔒 Pago seguro · Cancelación gratis hasta 60 días antes · Asistencia 24 h</p>
         </form>
       </aside>
 
@@ -1350,7 +1372,7 @@ body.show-notes .note{display:block}
       <details><summary><h3 class="q">¿Cuánto es la fianza?</h3></summary><p>950 €. Se devuelve al entregar la camper en el mismo estado.</p></details>
     </div></div>
     <div class="faq-group"><h2>Durante el viaje en camper</h2><div class="faq">
-      <details><summary><h3 class="q">¿Necesito un carnet especial?</h3></summary><p>No, basta con el carnet B de coche.</p></details>
+      <details><summary><h3 class="q">¿Necesito un carnet especial?</h3></summary><p>No, basta con el carnet B de coche, con al menos 2 años de antigüedad. La edad mínima es de 25 años.</p></details>
       <details><summary><h3 class="q">¿Cuántos kilómetros puedo hacer?</h3></summary><p>150 km por día, acumulables. Packs de 500 km (109,95 €) o 1.000 km (199,95 €). Sin pack, 0,25 €/km extra.</p></details>
       <details><summary><h3 class="q">¿Puedo llevar a mi perro?</h3></summary><p>Sí, por 13 € al día.</p></details>
       <details><summary><h3 class="q">¿Dónde puedo dormir?</h3></summary><p>En campings y áreas de autocaravanas. En tu ruta personalizada te indicamos los mejores sitios.</p></details>
@@ -1431,6 +1453,146 @@ body.show-notes .note{display:block}
   </div>
 </section>
 
+<!-- ============ CONDICIONES DE ALQUILER ============ -->
+<section class="view" id="v-condiciones-de-alquiler" hidden>
+  <div class="tf-hero">
+    <div class="wrap">
+      <p class="note"><b>SEO y marketing · Condiciones</b>URL: <i>/condiciones-de-alquiler/</i> (la misma de ahora). Título: <i>Condiciones de alquiler de campers en Málaga · Requisitos, fianza y cancelación | TutuCamper</i>. Están todas tus condiciones, pero ordenadas para que no asusten: primero lo esencial en 30 segundos, luego cada tema en su desplegable, y los recargos al final, en una tabla clara. He quitado Manresa (ahora todo es en Málaga) y he unificado precios que no coincidían entre tus páginas (marcados en amarillo).</p>
+      <nav class="crumbs" aria-label="Migas de pan"><a href="#inicio">Inicio</a> › <span>Condiciones de alquiler</span></nav>
+      <span class="kicker" style="color:var(--aqua)">Sin letra pequeña</span>
+      <h1 class="view-title">Condiciones de alquiler de campers en Málaga</h1>
+      <p class="lead">Todo lo que necesitas saber antes de reservar, explicado claro. Si te queda alguna duda, te la resolvemos por WhatsApp.</p>
+    </div>
+  </div>
+  <div class="wrap view-pad tf">
+    <!-- Lo esencial -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">En 30 segundos</span><h2>Lo esencial antes de reservar</h2></div>
+      <div class="ess">
+        <article><span class="ess-i" aria-hidden="true">🪪</span><h3>25 años y 2 de carnet</h3><p>Carnet B con al menos 2 años de antigüedad.</p></article>
+        <article><span class="ess-i" aria-hidden="true">📅</span><h3>Cancelación gratis</h3><p>Hasta 60 días antes de la salida.</p></article>
+        <article><span class="ess-i" aria-hidden="true">🛡️</span><h3>Fianza de 950 €</h3><p>Se paga en la recogida y se devuelve tras revisar la camper.</p></article>
+        <article><span class="ess-i" aria-hidden="true">🛣️</span><h3>150 km al día</h3><p>Acumulables. Packs de km si necesitas más.</p></article>
+        <article><span class="ess-i" aria-hidden="true">🕘</span><h3>Recogida desde las 9:00</h3><p>Devolución antes de las 19:00, en Málaga.</p></article>
+        <article><span class="ess-i" aria-hidden="true">🐶</span><h3>Mascotas sí</h3><p>13 € al día, avisando al reservar.</p></article>
+      </div>
+    </section>
+
+    <!-- Reserva y pago -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">1</span><h2>Reserva, pago y fianza</h2></div>
+      <div class="faq">
+        <details open><summary><h3 class="q">¿Cómo reservo?</h3></summary><p>Online en nuestra web, en 2 minutos. También por WhatsApp, por teléfono o por email. Tenemos asistencia 24 h para resolver cualquier duda.</p></details>
+        <details><summary><h3 class="q">¿Cuánto pago al reservar?</h3></summary><p>Un 10 % de señal con tarjeta para asegurar tus fechas. El resto, 7 días antes de la salida.</p></details>
+        <details><summary><h3 class="q">¿De cuánto es la fianza y cuándo se paga?</h3></summary><p>950 €. Se abona el mismo día de la recogida y se devuelve cuando comprobamos juntos que todo está correcto (golpes, rayadas o desperfectos).</p></details>
+      </div>
+      <p class="demo-tag">La señal del 10 % es la propuesta nueva: tu web actual no indica cuánto se paga al reservar.</p>
+    </section>
+
+    <!-- Cancelación -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">2</span><h2>Política de cancelación</h2><p class="lead">Cuanto antes nos avises, menos pagas. Si cancelas con más de 60 días, no pagas nada.</p></div>
+      <ol class="cancel" aria-label="Coste de cancelar según la antelación">
+        <li class="c0"><h3>Más de 60 días antes</h3><b>Gratis</b></li>
+        <li class="c1"><h3>De 30 a 59 días</h3><b>25 %</b></li>
+        <li class="c2"><h3>De 15 a 29 días</h3><b>50 %</b></li>
+        <li class="c3"><h3>De 7 a 14 días</h3><b>75 %</b></li>
+        <li class="c4"><h3>Menos de 7 días</h3><b>100 %</b></li>
+      </ol>
+      <p class="hint">Porcentaje del importe de la reserva que se cobra al cancelar.</p>
+    </section>
+
+    <!-- Requisitos -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">3</span><h2>Requisitos para conducir la camper</h2></div>
+      <div class="faq">
+        <details open><summary><h3 class="q">¿Qué carnet necesito?</h3></summary><p>Carnet de conducir clase B (el de coche), con al menos 2 años de antigüedad. La edad mínima es de 25 años.</p></details>
+        <details><summary><h3 class="q">¿Puede conducir más de una persona?</h3></summary><p>Te recomendamos que conduzca la persona que hace la reserva. Si queréis conducir dos, indícalo al reservar.</p></details>
+        <details><summary><h3 class="q">¿Cuántas personas pueden viajar?</h3></summary><p>La Ginevra es de 4 plazas, ideal para familias o amigos. La Miami y la Capri son de 2 plazas, perfectas para parejas o para viajar solo.</p></details>
+      </div>
+      <p class="demo-tag">Revisa esto: tu portada dice "segundo conductor gratis", pero tus condiciones dicen "es aconsejable que conduzca la persona de la reserva". Hay que dejar una sola versión.</p>
+    </section>
+
+    <!-- Recogida y devolución -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">4</span><h2>Recogida y devolución en Málaga</h2></div>
+      <div class="rd-grid">
+        <div class="rd">
+          <h3>Recogida</h3>
+          <ul>
+            <li>En C. del Jalón, 8 (Carretera de Cádiz), Málaga, cerca del aeropuerto.</li>
+            <li>A partir de las 9:00, siempre con cita previa. Atendemos de 9:00 a 20:00, de lunes a domingo.</li>
+            <li>Revisamos juntos la camper con fotos y te hacemos un tour completo para que no te quede ninguna duda.</li>
+          </ul>
+        </div>
+        <div class="rd">
+          <h3>Devolución</h3>
+          <p>Antes de las 19:00. Antes de irte, comprueba esta lista:</p>
+          <ul class="checklist">
+            <li>Depósito de combustible lleno</li>
+            <li>Depósito de agua limpia lleno</li>
+            <li>Aguas grises vacías</li>
+            <li>WC portátil vacío y limpio</li>
+            <li>Interior recogido</li>
+          </ul>
+          <p class="hint">Revisamos juntos el interior y el exterior. ¿Prefieres no preocuparte? Añade la limpieza final.</p>
+        </div>
+      </div>
+      <p class="hint">Otros horarios, bajo petición y según disponibilidad: recogida antes de las 9:00 o devolución entre las 19:00 y las 23:00 por 40 €. En festivos puede haber un suplemento.</p>
+    </section>
+
+    <!-- Incluido -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">5</span><h2>Qué incluye el alquiler y extras</h2></div>
+      <div class="tp-3">
+        <div class="tp-col tp-in"><h3>Incluido</h3><ul>
+          <li>150 km al día, acumulables</li><li>Seguro y asistencia 24 h</li><li>Utensilios de cocina y vajilla</li><li>WC portátil</li><li>Mesa y sillas exteriores</li><li>Kit de limpieza</li><li>Kit camper: cuñas, manguera, escoba y cafetera</li><li>Ruta personalizada</li></ul></div>
+        <div class="tp-col"><h3>Extras</h3><ul class="tp-px">
+          <li><span>Kit de cama (protector, sábana, almohada y nórdico)</span><b>45 €</b></li><li><span>Bombona de gas</span><b>40 €</b></li><li><span>Mascota</span><b>13 €/día</b></li><li><span>Pack 500 km</span><b>109,95 €</b></li><li><span>Pack 1.000 km</span><b>199,95 €</b></li><li><span>Limpieza final</span><b>45 €</b></li></ul></div>
+        <div class="tp-col tp-out"><h3>Ten en cuenta</h3><ul>
+          <li><b>Es obligatorio usar sábanas.</b> Trae las tuyas o añade el kit de cama.</li><li>Sin pack, cada km extra cuesta 0,25 €.</li><li>Combustible, peajes y campings corren de tu cuenta.</li></ul></div>
+      </div>
+      <p class="demo-tag">Precios unificados: tu formulario de reserva dice "Ropa de cama 20 €" y "Gas 39,95 €", y tus condiciones dicen "Kit de cama 45 €" y "Gas 40 €". Los packs de km aparecen como 110/200 € y 109,95/199,95 €. Confírmame cuáles son los buenos.</p>
+    </section>
+
+    <!-- Durante el viaje -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">6</span><h2>Durante el viaje</h2></div>
+      <div class="faq">
+        <details open><summary><h3 class="q">¿Qué hago si tengo una avería?</h3></summary><p>Todas las campers están aseguradas. Llámanos cuanto antes al teléfono 24 h: +34 668 536 313.</p></details>
+        <details><summary><h3 class="q">¿Dónde puedo dormir?</h3></summary><p>En campings, albergues y áreas de autocaravanas. En zona urbana puedes dormir donde no esté prohibido aparcar, haciendo vida dentro de la camper: no está permitido abrir ventanas, claraboyas ni toldos. En tu ruta personalizada te indicamos los mejores sitios.</p></details>
+        <details><summary><h3 class="q">¿Puedo salir de España?</h3></summary><p>Sí, puedes circular por los países europeos de la carta verde, avisándonos antes. No está permitido viajar a países en conflicto.</p></details>
+        <details><summary><h3 class="q">¿Se puede fumar?</h3></summary><p>No. Está prohibido fumar y encender velas dentro de la camper, por seguridad e higiene.</p></details>
+        <details><summary><h3 class="q">¿Y si me ponen una multa?</h3></summary><p>Las multas y sanciones (velocidad, aparcamiento…) corren a cargo de quien alquila.</p></details>
+        <details><summary><h3 class="q">¿Puedo llevar a mi mascota?</h3></summary><p>Sí, nos encantan los animales. Son 13 € al día, que cubren la limpieza especial para que el siguiente viajero no encuentre pelos ni olores. Avísanos al reservar para que conste en el contrato.</p></details>
+      </div>
+    </section>
+
+    <!-- Recargos -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">7</span><h2>Daños, retrasos y recargos</h2><p class="lead">Ojalá nunca los necesites, pero es mejor tenerlo claro desde el principio.</p></div>
+      <div class="faq">
+        <details><summary><h3 class="q">¿Qué pasa si hay un daño en la camper?</h3></summary><p>Avísanos en cuanto ocurra o lo veas. Los daños interiores y exteriores durante el alquiler corren a cargo del cliente hasta 950 €. Hacemos un presupuesto de la reparación (puede tardar unos días según festivos u horarios comerciales). Si hay parte de accidente, lo tramitamos con el seguro.</p></details>
+      </div>
+      <div class="table-box">
+        <table class="tf-extras">
+          <tbody>
+            <tr><td>Retraso en la devolución</td><td class="n">26 €/hora</td></tr>
+            <tr><td>Retraso de 4 horas o más, o fuera de horario</td><td class="n">1 día de alquiler</td></tr>
+            <tr><td>Depósito de combustible no lleno</td><td class="n">3 €/litro</td></tr>
+            <tr><td>WC sin vaciar o sin aclarar</td><td class="n">75 €</td></tr>
+            <tr><td>Interior muy sucio (tapicería, tintorería aparte)</td><td class="n">100 €</td></tr>
+            <tr><td>Fumar dentro o llevar mascota sin avisar</td><td class="n">200 €</td></tr>
+            <tr><td>Dejar residuos desagradables o peligrosos</td><td class="n">100–300 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="tf-cta"><h2>¿Todo claro?</h2><p>Si tienes cualquier duda, pregúntanos antes de reservar.</p><div class="row"><a class="btn btn-amber" href="#reservar">Ver disponibilidad →</a><a class="btn btn-wa" href="#contacto">Preguntar por WhatsApp</a></div></div>
+  </div>
+</section>
+
 <!-- ============ TARIFAS ============ -->
 <section class="view" id="v-tarifas" hidden>
   <div class="tf-hero tp-hero">
@@ -1504,7 +1666,7 @@ body.show-notes .note{display:block}
         <div class="tp-col tp-in"><h3>✓ Incluido siempre</h3><ul>
           <li>150 km/día acumulables</li><li>Seguro a todo riesgo y asistencia 24 h</li><li>Segundo conductor</li><li>Ruta personalizada</li><li>Ducha, WC portátil y placa solar</li><li>Cocina equipada, mesa y sillas</li></ul></div>
         <div class="tp-col"><h3>＋ Extras, si los quieres</h3><ul class="tp-px">
-          <li><span>Mascota</span><b>13 €/día</b></li><li><span>Pack 500 km</span><b>109,95 €</b></li><li><span>Pack 1.000 km</span><b>199,95 €</b></li><li><span>Limpieza final</span><b>45 €</b></li><li><span>Ropa de cama</span><b>20 €</b></li><li><span>Bombona de gas</span><b>39,95 €</b></li><li><span>Recogida antes de las 9 h</span><b>40 €</b></li><li><span>Devolución 19-23 h</span><b>40 €</b></li></ul></div>
+          <li><span>Mascota</span><b>13 €/día</b></li><li><span>Pack 500 km</span><b>109,95 €</b></li><li><span>Pack 1.000 km</span><b>199,95 €</b></li><li><span>Limpieza final</span><b>45 €</b></li><li><span>Kit de cama</span><b>45 €</b></li><li><span>Bombona de gas</span><b>40 €</b></li><li><span>Recogida antes de las 9 h</span><b>40 €</b></li><li><span>Devolución 19-23 h</span><b>40 €</b></li></ul></div>
         <div class="tp-col tp-out"><h3>€ Corre de tu cuenta</h3><ul><li>Combustible</li><li>Peajes</li><li>Campings y áreas</li><li>Km extra sin pack: 0,25 €</li></ul>
           <h3 style="margin-top:14px">💳 Cómo se paga</h3><ul><li><b>10 %</b> al reservar</li><li>El resto, 7 días antes</li><li>Fianza de 950 € en la recogida, se devuelve</li></ul></div>
       </div>
@@ -1512,13 +1674,14 @@ body.show-notes .note{display:block}
 
     <!-- Condiciones -->
     <section class="tf-sec" id="tf-cond">
-      <div class="sec-head"><span class="kicker">Condiciones</span><h2>Condiciones de alquiler de la camper</h2></div>
+      <div class="sec-head"><span class="kicker">Condiciones</span><h2>Condiciones de alquiler de la camper</h2><p class="lead">Lo más importante. <a href="#condiciones-de-alquiler">Ver todas las condiciones</a>.</p></div>
       <div class="faq">
-        <details open><summary><h3 class="q">¿Cuántos días mínimo?</h3></summary><p>Depende de la temporada: baja 2 días, media 3, alta 5 y extra 7. Si necesitas menos, escríbenos y lo miramos.</p></details>
+        <details open><summary><h3 class="q">¿Qué necesito para alquilar?</h3></summary><p>Tener 25 años y el carnet B con al menos 2 años de antigüedad.</p></details>
+        <details><summary><h3 class="q">¿Cuántos días mínimo?</h3></summary><p>Depende de la temporada: baja 2 días, media 3, alta 5 y extra 7. Si necesitas menos, escríbenos y lo miramos.</p></details>
         <details><summary><h3 class="q">¿Dónde y cuándo se recoge?</h3></summary><p>En Málaga, C. del Jalón, 8 (Carretera de Cádiz), cerca del aeropuerto. Recogida desde las 9:00 y devolución antes de las 19:00.</p></details>
-        <details><summary><h3 class="q">¿Cómo se devuelve?</h3></summary><p>Con el depósito de combustible lleno y los de aguas y WC vacíos, o añade la limpieza final por 45 €.</p></details>
+        <details><summary><h3 class="q">¿Cómo se devuelve?</h3></summary><p>Con el combustible y el agua limpia llenos, y las aguas grises y el WC vacíos, o añade la limpieza final por 45 €.</p></details>
         <details><summary><h3 class="q">¿Y si viajo con mi perro?</h3></summary><p>Bienvenido en las 3 campers por 13 € al día, que cubren la limpieza especial.</p></details>
-        <details><summary><h3 class="q">¿Puedo cancelar?</h3></summary><p>Sí, tenemos cancelación flexible. Te explicamos las condiciones exactas al reservar.</p></details>
+        <details><summary><h3 class="q">¿Puedo cancelar?</h3></summary><p>Sí. Gratis con más de 60 días de antelación; después se cobra un 25 %, 50 %, 75 % o 100 % según lo cerca que esté la salida. <a href="#condiciones-de-alquiler">Ver la política completa</a>.</p></details>
       </div>
     </section>
 
@@ -1535,7 +1698,7 @@ body.show-notes .note{display:block}
  {"@type":"AutoRental","@id":"https://tutucamper.com/#empresa","name":"TutuCamper","description":"Alquiler de furgonetas camper en Málaga y la Costa del Sol. Campers de 2 y 4 plazas con cocina, ducha y nevera, 150 km/día incluidos y ruta personalizada gratis.","url":"https://tutucamper.com/","telephone":"+34 668 536 313","image":"https://tutucamper.com/wp-content/uploads/2024/03/05032024-_DSC4847.jpg","logo":"https://tutucamper.com/wp-content/uploads/2024/11/LOGO-TUTU-CAMPER-S-FONS-1.png","priceRange":"80 € - 150 € por día","address":{"@type":"PostalAddress","streetAddress":"C. del Jalón, 8","addressLocality":"Málaga","postalCode":"29004","addressRegion":"Málaga","addressCountry":"ES"},"areaServed":["Málaga","Costa del Sol","Torremolinos","Benalmádena","Fuengirola","Mijas","Marbella","Estepona","Nerja","Andalucía"],"sameAs":["https://www.instagram.com/tutucamper/"]},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿Cuánto cuesta alquilar una camper en Málaga?","acceptedAnswer":{"@type":"Answer","text":"Desde 80 € al día la camper de 2 plazas y desde 115 € la de 4 plazas, en temporada baja. Incluye 150 km diarios, seguro a todo riesgo y segundo conductor. Si alquilas 7 días, uno te sale gratis."}},
-  {"@type":"Question","name":"¿Necesito un carnet especial para conducir una camper?","acceptedAnswer":{"@type":"Answer","text":"No. Nuestras campers se conducen con el carnet B normal de coche."}},
+  {"@type":"Question","name":"¿Necesito un carnet especial para conducir una camper?","acceptedAnswer":{"@type":"Answer","text":"No. Se conducen con el carnet B de coche. Necesitas al menos 25 años y 2 años de carnet."}},
   {"@type":"Question","name":"¿Se puede alquilar una camper cerca del aeropuerto de Málaga?","acceptedAnswer":{"@type":"Answer","text":"Sí. Nuestra base está en Málaga capital, en la zona de Carretera de Cádiz, cerca del aeropuerto. Si llegas en avión, te explicamos cómo llegar."}},
   {"@type":"Question","name":"¿Puedo viajar con mi perro en la camper?","acceptedAnswer":{"@type":"Answer","text":"Sí, todas nuestras campers son pet friendly. El suplemento es de 13 € por día."}},
   {"@type":"Question","name":"¿Cuántos kilómetros incluye el alquiler?","acceptedAnswer":{"@type":"Answer","text":"150 km por día, acumulables. Puedes añadir packs de 500 km (109,95 €) o de 1.000 km (199,95 €)."}}
@@ -1554,7 +1717,7 @@ body.show-notes .note{display:block}
       </div>
       <div><p class="fh">Campers</p><ul><li><a href="#campers">Camper Miami</a></li><li><a href="#campers">Camper Ginevra</a></li><li><a href="#campers">Camper Capri</a></li><li><a href="#tarifas">Tarifas</a></li></ul></div>
       <div><p class="fh">Viajar</p><ul><li><a href="#creamos-tu-ruta">Creamos tu ruta</a></li><li><a href="#preguntas-frecuentes">Primera vez en camper</a></li><li><a href="#rutas">Rutas por la Costa del Sol</a></li><li><a href="#rutas">Rutas por Andalucía</a></li><li><a href="#blog">Blog</a></li></ul></div>
-      <div><p class="fh">Contacto</p><ul><li>+34 668 536 313</li><li>C. del Jalón, 8 · 29004 Málaga</li><li><a href="#preguntas-frecuentes">Condiciones de alquiler</a></li></ul></div>
+      <div><p class="fh">Contacto</p><ul><li>+34 668 536 313</li><li>C. del Jalón, 8 · 29004 Málaga</li><li><a href="#condiciones-de-alquiler">Condiciones de alquiler</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 TutuCamper</span><span>Aviso legal · Privacidad · Cookies</span></div>
   </div>
@@ -1587,8 +1750,8 @@ body.show-notes .note{display:block}
   var EXTRAS=[
     {id:'pet',n:'Viajo con mascota',d:'Limpieza especial incluida',p:13,day:true},
     {id:'clean',n:'Limpieza final',d:'Devuélvela sin preocuparte',p:45},
-    {id:'bed',n:'Ropa de cama',d:'Sábanas y almohadas',p:20},
-    {id:'gas',n:'Bombona de gas',d:'Para cocinar todo el viaje',p:39.95},
+    {id:'bed',n:'Kit de cama',d:'Protector, sábana, almohada y nórdico (las sábanas son obligatorias)',p:45},
+    {id:'gas',n:'Bombona de gas',d:'Para cocinar todo el viaje',p:40},
     {id:'early',n:'Recogida antes de las 9:00',d:'Para salir temprano',p:40},
     {id:'late',n:'Devolución entre 19:00 y 23:00',d:'Aprovecha el último día',p:40}
   ];
@@ -1631,7 +1794,7 @@ body.show-notes .note{display:block}
   }
 
   /* ---------- Rutas (páginas) ---------- */
-  var PAGES=['tarifas','campers','creamos-tu-ruta','nosotros','preguntas-frecuentes','contacto','blog','resultados','gracias'];
+  var PAGES=['tarifas','campers','creamos-tu-ruta','nosotros','preguntas-frecuentes','contacto','blog','condiciones-de-alquiler','resultados','gracias'];
   function route(){
     var h=decodeURIComponent(location.hash.slice(1)),view='home';
     if(PAGES.indexOf(h)>-1)view=h;
@@ -1712,7 +1875,7 @@ body.show-notes .note{display:block}
     $('cp-prices').innerHTML=['baja','media','alta','extra'].map(function(s){return '<div class="sz-'+s+'"><small>'+s.charAt(0).toUpperCase()+s.slice(1)+'</small><b>'+x.price[s]+' €</b><small>mín. '+{baja:2,media:3,alta:5,extra:7}[s]+' días</small></div>'}).join('');
     $('cp-quote').textContent=c.quote[0];$('cp-qwho').textContent=c.quote[1];
     $('cp-ftitle').textContent='Preguntas sobre la '+x.name;
-    var fq=[['¿Qué carnet necesito?','El carnet B normal de coche.'],['¿Tiene calefacción?',c.heat?'Sí, para viajar cómodo también en invierno.':'No. Es perfecta de primavera a otoño; en invierno te recomendamos la Miami o la Ginevra, que sí la tienen.'],['¿Tiene ducha y WC?','Sí, ducha y WC portátil.'],['¿Puedo llevar a mi perro?','Sí, por 13 € al día.'],['¿Cuántos kilómetros incluye?','150 km por día, acumulables. Puedes añadir packs de 500 o 1.000 km.']];
+    var fq=[['¿Qué carnet necesito?','El carnet B de coche, con al menos 2 años de antigüedad. Edad mínima: 25 años.'],['¿Tiene calefacción?',c.heat?'Sí, para viajar cómodo también en invierno.':'No. Es perfecta de primavera a otoño; en invierno te recomendamos la Miami o la Ginevra, que sí la tienen.'],['¿Tiene ducha y WC?','Sí, ducha y WC portátil.'],['¿Puedo llevar a mi perro?','Sí, por 13 € al día.'],['¿Cuántos kilómetros incluye?','150 km por día, acumulables. Puedes añadir packs de 500 o 1.000 km.']];
     $('cp-faq').innerHTML=fq.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary><h3 class="q">'+q[0]+'</h3></summary><p>'+q[1]+'</p></details>'}).join('');
     $('cp-others').innerHTML=ORDER.filter(function(v){return v!==st.van}).map(function(v){var o=VANS[v];return '<a class="cpx-other" href="#camper-'+v+'"><img src="'+o.imgs[0]+'" alt="'+o.name+'"><div><h3>'+o.name+'</h3><span>'+CP[v].tag+'</span><span>'+o.pax+' plazas · desde '+o.price.baja+' €/día</span></div></a>'}).join('');
     var alt=$('cp-alt');alt.hidden=true;
