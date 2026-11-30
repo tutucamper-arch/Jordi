@@ -1,0 +1,22 @@
+<div class="tc-rmap">
+  <div class="tc-rtabs" role="tablist">
+    <button type="button" class="on" data-tcz="w">← Costa oeste</button><button type="button" data-tcz="e">Costa este →</button><button type="button" data-tcz="i">↓ Interior</button>
+  </div>
+  <div class="tc-rp on z-w" data-tcp="w"><h3>Costa del Sol occidental</h3><p>Hacia el oeste por la costa: playas, paseos marítimos y puertos.</p><ol class="tc-rline">
+    <li class="st"><span class="km pin"></span><div><b>Málaga</b><p>Recoges tu camper en C. del Jalón, 8</p></div></li>
+    <li><span class="km"><b>15</b>km</span><div><h4>Torremolinos y Benalmádena en camper</h4><p>Playas, paseo marítimo y Puerto Marina</p></div></li>
+    <li><span class="km"><b>30</b>km</span><div><h4>Fuengirola y Mijas en camper</h4><p>Costa y pueblo blanco con vistas al mar</p></div></li>
+    <li><span class="km"><b>60</b>km</span><div><h4>Marbella y Estepona en camper</h4><p>Calas, casco antiguo y puertos deportivos</p></div></li></ol></div>
+  <div class="tc-rp z-e" data-tcp="e"><h3>Costa del Sol oriental</h3><p>Hacia el este: la Axarquía, calas y pueblos blancos.</p><ol class="tc-rline">
+    <li class="st"><span class="km pin"></span><div><b>Málaga</b><p>Recoges tu camper en C. del Jalón, 8</p></div></li>
+    <li><span class="km"><b>15</b>km</span><div><h4>Rincón de la Victoria</h4><p>Playas y Cueva del Tesoro</p></div></li>
+    <li><span class="km"><b>55</b>km</span><div><h4>Nerja y Frigiliana en camper</h4><p>Balcón de Europa, calas y pueblo blanco</p></div></li></ol></div>
+  <div class="tc-rp z-i" data-tcp="i"><h3>Interior de Málaga y Andalucía</h3><p>Montaña, desfiladeros y ciudades con historia.</p><ol class="tc-rline">
+    <li class="st"><span class="km pin"></span><div><b>Málaga</b><p>Recoges tu camper en C. del Jalón, 8</p></div></li>
+    <li><span class="km"><b>60</b>km</span><div><h4>Caminito del Rey</h4><p>Desfiladero de los Gaitanes</p></div></li>
+    <li><span class="km"><b>100</b>km</span><div><h4>Ronda y pueblos blancos</h4><p>Puente Nuevo y Serranía de Ronda</p></div></li>
+    <li><span class="km"><b>125</b>km</span><div><h4>Granada y Sierra Nevada</h4><p>Alhambra y Alpujarra</p></div></li>
+    <li><span class="km"><b>160</b>km</span><div><h4>Cádiz y Tarifa</h4><p>Playas salvajes del Atlántico</p></div></li></ol></div>
+  <a class="tc-rcta" href="/creamos-tu-ruta/">Te preparamos tu ruta gratis →</a>
+</div>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-tcz]');if(!b)return;var r=b.closest('.tc-rmap'),z=b.dataset.tcz;r.querySelectorAll('[data-tcz]').forEach(function(x){x.classList.toggle('on',x===b)});r.querySelectorAll('[data-tcp]').forEach(function(p){p.classList.toggle('on',p.dataset.tcp===z)})});</script>
