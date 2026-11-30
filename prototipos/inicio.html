@@ -339,6 +339,77 @@ td.n{font-weight:800;font-size:1.05rem}
 .next li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .next b{display:block}
 
+/* Página de tarifas */
+.tf-hero{background:var(--black);color:#fff;padding-block:40px 56px}
+.tf-hero .wrap{display:grid;gap:16px}
+.tf-hero .lead{color:#D2D0CB;max-width:62ch}
+.crumbs{font-size:.88rem;color:#A9A9A3}
+.crumbs a{color:#fff;text-decoration:none}
+.tf-pills{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tf-pills li{background:#222;border:1px solid #333;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.9rem}
+.tf{display:grid;gap:clamp(48px,7vw,80px)}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-top:-40px;box-shadow:0 30px 60px -36px rgba(0,0,0,.4)}
+.calc > .note{grid-column:1/-1;margin:16px}
+.calc-form{padding:clamp(20px,3vw,32px);display:grid;gap:14px;align-content:start}
+.calc-form h2{font-size:1.5rem}
+.calc-form select,.calc-form input{height:52px}
+.calc-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc-out{background:var(--sand);padding:clamp(20px,3vw,32px);display:grid;gap:10px;align-content:start;border-left:1px solid var(--line)}
+.calc-lbl{font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.calc-total{font:900 clamp(2.4rem,5vw,3.2rem)/1 var(--display);font-stretch:108%;font-variant-numeric:tabular-nums}
+.calc-lines{display:grid;gap:6px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.calc-lines div{display:flex;justify-content:space-between;gap:12px}
+.calc-lines .neg{color:#1F7A4D;font-weight:700}
+.calc-pp{font-weight:700;color:var(--aqua-ink)}
+.calc-note{font-size:.84rem;color:var(--muted);text-align:center}
+@media (max-width:820px){.calc{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:420px){.calc-2{grid-template-columns:1fr}}
+.tf-sec{display:grid;gap:22px}
+.tf-sec .sec-head{margin:0}
+.tf-h3{font-size:1.15rem}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.s-baja{background:#CFE6E2}.s-media{background:#FFE29A}.s-alta{background:#F9AE00}.s-extra{background:#1B1B1B}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.months div{border-radius:8px;padding:10px 4px;text-align:center;font-weight:800;font-size:.82rem;display:grid;gap:2px}
+.months small{font-weight:600;font-size:.7rem;opacity:.8}
+.months .baja{background:#CFE6E2}.months .media{background:#FFE29A}.months .alta{background:#F9AE00}.months .extra{background:#1B1B1B;color:#fff}
+@media (max-width:760px){.months{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:400px){.months{grid-template-columns:repeat(4,1fr)}}
+.incl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.incl li{border-top:3px solid var(--amber);padding-top:12px;display:grid;gap:2px}
+.incl span{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.incl{grid-template-columns:1fr 1fr}}
+.tf-extras{min-width:0}
+.tf-extras td.n{text-align:right;width:40%}
+.tf-2{grid-template-columns:1fr 1fr}
+.tf-offer{background:var(--amber);border-radius:12px;padding:28px;display:grid;gap:10px;align-content:start}
+.tf-ex{background:rgba(255,255,255,.55);border-radius:8px;padding:12px 14px}
+.tf-pay{border:1px solid var(--line);border-radius:12px;padding:28px;display:grid;gap:10px;align-content:start}
+.pay-steps{margin:0;padding-left:20px;display:grid;gap:8px}
+@media (max-width:820px){.tf-2{grid-template-columns:1fr}}
+.why-grid{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--sand);border-radius:12px;padding:28px}
+.why-big{display:grid;text-align:center}
+.why-big b{font:900 3.4rem/1 var(--display);color:var(--ink)}
+.why-big span{font-weight:700;color:var(--muted)}
+@media (max-width:600px){.why-grid{grid-template-columns:1fr}}
+.tf-cta{background:var(--black);color:#fff;border-radius:14px;padding:clamp(28px,5vw,52px);text-align:center;display:grid;gap:14px;justify-items:center}
+.tf-cta p{color:#BDBDB8}
+.tf-cta .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+/* Bloque SEO de portada */
+.seo-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.seo-text{display:grid;gap:16px}
+.seo-text p{color:var(--muted);max-width:64ch}
+.seo-text strong{color:var(--ink)}
+.seo-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.seo-side{display:grid;gap:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.zones{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.zones a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none}
+.zones a:hover{border-color:var(--ink);background:var(--sand)}
+.intents{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.intents a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:8px;background:var(--sand);text-decoration:none;flex-wrap:wrap}
+.intents span{color:var(--muted);font-size:.88rem}
+@media (max-width:880px){.seo-grid{grid-template-columns:1fr}}
+
 /* Pie */
 footer.site{background:var(--black);color:#A9A9A3;font-size:.93rem;padding-block:72px 120px;border-top:1px solid #222}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
@@ -398,13 +469,13 @@ body.show-notes .note{display:block}
 <div id="view-home">
 
 <section class="hero">
-  <div class="hero-bg"><img src="img/hero.webp" alt="Viajero mirando el mar desde la puerta abierta de una camper TutuCamper, con la taza de la marca junto a la cocina" fetchpriority="high"></div>
+  <div class="hero-bg"><img src="img/hero.webp" alt="Alquiler de camper en Málaga: viajero mirando el mar desde una furgoneta camper TutuCamper en la costa" fetchpriority="high"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="note"><b>Por qué así · SEO</b>Foto real a pantalla completa: vende la experiencia, no la furgoneta. Toda la portada apunta a una sola búsqueda principal: "alquiler de campers en Málaga" (en el H1, el título SEO y la meta descripción), y de apoyo "Costa del Sol" y "Andalucía". Título SEO propuesto: <i>Alquiler de Campers en Málaga desde 80 €/día | TutuCamper</i>. Precio y nota de Google en el primer pantallazo.</p>
-      <span class="kicker">Costa del Sol · Andalucía</span>
+      <p class="note"><b>SEO · Portada</b>Búsqueda principal: <i>alquiler camper Málaga</i> (en H1, título y meta). Secundarias: alquiler furgoneta camper Málaga, alquiler camper Costa del Sol, alquiler autocaravana Málaga, campers Málaga. Título SEO (Yoast): <i>Alquiler de Campers en Málaga desde 80 €/día · Costa del Sol | TutuCamper</i>. Meta descripción: <i>Alquila una furgoneta camper en Málaga desde 80 €/día y recorre la Costa del Sol: 150 km/día, seguro a todo riesgo y ruta personalizada gratis. 7.º día gratis. ¡Reserva online!</i> Además lleva datos estructurados de empresa local y de preguntas frecuentes para Google.</p>
+      <span class="kicker">Furgonetas camper · Costa del Sol</span>
       <h1>Alquiler de campers en <em>Málaga</em></h1>
-      <p class="lead">Recorre la Costa del Sol y Andalucía a tu ritmo. Campers equipadas con cocina, ducha y nevera, recogida en Málaga y una ruta hecha a tu medida, gratis.</p>
+      <p class="lead">Alquila una furgoneta camper en Málaga y recorre la Costa del Sol y Andalucía a tu ritmo. Cocina, ducha y nevera a bordo, recogida cerca del aeropuerto y una ruta hecha a tu medida, gratis.</p>
       <div class="proof">
         <div class="g-badge"><span class="g" aria-hidden="true">G</span><span><span class="stars" aria-hidden="true">★★★★★</span><br>Excelente · 30 reseñas en Google</span></div>
         <div class="price-tag"><span>desde</span><b>80 €</b><span>/día</span></div>
@@ -451,7 +522,7 @@ body.show-notes .note{display:block}
     </div>
     <div class="vans">
       <article class="van">
-        <div class="van-photo"><img src="img/miami.webp" alt="Camper Miami con el portón trasero abierto en un campo de flores amarillas" loading="lazy"><span class="badge">La más reservada</span></div>
+        <div class="van-photo"><img src="img/miami.webp" alt="Alquiler camper 2 plazas en Málaga: Camper Miami con el portón trasero abierto" loading="lazy"><span class="badge">La más reservada</span></div>
         <div class="van-body">
           <div class="van-title"><h3>Camper Miami</h3><span>2 plazas</span></div>
           <ul class="specs"><li>Ducha</li><li>Cocina</li><li>Nevera</li><li>Mesa y sillas</li></ul>
@@ -460,7 +531,7 @@ body.show-notes .note{display:block}
         <div class="van-foot"><p class="from">desde<b>80 €/día</b></p><a class="btn btn-black" href="#camper-miami">Ver fechas y precio</a></div>
       </article>
       <article class="van">
-        <div class="van-photo"><img src="img/ginevra.webp" alt="Camper Ginevra azul aparcada en un bosque con la puerta lateral abierta" loading="lazy"><span class="badge dark">Familias</span></div>
+        <div class="van-photo"><img src="img/ginevra.webp" alt="Alquiler camper 4 plazas en Málaga para familias: Camper Ginevra" loading="lazy"><span class="badge dark">Familias</span></div>
         <div class="van-body">
           <div class="van-title"><h3>Camper Ginevra</h3><span>4 plazas</span></div>
           <ul class="specs"><li>Ducha</li><li>Cocina</li><li>Nevera</li><li>Cama doble + literas</li></ul>
@@ -469,7 +540,7 @@ body.show-notes .note{display:block}
         <div class="van-foot"><p class="from">desde<b>115 €/día</b></p><a class="btn btn-black" href="#camper-ginevra">Ver fechas y precio</a></div>
       </article>
       <article class="van">
-        <div class="van-photo"><img src="img/capri.webp" alt="Camper Capri blanca aparcada frente al mar con la puerta lateral abierta" loading="lazy"></div>
+        <div class="van-photo"><img src="img/capri.webp" alt="Furgoneta camper Capri con WC y placa solar aparcada frente al mar en la Costa del Sol" loading="lazy"></div>
         <div class="van-body">
           <div class="van-title"><h3>Camper Capri</h3><span>2 plazas</span></div>
           <ul class="specs"><li>Ducha y WC</li><li>Placa solar</li><li>A/A en cabina</li><li>Cama 1,45 × 1,85</li></ul>
@@ -596,6 +667,8 @@ body.show-notes .note{display:block}
         </div>
       </a>
       <ul class="dest">
+        <li><a href="#ruta"><b>Torremolinos y Benalmádena</b><span>Playas y paseo marítimo</span><small>≈ 15 km</small></a></li>
+        <li><a href="#ruta"><b>Fuengirola y Mijas</b><span>Costa y pueblo blanco</span><small>≈ 30 km</small></a></li>
         <li><a href="#ruta"><b>Nerja y Frigiliana</b><span>Calas y pueblo blanco</span><small>≈ 55 km</small></a></li>
         <li><a href="#ruta"><b>Marbella y Estepona</b><span>Costa del Sol occidental</span><small>≈ 60 km</small></a></li>
         <li><a href="#ruta"><b>Caminito del Rey</b><span>Desfiladero y embalses</span><small>≈ 60 km</small></a></li>
@@ -607,7 +680,37 @@ body.show-notes .note{display:block}
   </div>
 </section>
 
-<section class="band sand" id="tarifas">
+<section class="band sand" id="costa-del-sol">
+  <div class="wrap seo-grid">
+    <div class="seo-text">
+      <p class="note"><b>Por qué así · SEO</b>Bloque de texto para Google con las búsquedas de la zona: "alquiler camper Costa del Sol", "alquiler furgoneta camper Málaga", "alquiler autocaravana Málaga" y los municipios (Torremolinos, Benalmádena, Fuengirola, Marbella, Nerja…). Escrito para personas, sin repetir palabras a lo loco: Google penaliza el relleno. Cada municipio enlazará a su landing propia cuando la creemos.</p>
+      <span class="kicker">Alquiler de camper en la Costa del Sol</span>
+      <h2>Tu furgoneta camper en Málaga para recorrer toda la Costa del Sol</h2>
+      <p>En TutuCamper alquilamos <strong>furgonetas camper en Málaga</strong> pensadas para viajar sin complicaciones: se conducen con carnet B, aparcan como un coche grande y llevan todo lo necesario para dormir donde quieras. Son una alternativa más ágil que una <strong>autocaravana</strong> para moverte por pueblos, calas y carreteras de montaña.</p>
+      <p>Recoges la camper en Málaga capital, cerca del aeropuerto, y en pocos minutos estás en la costa. Hacia el oeste tienes <strong>Torremolinos, Benalmádena, Fuengirola, Mijas, Marbella y Estepona</strong>. Hacia el este, <strong>Rincón de la Victoria, Nerja y Frigiliana</strong>. Y tierra adentro, el <strong>Caminito del Rey, Antequera y Ronda</strong>.</p>
+      <p>Viajamos todo el año: la Costa del Sol tiene más de 300 días de sol, así que el <strong>alquiler de campers en invierno</strong> es tan buena idea como en verano, y más barato. Con cada reserva te preparamos una ruta personalizada gratis según tus días y lo que te guste.</p>
+      <div class="seo-ctas"><a class="btn btn-amber" href="#reservar">Ver disponibilidad <span class="arrow">→</span></a><a class="btn btn-ghost" href="#tarifas">Ver tarifas</a></div>
+    </div>
+    <div class="seo-side">
+      <h3>Empieza tu ruta desde Málaga hacia</h3>
+      <ul class="zones">
+        <li><a href="#rutas">Torremolinos</a></li><li><a href="#rutas">Benalmádena</a></li><li><a href="#rutas">Fuengirola</a></li><li><a href="#rutas">Mijas</a></li>
+        <li><a href="#rutas">Marbella</a></li><li><a href="#rutas">Estepona</a></li><li><a href="#rutas">Nerja</a></li><li><a href="#rutas">Rincón de la Victoria</a></li>
+        <li><a href="#rutas">Ronda</a></li><li><a href="#rutas">Antequera</a></li><li><a href="#rutas">Granada</a></li><li><a href="#rutas">Cádiz</a></li>
+      </ul>
+      <h3>Una camper para cada viaje</h3>
+      <ul class="intents">
+        <li><a href="#campers"><b>Camper para 2</b><span>Escapadas en pareja · Miami y Capri</span></a></li>
+        <li><a href="#campers"><b>Camper de 4 plazas</b><span>Familias y amigos · Ginevra</span></a></li>
+        <li><a href="#faq"><b>Camper con perro</b><span>Pet friendly en todas</span></a></li>
+        <li><a href="#tarifas"><b>Fin de semana en camper</b><span>Desde 2 días</span></a></li>
+        <li><a href="#faq"><b>Primera vez en camper</b><span>Te lo explicamos todo</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="precios">
   <div class="wrap">
     <p class="note"><b>Por qué así</b>Precios a la vista generan confianza y filtran curiosos. La oferta de 7 días sube el ticket medio. Datos de tu página de tarifas 2026.</p>
     <div class="sec-row">
@@ -633,11 +736,11 @@ body.show-notes .note{display:block}
       <div class="extra"><b>13 €/día</b><span>Mascota</span></div>
       <div class="extra"><b>950 €</b><span>Fianza, se devuelve al final</span></div>
     </div>
-    <div class="offer"><span><b>Alquila 6 días y el 7.º es gratis</b><br>Ideal para una semana completa de ruta.</span><a class="btn btn-black" href="#reservar">Aprovechar la oferta</a></div>
+    <div class="offer"><span><b>Alquila 6 días y el 7.º es gratis</b><br>Ideal para una semana completa de ruta.</span><a class="btn btn-black" href="#tarifas">Ver todas las tarifas y calcular mi precio</a></div>
   </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band sand" id="faq">
   <div class="wrap faq-grid">
     <div class="sec-head" style="margin:0;align-content:start">
       <p class="note"><b>Por qué así</b>Cada pregunta resuelve una duda que frena la reserva. En Elementor se marcan como FAQ para que Google las muestre en los resultados.</p>
@@ -647,17 +750,20 @@ body.show-notes .note{display:block}
       <div><a class="btn btn-wa" href="#contacto">Preguntar por WhatsApp</a></div>
     </div>
     <div class="faq">
-      <details open><summary>¿Necesito un carnet especial?</summary><p>No. Nuestras campers se conducen con el carnet B normal de coche.</p></details>
+      <details open><summary>¿Cuánto cuesta alquilar una camper en Málaga?</summary><p>Desde 80 € al día la camper de 2 plazas y desde 115 € la de 4 plazas, en temporada baja. Incluye 150 km diarios, seguro a todo riesgo y segundo conductor. Si alquilas 7 días, uno te sale gratis. <a href="#tarifas">Calcula tu precio</a>.</p></details>
+      <details><summary>¿Se puede alquilar una camper cerca del aeropuerto de Málaga?</summary><p>Sí. Nuestra base está en Málaga capital, en la zona de Carretera de Cádiz, cerca del aeropuerto. Si llegas en avión, te explicamos cómo llegar.</p></details>
+      <details><summary>¿Necesito un carnet especial?</summary><p>No. Nuestras campers se conducen con el carnet B normal de coche.</p></details>
       <details><summary>¿Cuántos kilómetros incluye?</summary><p>150 km por día, acumulables: en 7 días tienes 1.050 km. Si necesitas más, añade un pack de 500 km (109,95 €) o de 1.000 km (199,95 €). Sin pack, el km extra cuesta 0,25 €.</p></details>
       <details><summary>¿Puedo viajar con mi perro?</summary><p>Sí, somos pet friendly. El suplemento es de 13 € por día y cubre la limpieza especial para el siguiente viajero.</p></details>
       <details><summary>¿Dónde y cuándo recojo la camper?</summary><p>En Málaga, en C. del Jalón, 8 (Carretera de Cádiz). Recogida a partir de las 9:00 y devolución antes de las 19:00, con otros horarios bajo petición. En la entrega revisamos la camper juntos y te hacemos un tour completo.</p></details>
       <details><summary>¿Cuánto es la fianza?</summary><p>950 €. Se devuelve al entregar la camper en el mismo estado, con el depósito lleno y los depósitos de agua vacíos.</p></details>
+      <details><summary>¿Dónde se puede dormir con una camper en la Costa del Sol?</summary><p>En campings y áreas de autocaravanas de toda la costa. En tu ruta personalizada te indicamos los mejores sitios para cada noche, y en nuestro blog tienes una guía para pernoctar en Málaga.</p></details>
       <details><summary>Es mi primera vez en camper. ¿Me ayudáis?</summary><p>Claro. Te lo explicamos todo en la recogida, te preparamos la ruta y tienes asistencia 24 h durante el viaje.</p></details>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="contacto">
+<section class="band" id="contacto">
   <div class="wrap">
     <p class="note"><b>Por qué así</b>No todos reservan en la primera visita. Este formulario capta su teléfono a cambio de algo de valor (precio + ruta gratis) y tú cierras la venta por WhatsApp.</p>
     <div class="lead-sec">
@@ -684,7 +790,7 @@ body.show-notes .note{display:block}
 <!-- ============ RESULTADOS DEL BUSCADOR ============ -->
 <section class="view" id="v-resultados" hidden>
   <div class="wrap view-pad">
-    <p class="note"><b>Cómo se monta · Resultados</b>Es la página de resultados del complemento Search de WP Booking System. Cambios: (1) en Elementor quitamos la foto grande y el segundo buscador, así los resultados salen arriba del todo; (2) en el plugin, el botón "VISTA" pasa a "Ver precio y reservar", la imagen destacada de cada camper es la exterior y se activa "mostrar precio desde"; (3) el CSS que incluyo les da este diseño. Las campers ocupadas en tus fechas no aparecen. Esta página no se indexa en Google.</p>
+    <p class="note"><b>Cómo se monta · Resultados</b>Es la página de resultados del complemento Search de WP Booking System. Cambios: (1) en Elementor quitamos la foto grande y el segundo buscador, así los resultados salen arriba del todo; (2) en el plugin, el botón "VISTA" pasa a "Ver precio y reservar", la imagen destacada de cada camper es la exterior y se activa "mostrar precio desde"; (3) el CSS que incluyo les da este diseño. Las campers ocupadas en tus fechas no aparecen. SEO: la página /alquiler-de-campers/ sí se indexa (es el listado de campers); las versiones con fechas en la URL llevan "canonical" a ella para no duplicar.</p>
     <div class="res-head">
       <div class="sec-head" style="margin:0">
         <span class="kicker">Resultados de la búsqueda</span>
@@ -799,6 +905,158 @@ body.show-notes .note{display:block}
   </div>
 </section>
 
+<!-- ============ TARIFAS ============ -->
+<section class="view" id="v-tarifas" hidden>
+  <div class="tf-hero">
+    <div class="wrap">
+      <p class="note"><b>SEO · Página de tarifas</b>URL: <i>/tarifas/</i>. Título SEO: <i>Precio alquiler camper Málaga 2026-2027 · Desde 80 €/día | TutuCamper</i>. Meta descripción: <i>Tarifas de alquiler de campers en Málaga desde 80 €/día con 150 km diarios, seguro a todo riesgo y segundo conductor incluidos. 7.º día gratis. Calcula tu precio.</i> Palabras clave: precio alquiler camper Málaga, cuánto cuesta alquilar una camper, alquiler autocaravana Málaga precio, alquiler camper barato Málaga.</p>
+      <nav class="crumbs" aria-label="Migas de pan"><a href="#inicio">Inicio</a> › <span>Tarifas</span></nav>
+      <span class="kicker" style="color:var(--aqua)">Tarifas 2026 · 2027</span>
+      <h1 class="view-title">Precio del alquiler de camper en Málaga</h1>
+      <p class="lead">Desde <b>80 € al día</b> con 150 km diarios, seguro a todo riesgo y segundo conductor incluidos. Sin costes ocultos: el precio que ves es el que pagas.</p>
+      <ul class="tf-pills"><li>🎁 7.º día gratis</li><li>💳 Reserva con solo un 10 %</li><li>🔄 Cancelación flexible</li><li>🐶 Pet friendly</li></ul>
+    </div>
+  </div>
+
+  <div class="wrap view-pad tf">
+    <!-- Calculadora -->
+    <section class="calc" aria-labelledby="calc-t">
+      <p class="note"><b>Por qué así</b>Una calculadora convierte mucho más que una tabla: el cliente ve su precio exacto, con el día gratis, y pasa a reservar con las fechas ya puestas. En WordPress se monta como un bloque HTML dentro de Elementor (te lo doy hecho) y el botón lleva a la ficha de la camper con las fechas marcadas, igual que el buscador.</p>
+      <div class="calc-form">
+        <h2 id="calc-t">Calcula tu precio</h2>
+        <div class="field"><label for="c-van">Camper</label>
+          <select id="c-van"><option value="miami">Miami · 2 plazas</option><option value="capri">Capri · 2 plazas</option><option value="ginevra">Ginevra · 4 plazas</option></select></div>
+        <div class="calc-2">
+          <div class="field"><label for="c-from">Recogida</label><input id="c-from" type="date"></div>
+          <div class="field"><label for="c-to">Devolución</label><input id="c-to" type="date"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="c-pet"><span>Viajo con mascota (13 €/día)</span></label>
+        <p class="err" id="c-err" hidden></p>
+      </div>
+      <div class="calc-out">
+        <p class="calc-lbl" id="c-lbl">Total</p>
+        <p class="calc-total" id="c-total">—</p>
+        <div class="calc-lines" id="c-lines"></div>
+        <p class="calc-pp" id="c-pp"></p>
+        <a class="btn btn-amber full" id="c-go" href="#camper-miami">Reservar estas fechas →</a>
+        <p class="calc-note">Pagas hoy solo el 10 % para asegurar tus fechas.</p>
+      </div>
+    </section>
+
+    <!-- Tabla por temporada -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">Precio por día</span><h2>Tarifas por temporada</h2></div>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>Camper</th><th><span class="sw s-baja"></span>Baja</th><th><span class="sw s-media"></span>Media</th><th><span class="sw s-alta"></span>Alta</th><th><span class="sw s-extra"></span>Extra</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#camper-miami"><b>Miami</b></a> · 2 plazas</td><td class="n">80 €</td><td class="n">90 €</td><td class="n">95 €</td><td class="n">100 €</td></tr>
+            <tr><td><a href="#camper-capri"><b>Capri</b></a> · 2 plazas</td><td class="n">80 €</td><td class="n">90 €</td><td class="n">95 €</td><td class="n">100 €</td></tr>
+            <tr><td><a href="#camper-ginevra"><b>Ginevra</b></a> · 4 plazas</td><td class="n">115 €</td><td class="n">125 €</td><td class="n">135 €</td><td class="n">150 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="tf-h3">¿Qué meses son cada temporada?</h3>
+      <div class="months" id="months"></div>
+      <p class="demo-tag">Meses de ejemplo: pendientes de que nos confirmes tus temporadas.</p>
+    </section>
+
+    <!-- Incluido -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">Sin sorpresas</span><h2>Todo esto va incluido en el precio</h2></div>
+      <ul class="incl">
+        <li><b>150 km por día</b><span>Acumulables: 7 días = 1.050 km</span></li>
+        <li><b>Seguro a todo riesgo</b><span>Viaja tranquilo</span></li>
+        <li><b>Segundo conductor</b><span>Sin coste extra</span></li>
+        <li><b>Ruta personalizada</b><span>La preparamos contigo</span></li>
+        <li><b>Asistencia 24 h</b><span>Durante todo el viaje</span></li>
+        <li><b>Cocina equipada</b><span>Utensilios, menaje y nevera</span></li>
+        <li><b>Mesa y 2 sillas exteriores</b><span>Para comer al aire libre</span></li>
+        <li><b>Kit de camper</b><span>Cuñas niveladoras, manguera y limpieza</span></li>
+      </ul>
+    </section>
+
+    <!-- Extras -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">Opcional</span><h2>Extras</h2></div>
+      <div class="table-box">
+        <table class="tf-extras">
+          <tbody>
+            <tr><td>Mascota</td><td class="n">13 €/día</td></tr>
+            <tr><td>Pack 500 km extra</td><td class="n">109,95 €</td></tr>
+            <tr><td>Pack 1.000 km extra</td><td class="n">199,95 €</td></tr>
+            <tr><td>Kilómetro extra sin pack</td><td class="n">0,25 €/km</td></tr>
+            <tr><td>Limpieza final</td><td class="n">45 €</td></tr>
+            <tr><td>Ropa de cama</td><td class="n">20 €</td></tr>
+            <tr><td>Bombona de gas</td><td class="n">39,95 €</td></tr>
+            <tr><td>Recogida antes de las 9:00</td><td class="n">40 €</td></tr>
+            <tr><td>Devolución entre 19:00 y 23:00</td><td class="n">40 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Oferta y pago -->
+    <section class="tf-sec tf-2">
+      <div class="tf-offer">
+        <span class="kicker" style="color:var(--black)">Oferta</span>
+        <h2>Alquila 6 días y el 7.º es gratis</h2>
+        <p>Por cada semana completa, un día te sale gratis. Se descuenta solo al reservar.</p>
+        <p class="tf-ex"><b>Ejemplo:</b> Miami, 7 días en temporada baja → 560 € − 80 € = <b>480 €</b></p>
+      </div>
+      <div class="tf-pay">
+        <span class="kicker">Cómo se paga</span>
+        <h2>Reserva con solo un 10 %</h2>
+        <ol class="pay-steps">
+          <li><b>Hoy: 10 % de señal</b> con tarjeta, para asegurar tus fechas.</li>
+          <li><b>7 días antes de salir:</b> el resto del alquiler.</li>
+          <li><b>En la recogida: fianza de 950 €</b>, que se devuelve al entregar la camper en buen estado.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Comparativa -->
+    <section class="tf-sec tf-why">
+      <div class="sec-head"><span class="kicker">¿Sale caro?</span><h2>Transporte y alojamiento en uno</h2></div>
+      <div class="why-grid">
+        <div class="why-big"><b>34 €</b><span>por persona y día</span></div>
+        <p>Dos personas, 7 días en la Miami en temporada baja: <b>480 €</b> con el día gratis. Eso son <b>unos 34 € por persona y día</b> con la cama, la cocina y el vehículo incluidos, sin horarios de hotel ni reservas en cada parada.</p>
+      </div>
+    </section>
+
+    <!-- FAQ precios -->
+    <section class="tf-sec">
+      <div class="sec-head"><span class="kicker">Preguntas sobre precios</span><h2>Lo que más nos preguntáis</h2></div>
+      <div class="faq">
+        <details open><summary>¿Cuánto cuesta alquilar una camper en Málaga?</summary><p>Desde 80 € al día la camper de 2 plazas y desde 115 € la de 4 plazas, en temporada baja. El precio depende de la temporada y de los días. Usa la calculadora de arriba para ver tu precio exacto.</p></details>
+        <details><summary>¿Hay costes ocultos?</summary><p>No. El precio incluye 150 km diarios, seguro a todo riesgo, segundo conductor y asistencia 24 h. Solo pagas aparte los extras que elijas.</p></details>
+        <details><summary>¿Cuál es el alquiler mínimo?</summary><p>2 días. Ideal para una escapada de fin de semana por la Costa del Sol.</p></details>
+        <details><summary>¿Cuándo es más barato alquilar una camper?</summary><p>En temporada baja (otoño e invierno), cuando la Costa del Sol sigue teniendo buen tiempo y hay menos gente. Además, si alquilas 7 días, uno te sale gratis.</p></details>
+        <details><summary>¿Qué pasa si cancelo?</summary><p>Tenemos cancelación flexible. Te explicamos las condiciones exactas al reservar.</p></details>
+      </div>
+    </section>
+
+    <div class="tf-cta">
+      <h2>¿Listo para la Costa del Sol?</h2>
+      <p>Elige tus fechas y mira qué campers están libres.</p>
+      <div class="row"><a class="btn btn-amber" href="#reservar">Ver disponibilidad →</a><a class="btn btn-wa" href="#contacto">Preguntar por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"AutoRental","@id":"https://tutucamper.com/#empresa","name":"TutuCamper","description":"Alquiler de furgonetas camper en Málaga y la Costa del Sol. Campers de 2 y 4 plazas con cocina, ducha y nevera, 150 km/día incluidos y ruta personalizada gratis.","url":"https://tutucamper.com/","telephone":"+34 668 536 313","image":"https://tutucamper.com/wp-content/uploads/2024/03/05032024-_DSC4847.jpg","logo":"https://tutucamper.com/wp-content/uploads/2024/11/LOGO-TUTU-CAMPER-S-FONS-1.png","priceRange":"80 € - 150 € por día","address":{"@type":"PostalAddress","streetAddress":"C. del Jalón, 8","addressLocality":"Málaga","postalCode":"29004","addressRegion":"Málaga","addressCountry":"ES"},"areaServed":["Málaga","Costa del Sol","Torremolinos","Benalmádena","Fuengirola","Mijas","Marbella","Estepona","Nerja","Andalucía"],"sameAs":["https://www.instagram.com/tutucamper/"]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Cuánto cuesta alquilar una camper en Málaga?","acceptedAnswer":{"@type":"Answer","text":"Desde 80 € al día la camper de 2 plazas y desde 115 € la de 4 plazas, en temporada baja. Incluye 150 km diarios, seguro a todo riesgo y segundo conductor. Si alquilas 7 días, uno te sale gratis."}},
+  {"@type":"Question","name":"¿Necesito un carnet especial para conducir una camper?","acceptedAnswer":{"@type":"Answer","text":"No. Nuestras campers se conducen con el carnet B normal de coche."}},
+  {"@type":"Question","name":"¿Se puede alquilar una camper cerca del aeropuerto de Málaga?","acceptedAnswer":{"@type":"Answer","text":"Sí. Nuestra base está en Málaga capital, en la zona de Carretera de Cádiz, cerca del aeropuerto. Si llegas en avión, te explicamos cómo llegar."}},
+  {"@type":"Question","name":"¿Puedo viajar con mi perro en la camper?","acceptedAnswer":{"@type":"Answer","text":"Sí, todas nuestras campers son pet friendly. El suplemento es de 13 € por día."}},
+  {"@type":"Question","name":"¿Cuántos kilómetros incluye el alquiler?","acceptedAnswer":{"@type":"Answer","text":"150 km por día, acumulables. Puedes añadir packs de 500 km (109,95 €) o de 1.000 km (199,95 €)."}}
+ ]}
+]}
+</script>
+
 </main>
 
 <footer class="site">
@@ -867,7 +1125,7 @@ body.show-notes .note{display:block}
   function quote(v){
     var x=VANS[v],list=[],n=days();
     for(var d=new Date(st.from),i=0;i<n;i++,d.setDate(d.getDate()+1))list.push(x.price[season(d)]);
-    var base=list.reduce(function(a,b){return a+b},0),disc=n>=7?Math.round(base*14.28)/100:0; // como el descuento del plugin: 14,28 % si son 7 días o más = 1 día gratis por semana
+    var base=list.reduce(function(a,b){return a+b},0),disc=n>=7?Math.round(base/7*100)/100:0; // como el descuento del plugin: 1/7 (14,2857 %) si son 7 días o más = 1 día gratis por semana
     var lines=[];EXTRAS.forEach(function(e){if(st.ex[e.id])lines.push([e.n+(e.day?' ('+n+' días)':''),e.day?e.p*n:e.p])});
     var k=KM.filter(function(k){return k.id===st.km})[0];if(k.p)lines.push([k.n,k.p]);
     var tot=base-disc+lines.reduce(function(a,l){return a+l[1]},0);
@@ -878,9 +1136,9 @@ body.show-notes .note{display:block}
   /* ---------- Rutas (páginas) ---------- */
   function route(){
     var h=decodeURIComponent(location.hash.slice(1)),view='home';
-    if(h==='resultados')view='resultados';else if(h==='gracias')view='gracias';
+    if(h==='resultados')view='resultados';else if(h==='gracias')view='gracias';else if(h==='tarifas')view='tarifas';
     else if(h.indexOf('camper-')===0&&VANS[h.slice(7)]){view='camper';st.van=h.slice(7)}
-    $('view-home').hidden=view!=='home';$('v-resultados').hidden=view!=='resultados';$('v-camper').hidden=view!=='camper';$('v-gracias').hidden=view!=='gracias';
+    $('view-home').hidden=view!=='home';$('v-resultados').hidden=view!=='resultados';$('v-camper').hidden=view!=='camper';$('v-gracias').hidden=view!=='gracias';$('v-tarifas').hidden=view!=='tarifas';if(view==='tarifas')renderTarifas();
     if(view==='resultados')renderResults();
     if(view==='camper')renderCamper();
     if(view==='gracias')renderThanks();
@@ -998,6 +1256,31 @@ body.show-notes .note{display:block}
   function renderThanks(){
     var l=st.last;$('t-sum').textContent=l?(l.van+' · '+fmt(l.from)+' → '+fmt(l.to)+' ('+l.n+' días). Total '+eur(l.total)+', pagado hoy '+eur(l.now)+'. Esto es un prototipo: no se ha cobrado nada.'):'Esto es un prototipo: no se ha cobrado nada.';
   }
+
+  /* ---------- Página de tarifas ---------- */
+  var MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  function renderTarifas(){
+    $('months').innerHTML=MESES.map(function(m,i){var s=season(new Date(2027,i,15));return '<div class="'+s+'">'+m+'<small>'+s.charAt(0).toUpperCase()+s.slice(1)+'</small></div>'}).join('');
+    if(!$('c-from').value){var a=st.from||(function(){var d=today();d.setDate(d.getDate()+30);return d})();var b=st.to||(function(){var d=new Date(a);d.setDate(d.getDate()+6);return d})();$('c-from').value=iso(a);$('c-to').value=iso(b)}
+    calc();
+  }
+  function calc(){
+    var err=$('c-err');err.hidden=true;
+    var v=$('c-van').value,x=VANS[v],f=$('c-from').value,t=$('c-to').value;
+    $('c-go').href='#camper-'+v;
+    if(!f||!t){$('c-total').textContent='—';$('c-lines').innerHTML='';$('c-pp').textContent='';return}
+    var a=parse(f),b=parse(t),n=Math.round((b-a)/DAY)+1;
+    if(n<2){err.textContent='El alquiler mínimo es de 2 días.';err.hidden=false;$('c-total').textContent='—';$('c-lines').innerHTML='';$('c-pp').textContent='';return}
+    var list=[];for(var d=new Date(a),i=0;i<n;i++,d.setDate(d.getDate()+1))list.push(x.price[season(d)]);
+    var base=list.reduce(function(p,q){return p+q},0),disc=n>=7?Math.round(base/7*100)/100:0,pet=$('c-pet').checked?13*n:0,tot=base-disc+pet;
+    var L='<div><span>Alquiler '+x.name.replace('Camper ','')+' · '+n+' días</span><span>'+eur(base)+'</span></div>';
+    if(disc)L+='<div class="neg"><span>'+freeTxt(n)+'</span><span>−'+eur(disc)+'</span></div>';
+    if(pet)L+='<div><span>Mascota · '+n+' días</span><span>'+eur(pet)+'</span></div>';
+    $('c-lines').innerHTML=L;$('c-total').textContent=eur(tot);
+    $('c-pp').textContent='≈ '+eur(Math.round(tot/n/x.pax))+' por persona y día ('+x.pax+' personas)';
+  }
+  ['c-van','c-from','c-to','c-pet'].forEach(function(id){$(id).addEventListener('change',calc)});
+  $('c-go').addEventListener('click',function(){var f=$('c-from').value,t=$('c-to').value;if(f&&t){var a=parse(f),b=parse(t);if(Math.round((b-a)/DAY)+1>=2&&a>=today()){st.from=a;st.to=b}}if($('c-pet').checked)st.ex.pet=true});
 
   /* ---------- Botón Reservar del móvil y cabecera ---------- */
   document.addEventListener('click',function(e){
