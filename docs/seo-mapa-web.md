@@ -330,9 +330,10 @@ Cada página tiene un solo H1 con su palabra clave principal; los H2 son las sec
 |---|---|---|
 | Condiciones | Condiciones de alquiler de campers en Málaga · Requisitos, fianza y cancelación \| TutuCamper | Requisitos (25 años y 2 de carnet), fianza de 950 €, cancelación gratis hasta 60 días, 150 km/día, recogida y devolución en Málaga. Todo claro antes de reservar. |
 
-Datos a unificar en WordPress (aparecen distintos en tus páginas actuales):
-- Kit de cama 45 € (condiciones y tarifas) frente a "Ropa de cama 20 €" (formulario de reserva).
-- Bombona de gas 40 € frente a 39,95 € (formulario).
-- Packs de km 110/200 € (condiciones) frente a 109,95/199,95 € (tarifas y formulario).
-- "Segundo conductor gratis" (portada) frente a "es aconsejable que conduzca la persona de la reserva" (condiciones).
-- "Cancelación flexible" (portada) → la política real es gratis hasta 60 días y después 25/50/75/100 %.
+Precios y condiciones decididos (ponerlos igual en WP Booking System y en todas las páginas):
+- Kit de cama 19,95 € · Bombona de gas 29,95 € · Pack 500 km 109,95 € · Pack 1.000 km 199,95 € · Limpieza final 45 €.
+- Mascotas: pet friendly, sin suplemento (avisar al reservar; si no se avisa, recargo de 200 €).
+- Recargos: interior muy sucio 49,95 € · WC sin vaciar 49,95 € · mascota sin avisar o fumar 200 € · residuos peligrosos 100–300 € · gasoil 3 €/litro · retraso 26 €/hora.
+- Conductor: es aconsejable que conduzca quien hace la reserva (se quita "segundo conductor gratis").
+- Señal del 10 % y mínimo de días por temporada: confirmados.
+- Ginevra: Peugeot Boxer.
