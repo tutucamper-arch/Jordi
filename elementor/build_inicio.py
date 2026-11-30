@@ -53,7 +53,7 @@ S.append(C([C([
 # 3 · Campers
 def card(key,name,pax,tag,items,price,badge=''):
     els=[]
-    if badge: els.append(HT('<span class="tc-badge">'+badge+'</span>'))
+    if badge: els.append(HT('<span class="tc-badge">'+badge+'</span>','tc-badge-w'))
     els+= [I(key,'Alquiler '+name+' '+pax+' en Málaga','tc-card-img'),
       C([H(name,'h3','tc-card-title'),T('<p>'+pax+'</p>','tc-card-pax')],'tc-card-head',d='row'),
       T('<p>'+tag+'</p>','tc-card-tag'), tiles(items),

@@ -157,3 +157,5 @@
 .tc-booker .wpbs_s-search-widget-field label{letter-spacing:.08em!important}
 .tc-booker .wpbs_s-search-widget-field-submit{width:auto!important}
 .tc-booker .wpbs_s-search-widget-field-submit button{text-transform:none!important;letter-spacing:0!important}
+
+.e-con.tc-card>.tc-badge-w,.tc-card .tc-badge-w,.elementor-widget-html.tc-badge-w{position:absolute!important;top:14px!important;left:14px!important;z-index:3!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;height:auto!important}
