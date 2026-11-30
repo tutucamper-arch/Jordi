@@ -159,3 +159,14 @@
 .tc-booker .wpbs_s-search-widget-field-submit button{text-transform:none!important;letter-spacing:0!important}
 
 .e-con.tc-card>.tc-badge-w,.tc-card .tc-badge-w,.elementor-widget-html.tc-badge-w{position:absolute!important;top:14px!important;left:14px!important;z-index:3!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;height:auto!important}
+/* v4: blindaje contra estilos globales del tema/kit antiguo */
+.tc-rtabs button,.tc-rtabs button:hover,.tc-rtabs button:focus{text-transform:none!important;letter-spacing:0!important;font:800 14px var(--tc-body)!important;box-shadow:none!important;border:0!important}
+.tc-rtabs button:not(.on){background:transparent!important;color:var(--tc-muted)!important}
+.tc-rtabs button.on{background:var(--tc-black)!important;color:#fff!important}
+.tc-btn-ghost .elementor-button,.tc-btn-ghost .elementor-button:hover,.tc-btn-ghost .elementor-button:focus{background:transparent!important;color:var(--tc-ink)!important;border:2px solid var(--tc-ink)!important}
+.tc-btn-ghost .elementor-button:hover{background:var(--tc-ink)!important;color:#fff!important}
+.tc-btn-ghost-light .elementor-button,.tc-btn-ghost-light .elementor-button:hover{background:transparent!important;color:#fff!important;border:2px solid #fff!important}
+.tc-btn-amber .elementor-button{background:var(--tc-amber)!important;color:var(--tc-black)!important}
+.tc-btn-black .elementor-button{background:var(--tc-black)!important;color:#fff!important}
+.tc-btn-wa .elementor-button{background:#25D366!important;color:#06371E!important}
+.tc-hero .elementor-button,.tc-sec .elementor-button,.tc-booker-sec .elementor-button{border-radius:7px!important}
