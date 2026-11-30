@@ -131,6 +131,7 @@ S.append(C([
   C([B('Ver disponibilidad →','#reservar'),B('WhatsApp · 668 536 313',L['wa'],'tc-btn-wa')],'tc-row',d='row')
 ],'tc-sec tc-dark tc-final',boxed=True,inner=False))
 
+S.append(C([HT('<div class="tc-mbar"><a class="tc-mbar-go" href="#reservar"><span>Ver disponibilidad</span><small>desde 80 €/día · 7.º día gratis</small></a></div>')],'tc-mbar-sec',inner=False))
 tpl={'version':'0.4','title':'TutuCamper · Inicio','type':'page','content':S,'page_settings':{'hide_title':'yes'}}
 json.dump(tpl,open(sys.argv[4],'w',encoding='utf8'),ensure_ascii=False,indent=1)
 print('secciones:',len(S))
