@@ -140,7 +140,7 @@ S.append(C([
   C([B('Ver disponibilidad →','#reservar'),B('WhatsApp · 668 536 313',L['wa'],'tc-btn-wa')],'tc-row',d='row')
 ],'tc-sec tc-dark tc-final',boxed=True,inner=False))
 
-MBARJS=open('mbar.js.html',encoding='utf8').read()
+MBARJS=open('mbar.js.html',encoding='utf8').read()+'<script>document.querySelectorAll(".tc-booker .wpbs_s-search-widget-field input[type=text]").forEach(function(i){if(!i.placeholder)i.placeholder="Elige fecha"});</script>'
 S.append(C([HT('<div class="tc-mbar"><a class="tc-mbar-go" href="#reservar"><span>Ver disponibilidad</span><small>desde 80 €/día · 7.º día gratis</small></a></div>'+MBARJS+'')],'tc-mbar-sec',inner=False))
 tpl={'version':'0.4','title':'TutuCamper · Inicio','type':'page','content':S,'page_settings':{'hide_title':'yes'}}
 json.dump(tpl,open(sys.argv[4],'w',encoding='utf8'),ensure_ascii=False,indent=1)
