@@ -287,3 +287,37 @@
  .tc-gbadge span{font-size:11.5px}
  .e-con.tc-cards>.e-con.tc-card{--width:84%!important;width:84%!important}
 }
+/* v7: auditoría completa */
+.e-con.tc-offer .elementor-widget-text-editor p,.e-con.tc-offer .elementor-widget-text-editor b{color:var(--tc-black)!important}
+.e-con.tc-offer .elementor-button,.e-con.tc-offer .elementor-button span{color:#fff!important}
+.e-con.tc-offer p{font-size:16px}
+.tc-rline .km{font-size:12px}
+.tc-rcta{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:none!important}
+.tc-rtabs button{min-height:44px}
+.tc-card-img a{display:block}
+.tc-card-img img{transition:transform .4s}.tc-card:hover .tc-card-img img{transform:scale(1.03)}
+.tc-card-img{overflow:hidden}
+.tc-pcards{display:none}
+.tc-mbar{transition:transform .25s}
+.tc-mbar.tc-hide{transform:translateY(120%)}
+.tc-faq summary{min-height:44px;align-items:center}
+@media (max-width:767px){
+ .tc-kicker p{font-size:11.5px!important;letter-spacing:.07em!important;white-space:normal}
+ .tc-hero .tc-kicker p{white-space:nowrap;font-size:11px!important}
+ .tc-gbadge span{font-size:12.5px!important}
+ .tc-proof{flex-wrap:wrap!important;row-gap:8px}
+ .tc-table{display:none}
+ .tc-pcards{display:grid;gap:10px}
+ .tc-pcards>div{background:#fff;border:1px solid var(--tc-line);border-radius:12px;padding:14px 14px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline}
+ .tc-pcards>div>b{font:800 18px var(--tc-display)}
+ .tc-pcards>div>span{color:var(--tc-muted);font-size:13.5px}
+ .tc-pcards ul{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ .tc-pcards li{background:var(--tc-sand);border-radius:8px;padding:8px 4px;text-align:center;font-size:12px;color:var(--tc-muted);display:grid;gap:2px}
+ .tc-pcards li b{font:800 15px var(--tc-display);color:var(--tc-ink)}
+ .tc-pcards li:last-child{background:#1B1B1B;color:#ccc}.tc-pcards li:last-child b{color:#fff}
+ .tc-btn-black .elementor-button{white-space:nowrap!important;font-size:13.5px!important;padding:12px 12px!important}
+ .tc-card-price b{font-size:20px}
+ .tc-rline .km{font-size:11.5px}
+ .tc-faq summary h3{font-size:16px!important;line-height:1.35}
+ .e-con.tc-faq-head .elementor-button{width:100%}
+}

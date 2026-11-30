@@ -54,7 +54,8 @@ S.append(C([C([
 def card(key,name,pax,tag,items,price,badge=''):
     els=[]
     if badge: els.append(HT('<span class="tc-badge">'+badge+'</span>','tc-badge-w'))
-    els+= [I(key,'Alquiler '+name+' '+pax+' en Málaga','tc-card-img'),
+    img=I(key,'Alquiler '+name+' '+pax+' en Málaga','tc-card-img'); img['settings'].update({'link_to':'custom','link':{'url':L[key],'is_external':'','nofollow':''}})
+    els+= [img,
       C([H(name,'h3','tc-card-title'),T('<p>'+pax+'</p>','tc-card-pax')],'tc-card-head',d='row'),
       T('<p>'+tag+'</p>','tc-card-tag'), tiles(items),
       C([T('<p>desde<br><b>'+price+'</b></p>','tc-card-price'),B('Ver fechas y precio',L[key],'tc-btn-black')],'tc-card-foot',d='row')]
@@ -105,6 +106,7 @@ S.append(C([
   K('Tarifas 2027'),H('Precio del alquiler de camper en Málaga, sin costes ocultos','h2','tc-h2'),
   T('<p>Precio por día con IVA. Incluye 150 km diarios acumulables, seguro a todo riesgo y asistencia 24 h.</p>','tc-lead'),
   HT('<div class="tc-table"><table><thead><tr><th>Camper</th><th>Baja</th><th>Media</th><th>Alta</th><th>Extra</th></tr></thead><tbody><tr><td><b>Miami</b> · 2 plazas</td><td>80 €</td><td>90 €</td><td>95 €</td><td>100 €</td></tr><tr><td><b>Capri</b> · 2 plazas</td><td>80 €</td><td>90 €</td><td>95 €</td><td>100 €</td></tr><tr><td><b>Ginevra</b> · 4 plazas</td><td>115 €</td><td>125 €</td><td>135 €</td><td>140 €</td></tr></tbody></table></div>'),
+  HT('<div class="tc-pcards"><div><b>Miami</b><span>2 plazas</span><ul><li>Baja<b>80 €</b></li><li>Media<b>90 €</b></li><li>Alta<b>95 €</b></li><li>Extra<b>100 €</b></li></ul></div><div><b>Capri</b><span>2 plazas</span><ul><li>Baja<b>80 €</b></li><li>Media<b>90 €</b></li><li>Alta<b>95 €</b></li><li>Extra<b>100 €</b></li></ul></div><div><b>Ginevra</b><span>4 plazas</span><ul><li>Baja<b>115 €</b></li><li>Media<b>125 €</b></li><li>Alta<b>135 €</b></li><li>Extra<b>140 €</b></li></ul></div></div>'),
   C([T('<p><b>Alquila 6 días y el 7.º es gratis</b><br>Ideal para una semana completa de ruta.</p>'),B('Ver tarifas y calcular mi precio',L['tarifas'],'tc-btn-black')],'tc-offer',d='row')
 ],'tc-sec',boxed=True,inner=False))
 # 10 · Preguntas frecuentes
@@ -118,6 +120,13 @@ FAQ=[('¿Cuánto cuesta alquilar una camper en Málaga?','Desde 80 € al día l
 faqhtml='<div class="tc-faq">'+''.join('<details%s><summary><h3>%s</h3></summary><p>%s</p></details>'%(' open' if i==0 else '',q,a) for i,(q,a) in enumerate(FAQ))+'</div>'
 ld={'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ]}
 faqhtml+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>'
+biz={'@context':'https://schema.org','@type':'AutoRental','name':'TutuCamper','url':'https://tutucamper.com/','telephone':'+34668536313','image':IMG['hero'],'priceRange':'80 € - 140 € por día',
+ 'description':'Alquiler de furgonetas camper en Málaga para recorrer la Costa del Sol y Andalucía. Campers de 2 y 4 plazas con ducha, WC, cocina y placa solar.',
+ 'address':{'@type':'PostalAddress','streetAddress':'C. del Jalón, 8','addressLocality':'Málaga','postalCode':'29004','addressRegion':'Málaga','addressCountry':'ES'},
+ 'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],'opens':'09:00','closes':'20:00'}],
+ 'areaServed':['Málaga','Costa del Sol','Torremolinos','Benalmádena','Fuengirola','Mijas','Marbella','Estepona','Nerja','Rincón de la Victoria','Andalucía'],
+ 'sameAs':['https://www.instagram.com/tutucamper/','https://www.google.com/search?q=TUTU+CAMPER+%7C+Alquiler+de+campers']}
+faqhtml+='<script type="application/ld+json">'+json.dumps(biz,ensure_ascii=False)+'</script>'
 S.append(C([
   C([K('Preguntas frecuentes'),H('Preguntas frecuentes sobre el alquiler de campers en Málaga','h2','tc-h2'),
      T('<p>¿No encuentras tu respuesta? Escríbenos por WhatsApp y te contestamos nosotros.</p>','tc-lead'),
@@ -131,7 +140,8 @@ S.append(C([
   C([B('Ver disponibilidad →','#reservar'),B('WhatsApp · 668 536 313',L['wa'],'tc-btn-wa')],'tc-row',d='row')
 ],'tc-sec tc-dark tc-final',boxed=True,inner=False))
 
-S.append(C([HT('<div class="tc-mbar"><a class="tc-mbar-go" href="#reservar"><span>Ver disponibilidad</span><small>desde 80 €/día · 7.º día gratis</small></a></div>')],'tc-mbar-sec',inner=False))
+MBARJS=open('mbar.js.html',encoding='utf8').read()
+S.append(C([HT('<div class="tc-mbar"><a class="tc-mbar-go" href="#reservar"><span>Ver disponibilidad</span><small>desde 80 €/día · 7.º día gratis</small></a></div>'+MBARJS+'')],'tc-mbar-sec',inner=False))
 tpl={'version':'0.4','title':'TutuCamper · Inicio','type':'page','content':S,'page_settings':{'hide_title':'yes'}}
 json.dump(tpl,open(sys.argv[4],'w',encoding='utf8'),ensure_ascii=False,indent=1)
 print('secciones:',len(S))
