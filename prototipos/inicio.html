@@ -758,6 +758,16 @@ li.cold{color:#8A847A}
 .rstart > div{background:transparent!important;padding-left:0!important}
 .rstart b{font:900 1.1rem var(--display)}
 .rmap-cta{justify-self:start;font-weight:800;color:var(--aqua-ink)}
+/* Tarjetas de camper: misma estructura y altura */
+.van-body{grid-template-rows:auto auto 1fr}
+.van-tag{font:500 1rem/1.45 var(--body);color:var(--muted);min-height:2.9em;margin:0}
+.specs.tiles{grid-template-columns:repeat(3,1fr);gap:8px;align-self:start}
+.specs.tiles li{flex-direction:column;justify-content:center;gap:6px;text-align:center;background:var(--sand);border-radius:10px;padding:12px 6px;min-height:78px;font-size:.84rem;font-weight:600;line-height:1.2;color:var(--ink)}
+.specs.tiles .ico{width:24px;height:24px}
+.specs.tiles li.hot{background:#FFF1E8;color:#B4441C;font-weight:700}
+.van-foot{padding:16px 18px;gap:10px}
+.van-foot .from b{font-size:1.55rem}
+.van-foot .btn{padding:13px 14px;font-size:.9rem}
 /* Pie */
 footer.site{background:var(--black);color:#A9A9A3;font-size:.93rem;padding-block:72px 120px;border-top:1px solid #222}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
@@ -899,8 +909,8 @@ body.show-notes .note{display:block}
         <div class="van-photo"><img src="img/miami.webp" alt="Alquiler camper 2 plazas en Málaga: Camper Miami con el portón trasero abierto" loading="lazy"><span class="badge">La más reservada</span></div>
         <div class="van-body">
           <div class="van-title"><h3>Camper Miami</h3><span>2 plazas</span></div>
-          <ul class="specs"><li>Ducha</li><li>WC portátil</li><li>Calefacción</li><li>Placa solar</li><li>Cocina y nevera</li><li>Mesa y sillas</li></ul>
-          <p class="van-desc">Cómoda y fácil de conducir. Perfecta para escapadas en pareja.</p>
+          <p class="van-tag">Cómoda y fácil de conducir. Perfecta para escapadas en pareja.</p>
+          <ul class="specs tiles"><li>Ducha</li><li>WC portátil</li><li>Calefacción</li><li>Placa solar</li><li>Cocina</li><li>Mesa y sillas</li></ul>
         </div>
         <div class="van-foot"><p class="from">desde<b>80 €/día</b></p><a class="btn btn-black" href="#camper-miami">Ver fechas y precio</a></div>
       </article>
@@ -908,8 +918,8 @@ body.show-notes .note{display:block}
         <div class="van-photo"><img src="img/ginevra.webp" alt="Alquiler camper 4 plazas en Málaga para familias: Camper Ginevra" loading="lazy"><span class="badge dark">Familias</span></div>
         <div class="van-body">
           <div class="van-title"><h3>Camper Ginevra</h3><span>4 plazas</span></div>
-          <ul class="specs"><li>Ducha</li><li>WC portátil</li><li>Calefacción</li><li>Placa solar</li><li>Cocina y nevera</li><li>Cama doble + literas</li></ul>
-          <p class="van-desc">Amplia y equipada para viajar en familia o con amigos.</p>
+          <p class="van-tag">Amplia y equipada para viajar en familia o con amigos.</p>
+          <ul class="specs tiles"><li>Ducha</li><li>WC portátil</li><li>Calefacción</li><li>Placa solar</li><li>Cocina</li><li>Literas</li></ul>
         </div>
         <div class="van-foot"><p class="from">desde<b>115 €/día</b></p><a class="btn btn-black" href="#camper-ginevra">Ver fechas y precio</a></div>
       </article>
@@ -917,8 +927,8 @@ body.show-notes .note{display:block}
         <div class="van-photo"><img src="img/capri.webp" alt="Furgoneta camper Capri con WC y placa solar aparcada frente al mar en la Costa del Sol" loading="lazy"></div>
         <div class="van-body">
           <div class="van-title"><h3>Camper Capri</h3><span>2 plazas</span></div>
-          <ul class="specs"><li>Ducha agua caliente</li><li>WC portátil</li><li>A/A en cabina</li><li>Placa solar</li><li>Nevera y congelador</li><li>Cama 1,45 × 1,85</li></ul>
-          <p class="van-desc">Ford Transit con placa solar: más autonomía para dormir donde quieras.</p>
+          <p class="van-tag">Placa solar y WC: más autonomía para dormir donde quieras.</p>
+          <ul class="specs tiles"><li>Agua caliente</li><li>WC portátil</li><li>A/A cabina</li><li>Placa solar</li><li>Congelador</li><li>Cama 1,45 m</li></ul>
         </div>
         <div class="van-foot"><p class="from">desde<b>80 €/día</b></p><a class="btn btn-black" href="#camper-capri">Ver fechas y precio</a></div>
       </article>
@@ -1761,13 +1771,15 @@ body.show-notes .note{display:block}
     capri:{name:'Camper Capri',pax:2,price:{baja:80,media:90,alta:95,extra:100},imgs:['img/capri.webp','img/interior-capri.webp','img/malaga-playa.webp'],
       kicker:'Alquiler camper 2 plazas con WC en Málaga',lead:'Más autonomía para dormir donde quieras: placa solar, WC y ducha con agua caliente. Ideal para viajes largos en pareja.',
       seo:'Alquiler Camper con WC y placa solar en Málaga | Capri · TutuCamper',
-      specs:['2 plazas','Ducha con agua caliente','WC portátil','Placa solar','A/A en cabina','Nevera y congelador','Radio Bluetooth','Mosquiteras y oscurecedores','Sin calefacción'],det:['Ford Transit','Gasóleo 140 CV','Cambio manual','Cama 1,45 × 1,85 m'],booked:[[22,28]]},
+      specs:['2 plazas','Ducha con agua caliente','WC portátil','Placa solar','A/A en cabina','Nevera y congelador','Radio Bluetooth','Mosquiteras y oscurecedores'],det:['Ford Transit','Gasóleo 140 CV','Cambio manual','Cama 1,45 × 1,85 m'],booked:[[22,28]]},
     ginevra:{name:'Camper Ginevra',pax:4,price:{baja:115,media:125,alta:135,extra:150},imgs:['img/ginevra.webp','img/interior-ginevra.webp','img/cama.webp'],
       kicker:'Alquiler camper 4 plazas en Málaga',lead:'Amplia y equipada para viajar en familia o con amigos. Espacio para dormir cuatro y para todo el equipaje.',
       seo:'Alquiler Camper 4 plazas en Málaga para familias | Ginevra · TutuCamper',
       specs:['4 plazas','Ducha','WC portátil','Placa solar','Calefacción','Cocina y nevera','Cama doble + literas','Pet friendly'],det:['Ideal para familias','Cambio manual'],booked:[[6,9]],months:[7]}
   };
   var ORDER=['miami','ginevra','capri'];
+  var CARD={"miami": ["Ducha", "WC portátil", "Calefacción", "Placa solar", "Cocina", "Mesa y sillas"], "ginevra": ["Ducha", "WC portátil", "Calefacción", "Placa solar", "Cocina", "Literas"], "capri": ["Agua caliente", "WC portátil", "A/A cabina", "Placa solar", "Congelador", "Cama 1,45 m"]};
+  var CARDTAG={"miami": "Cómoda y fácil de conducir. Perfecta para escapadas en pareja.", "ginevra": "Amplia y equipada para viajar en familia o con amigos.", "capri": "Placa solar y WC: más autonomía para dormir donde quieras."};
   var EXTRAS=[
     {id:'pet',n:'Viajo con mascota',d:'Pet friendly, sin suplemento',p:0,day:true},
     {id:'clean',n:'Limpieza final',d:'Devuélvela sin preocuparte',p:45},
@@ -1886,7 +1898,7 @@ body.show-notes .note{display:block}
     $('cp-crumb').textContent=x.name;$('cp-kicker').textContent='Furgoneta camper · Costa del Sol';$('cp-title').innerHTML=x.name+' <span class="h1-sub">'+x.kicker+'</span>';$('cp-h-hl').textContent='Por qué te va a encantar la '+x.name;$('cp-h-in').textContent='Cómo es por dentro la '+x.name;$('cp-h-eq').textContent='Equipamiento de la '+x.name;$('cp-lead').textContent=c.tag;$('cp-seo').textContent=x.seo;
     $('cp-price').textContent=x.price.baja+' €';$('bk-from').textContent='desde '+x.price.baja+' €/día';
     $('cp-gal').innerHTML=x.imgs.map(function(s,i){return '<button type="button" data-gal="'+i+'" aria-label="Ver foto '+(i+1)+'"><img src="'+s+'" alt="'+x.kicker+' · foto '+(i+1)+'"></button>'}).join('');
-    var f=[[x.pax+' plazas','para dormir'],['Ducha','a bordo'],['WC','portátil'],['Placa solar','más autonomía'],[c.heat?'Calefacción':'Sin calefacción',c.heat?'todo el año':'ideal primavera-otoño',!c.heat],['Carnet B','de coche'],['Manual',c.veh]];
+    var f=[[x.pax+' plazas','para dormir'],['Ducha','a bordo'],['WC','portátil'],['Placa solar','más autonomía'],c.heat?['Calefacción','todo el año']:['A/A en cabina','fresco en verano'],['Carnet B','de coche'],['Manual',c.veh]];
     $('cp-facts').innerHTML=f.map(function(a){return '<li'+(a[2]?' class="no"':'')+'><b>'+a[0]+'</b><span>'+a[1]+'</span></li>'}).join('');
     $('cp-hl').innerHTML=c.hl.map(function(h){return '<article><i aria-hidden="true">'+h[0]+'</i><h3>'+h[1]+'</h3><p>'+h[2]+'</p></article>'}).join('');
     $('cp-zones').innerHTML=c.zones.map(function(z){return '<div><h3>'+z[0]+'</h3>'+z[1]+'</div>'}).join('');
@@ -2068,7 +2080,7 @@ body.show-notes .note{display:block}
   /* ---------- Página Campers, formularios y menú móvil ---------- */
   function renderCampersPage(){
     if(st.from){$('p-from').value=iso(st.from);$('p-to').value=iso(st.to)}
-    $('p-vans').innerHTML=ORDER.map(function(v){var x=VANS[v];return '<article class="van"><a class="van-photo" href="#camper-'+v+'"><img src="'+x.imgs[0]+'" alt="'+x.kicker+'"></a><div class="van-body"><div class="van-title"><h3>'+x.name+'</h3><span>'+x.pax+' plazas</span></div><ul class="specs">'+x.specs.slice(1,7).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><p class="van-desc">'+x.lead+'</p></div><div class="van-foot"><p class="from">desde<b>'+x.price.baja+' €/día</b></p><a class="btn btn-black" href="#camper-'+v+'">Ver fechas y precio</a></div></article>'}).join('');
+    $('p-vans').innerHTML=ORDER.map(function(v){var x=VANS[v];return '<article class="van"><a class="van-photo" href="#camper-'+v+'"><img src="'+x.imgs[0]+'" alt="'+x.kicker+'"></a><div class="van-body"><div class="van-title"><h3>'+x.name+'</h3><span>'+x.pax+' plazas</span></div><p class="van-tag">'+CARDTAG[v]+'</p><ul class="specs tiles">'+CARD[v].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div><div class="van-foot"><p class="from">desde<b>'+x.price.baja+' €/día</b></p><a class="btn btn-black" href="#camper-'+v+'">Ver fechas y precio</a></div></article>'}).join('');
   }
   $('p-search').addEventListener('submit',function(e){e.preventDefault();if(setDates($('p-from').value,$('p-to').value,$('p-err')))go('resultados')});
   [['route-form','route-msg','r-phone'],['contact-form','contact-msg','k-phone']].forEach(function(f){
@@ -2085,7 +2097,7 @@ body.show-notes .note{display:block}
 
   /* ---------- Iconos de equipamiento ---------- */
   function iconFor(t){t=t.toLowerCase();
-    if(/sin calef/.test(t))return 'a-noflame';if(/calef/.test(t))return 'a-flame';if(/plaza/.test(t))return 'a-people';if(/ducha/.test(t))return 'a-shower';if(/wc/.test(t))return 'a-wc';
+    if(/sin calef/.test(t))return 'a-noflame';if(/calef/.test(t))return 'a-flame';if(/plaza/.test(t))return 'a-people';if(/ducha|agua caliente/.test(t))return 'a-shower';if(/wc/.test(t))return 'a-wc';
     if(/nevera|congelador/.test(t))return 'a-fridge';if(/cocina/.test(t))return 'a-stove';if(/solar/.test(t))return 'a-solar';if(/cama|litera/.test(t))return 'a-bed';if(/mesa|silla/.test(t))return 'a-table';
     if(/a\/a|aire/.test(t))return 'a-snow';if(/radio|bluetooth/.test(t))return 'a-music';if(/mosquit|oscurec/.test(t))return 'a-net';if(/carnet/.test(t))return 'a-card';if(/manual/.test(t))return 'a-gear';if(/pet|mascota/.test(t))return 'i-paw';return 'a-check'}
   function decorate(root){[].forEach.call((root||document).querySelectorAll('.specs li,.cp-specs li,.cpx-facts li'),function(li){if(li.querySelector('.ico'))return;var t=li.textContent,id=iconFor(t);
