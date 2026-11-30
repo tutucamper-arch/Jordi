@@ -6,7 +6,7 @@ Fecha: noviembre 2026. Fuentes: webs públicas de cada empresa y resultados de b
 
 | Empresa | Zona | Precio | Notas |
 |---|---|---|---|
-| **TutuCamper** | Málaga | **80–100 €** (2 plazas) · 115–150 € (4 plazas) | 150 km/día, ruta personalizada gratis |
+| **TutuCamper** | Málaga | **80–100 €** (2 plazas) · 115–140 € (4 plazas) | 150 km/día, ruta personalizada gratis |
 | Autocaravanas Piqueras | Estepona | 99–140 € (camper) · 100–195 € (autocaravanas) | Más de 40 modelos. Mínimo 3 a 7 días |
 | Furgocasa | España | 95 / 125 / 155 € | Km ilimitados, fianza 1.000 € |
 | Camperauto | España | 90 / 105 / 120 € | −10 % desde 14 días |
@@ -45,3 +45,20 @@ Festivos 2027: calendario oficial de Andalucía (Decreto 84/2026, BOJA) y locale
 2. Trato directo con los dueños (Jordi y Clara).
 3. Precio de los más bajos entre profesionales, con un día gratis por cada semana.
 4. Pocas campers, bien cuidadas: elegir es fácil, al contrario que con 40 modelos.
+
+## Campers de 4 plazas en temporada alta (julio y agosto) · Málaga y Andalucía
+
+| Empresa | Zona | Precio/día alta | Condiciones |
+|---|---|---|---|
+| Boutique Autocaravana | Málaga | 132 € | Autocaravana, mínimo 7 días, +90 € kit menaje y cama |
+| BeFree | Málaga | 135 € | Mínimo 10 días |
+| Particular (Milanuncios) | Málaga | 140 € | — |
+| EasyCamper | Sevilla | 140 € | Mínimo 7 días (tarifa antigua) |
+| Vanvango (Benivan 4 personas) | Málaga | 150 € en media; alta más cara | Mínimo 3 días |
+| Furgocasa | España | 155 € | — |
+| M3 Caravaning (Confort 4) | España | 185–190 € | Mínimo 4 días, +60 € entrega |
+| Camplify (particulares) | Málaga | 123–202 € | Variable |
+
+**Decisión:** Ginevra en temporada extra a **140 €/día** (antes 150 €). Con el 7.º día gratis,
+una semana sale a 840 € (120 €/día reales), por debajo de toda la competencia sin kit obligatorio
+ni mínimo de 10 días. Miami y Capri se quedan en 100 €/día en temporada extra.
