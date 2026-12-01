@@ -1,0 +1,49 @@
+<script>
+(function(){
+var P={miami:{n:'Camper Miami',pax:2,img:'IMGMIAMI',p:{baja:80,media:90,alta:95,extra:100},url:'/camper-miami/'},
+       ginevra:{n:'Camper Ginevra',pax:4,img:'IMGGINEVRA',p:{baja:115,media:125,alta:135,extra:140},url:'/alquiler-camper-ginevra/'},
+       capri:{n:'Camper Capri',pax:2,img:'IMGCAPRI',p:{baja:80,media:90,alta:95,extra:100},url:'/alquiler-camper-capri/'}};
+var MIN={baja:2,media:3,alta:5,extra:7},SN={baja:'baja',media:'media',alta:'alta',extra:'extra'},SO=['baja','media','alta','extra'];
+var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var R=[['2026-12-04','2026-12-08','media','puente de diciembre'],['2026-12-18','2026-12-31','media','Navidad'],['2027-01-01','2027-01-06','media','Año Nuevo y Reyes'],['2027-02-26','2027-03-01','media','puente del Día de Andalucía'],['2027-03-19','2027-03-28','alta','Semana Santa'],['2027-04-30','2027-06-17','media','puente de mayo y primavera'],['2027-06-18','2027-07-15','alta','inicio del verano'],['2027-07-16','2027-08-31','extra','verano y Feria de Málaga'],['2027-09-01','2027-09-15','alta','septiembre'],['2027-09-16','2027-11-01','media','otoño y puentes'],['2027-12-03','2027-12-08','media','puente de diciembre'],['2027-12-17','2027-12-31','media','Navidad']];
+var HOL={'2027-01-01':'Año Nuevo','2027-01-06':'Reyes','2027-03-01':'Día de Andalucía','2027-03-25':'Jueves Santo','2027-03-26':'Viernes Santo','2027-05-01':'Fiesta del Trabajo','2027-08-16':'Asunción','2027-08-19':'Festivo local de Málaga','2027-09-08':'Virgen de la Victoria','2027-10-12':'Fiesta Nacional','2027-11-01':'Todos los Santos','2027-12-06':'Constitución','2027-12-08':'Inmaculada','2027-12-25':'Navidad'};
+function pad(n){return(n<10?'0':'')+n}function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])}
+function season(d){var k=iso(d);for(var i=0;i<R.length;i++)if(k>=R[i][0]&&k<=R[i][1])return R[i][2];return 'baja'}
+function eur(n){n=Math.round(n*100)/100;return n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €'}
+function link(v,a,b){var x=P[v].url;if(!a)return x;return x+'?wpbs-start-year='+a.getFullYear()+'&wpbs-start-month='+(a.getMonth()+1)+'&wpbs-selection-start='+iso(a)+(b?'&wpbs-selection-end='+iso(b):'')+'#reserva'}
+var $=function(id){return document.getElementById(id)};
+var st={v:'miami',m:(function(){var d=new Date();return d.getFullYear()===2027?d.getMonth():0})()};
+function mix(m){var c={},n=new Date(2027,m+1,0).getDate();for(var d=1;d<=n;d++){var s=season(new Date(2027,m,d));c[s]=(c[s]||0)+1}return c}
+function dom(m){var c=mix(m),b=null;SO.forEach(function(s){if(c[s]&&(!b||c[s]>=c[b]))b=s});return b}
+function board(){
+ var vans=$('tp-vans'),months=$('tp-months');if(!vans)return;
+ vans.innerHTML=['miami','ginevra','capri'].map(function(v){var x=P[v];return '<button type="button" class="tp-van" role="radio" aria-checked="'+(v===st.v)+'" data-v="'+v+'"><img src="'+x.img+'" alt=""><span><b>'+x.n.replace('Camper ','')+'</b><small>'+x.pax+' plazas · desde '+x.p.baja+' €</small></span></button>'}).join('');
+ months.innerHTML=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'].map(function(t,m){return '<button type="button" class="tp-m" role="radio" aria-checked="'+(m===st.m)+'" data-m="'+m+'">'+t+'<i class="sz-'+dom(m)+'"></i></button>'}).join('');
+ var x=P[st.v],c=mix(st.m),ss=SO.filter(function(s){return c[s]}),ps=ss.map(function(s){return x.p[s]}),lo=Math.min.apply(null,ps),hi=Math.max.apply(null,ps);
+ var notes=[];R.forEach(function(r){var a=parse(r[0]),b=parse(r[1]);if(a.getFullYear()===2027&&(a.getMonth()===st.m||b.getMonth()===st.m))notes.push(r[3])});
+ var hols=Object.keys(HOL).filter(function(k){return parse(k).getMonth()===st.m}).map(function(k){return parse(k).getDate()+' · '+HOL[k]});
+ var first=new Date(2027,st.m,1),off=(first.getDay()+6)%7,n=new Date(2027,st.m+1,0).getDate(),g='';for(var i=0;i<off;i++)g+='<span></span>';
+ for(var d=1;d<=n;d++){var dt=new Date(2027,st.m,d);g+='<span class="sz-'+season(dt)+(HOL[iso(dt)]?' hol':'')+'">'+d+'</span>'}
+ var minD=Math.min.apply(null,ss.map(function(s){return MIN[s]}));
+ $('tp-result').innerHTML='<div class="tp-r-main"><h3>'+x.n+' en '+MES[st.m]+' de 2027</h3><p class="tp-r-price">'+(lo===hi?lo+' €':lo+'–'+hi+' €')+' <small>al día</small></p><div class="tp-r-tags">'+ss.map(function(s){return '<span class="sz-'+s+'">Temporada '+SN[s]+' · '+c[s]+' días</span>'}).join('')+'</div><p class="tp-r-week">Una semana desde <b>'+eur(lo*6)+'</b> <span style="color:var(--muted);font-weight:600">(7 días con 1 gratis)</span></p><p class="hint">'+(notes.length?'Incluye: '+notes.filter(function(v,i,a){return a.indexOf(v)===i}).join(', ')+'. ':'')+'Mínimo '+minD+' días.'+(hols.length?' Festivos: '+hols.join(', ')+'.':'')+'</p><div><a class="btn btn-amber" href="'+link(st.v,new Date(2027,st.m,1))+'">Ver fechas libres en '+MES[st.m]+' →</a></div></div><div class="tp-mini"><div class="tp-mini-w"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="tp-mini-g">'+g+'</div></div>';
+ var sl=$('tp-season-lead');if(sl)sl.textContent='Precio por día de la '+x.n+'. Toca otra camper arriba para ver la suya.';
+ var sc=$('tp-seasons');if(sc)sc.innerHTML=SO.map(function(s,i){return '<article class="tp-s s'+(i+1)+'"><h3>Temporada '+SN[s]+'</h3><p class="p">'+x.p[s]+' € <small>/día</small></p><p class="when">'+{baja:'Invierno y abril después de Semana Santa',media:'Primavera, otoño, puentes y Navidad',alta:'Semana Santa, inicio del verano y septiembre',extra:'Pleno verano y Feria de Málaga'}[s]+'</p><span class="min">Mínimo '+MIN[s]+' días</span><p class="wk">7 días: '+eur(x.p[s]*6)+'</p></article>'}).join('');
+}
+function calc(){
+ var v=$('c-van').value,x=P[v],f=$('c-from').value,t=$('c-to').value,err=$('c-err');err.hidden=true;$('c-go').href=link(v);
+ function clear(){$('c-total').textContent='—';$('c-lines').innerHTML='';$('c-pp').textContent=''}
+ if(!f||!t){clear();return}var a=parse(f),b=parse(t),n=Math.round((b-a)/864e5)+1,mn=MIN[season(a)];
+ if(n<mn){err.textContent='En temporada '+season(a)+' el alquiler mínimo es de '+mn+' días.';err.hidden=false;clear();return}
+ var base=0;for(var d=new Date(a),i=0;i<n;i++,d.setDate(d.getDate()+1))base+=x.p[season(d)];
+ var disc=n>=7?Math.round(base/7*100)/100:0,tot=base-disc;
+ $('c-lines').innerHTML='<div><span>Alquiler '+x.n.replace('Camper ','')+' · '+n+' días</span><span>'+eur(base)+'</span></div>'+(disc?'<div class="neg"><span>'+(Math.floor(n/7)===1?'1 día gratis incluido':Math.floor(n/7)+' días gratis incluidos')+'</span><span>−'+eur(disc)+'</span></div>':'');
+ $('c-total').textContent=eur(tot);$('c-pp').textContent='≈ '+eur(Math.round(tot/n/x.pax))+' por persona y día ('+x.pax+' personas)';$('c-go').href=link(v,a,b);
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b){st.v=b.dataset.v;$('c-van').value=st.v;board();calc();return}
+ var m=e.target.closest('[data-m]');if(m){st.m=+m.dataset.m;board()}});
+['c-van','c-from','c-to'].forEach(function(id){var el=$(id);if(el)el.addEventListener('change',calc)});
+var a=new Date();a.setDate(a.getDate()+30);var b=new Date(a);b.setDate(b.getDate()+6);if($('c-from')){$('c-from').value=iso(a);$('c-to').value=iso(b)}
+board();if($('c-van'))calc();
+})();
+</script>
