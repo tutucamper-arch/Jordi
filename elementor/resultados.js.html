@@ -1,0 +1,20 @@
+<script>/* Resultados del buscador con las tarjetas de "Nuestras 3 campers" */
+(function(){
+ function key(h){return /miami/i.test(h)?'miami':/ginevra/i.test(h)?'ginevra':/capri/i.test(h)?'capri':null}
+ function enh(){
+  document.querySelectorAll('.tc-booker .wpbs_s-search-widget-results').forEach(function(wrap){
+   var res=wrap.querySelectorAll('.wpbs_s-search-widget-result:not(.tc-res-card)');
+   res.forEach(function(r){
+    var a=r.querySelector('a[href]');if(!a)return;var h=a.getAttribute('href'),k=key(h);if(!k)return;
+    var src=[].filter.call(document.querySelectorAll('article.van'),function(v){var l=v.querySelector('a[href]');return l&&key(l.getAttribute('href'))===k})[0];
+    if(!src)return;
+    var c=src.cloneNode(true);c.querySelectorAll('a[href]').forEach(function(x){x.setAttribute('href',h)});
+    var b=c.querySelector('.van-foot .btn,.van-foot a');if(b)b.textContent='Reservar estas fechas';
+    c.insertAdjacentHTML('afterbegin','<span class="tc-free">✓ Libre en tus fechas</span>');
+    var w=document.createElement('div');w.className='tcp';w.appendChild(c);
+    r.innerHTML='';r.appendChild(w);r.classList.add('tc-res-card');
+   });
+  });
+ }
+ enh();new MutationObserver(enh).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
