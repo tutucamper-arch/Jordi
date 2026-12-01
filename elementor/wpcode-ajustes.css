@@ -12,3 +12,18 @@
 
 /* 4. WhatsApp flotante: por encima de la barra amarilla en móvil */
 @media(max-width:767px){.joinchat{--bottom:92px!important;--sep:14px!important;--s:50px!important}}
+/* 5. Calendario: leyenda dentro de la caja (evita que la página se mueva de lado) */
+.tcp-bk .wpbs-container .wpbs-calendars-wrapper{padding:0!important;margin:0!important;width:100%!important}
+.tcp-bk .wpbs-container .wpbs-legend{position:static!important;width:100%!important;max-width:100%!important;display:flex!important;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px!important;padding:0!important;float:none!important}
+.tcp-bk .wpbs-container .wpbs-legend .wpbs-legend-item{display:flex!important;align-items:center;gap:6px;width:auto!important;float:none!important;margin:0!important}
+.tcp-bk .wpbs-container .wpbs-legend .wpbs-legend-item .wpbs-legend-item-icon{width:16px!important;height:16px!important;position:relative!important;border-radius:4px;overflow:hidden;flex:none}
+/* 6. Móvil: nombre del mes entero, extras y código de descuento */
+.tcp-bk .wpbs-container .wpbs-calendar .wpbs-calendar-header select,.tcp-bk .wpbs-container .wpbs-calendar .wpbs-calendar-header .wpbs-calendar-header-navigation-month-name{min-width:0!important;font-size:16px!important;padding:0 2px!important;overflow:visible!important}
+.tcp-bk .wpbs-container .wpbs-calendar .wpbs-calendar-header .wpbs-select-container{min-width:0!important;flex:1 1 auto!important}
+@media(max-width:420px){.tcp-bk .wpbs-container .wpbs-calendar .wpbs-calendar-header .wpbs-prev,.tcp-bk .wpbs-container .wpbs-calendar .wpbs-calendar-header .wpbs-next{width:36px!important;height:36px!important;min-height:36px!important}.tcp-bk .wpbs-container .wpbs-calendar .wpbs-calendar-header select{font-size:15px!important}}
+.tcp-bk .wpbs-main-wrapper .wpbs-form-container .wpbs-form-field.wpbs-form-field-product_checkbox .wpbs-form-field-input label{position:relative!important;min-height:48px!important;height:auto!important;padding:12px 14px 12px 44px!important;line-height:1.3!important;font-size:15px!important}
+.tcp-bk .wpbs-main-wrapper .wpbs-form-container .wpbs-form-field.wpbs-form-field-product_checkbox .wpbs-form-field-input label span{position:absolute!important;left:14px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}
+.tcp-bk .wpbs-form-container .wpbs-form-field-coupon input::placeholder{font-size:14px}
+.tcp-bk .wpbs-main-wrapper .wpbs-container .wpbs-calendars .wpbs-calendar .wpbs-calendar-header .wpbs-calendar-header-navigation .wpbs-select-container{flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;position:static!important;left:auto!important;right:auto!important}
+.tcp-bk .wpbs-main-wrapper .wpbs-container .wpbs-calendars .wpbs-calendar .wpbs-calendar-header .wpbs-calendar-header-navigation .wpbs-select-container select{width:100%!important;padding:0 2px!important;font-size:16px!important}
+.tcp-bk .wpbs-main-wrapper .wpbs-container .wpbs-calendars .wpbs-calendar .wpbs-calendar-header .wpbs-calendar-header-navigation{padding:0!important;margin:0!important;width:100%!important}
