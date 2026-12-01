@@ -1,29 +1,37 @@
-<script>/* Resultados del buscador con las tarjetas de "Nuestras 3 campers" */
+<script>/* Resultados del buscador con las tarjetas de "Nuestras 3 campers", en un bloque propio que no borra el plugin */
 (function(){
- function key(h){h=h||'';return /miami/i.test(h)?'miami':/ginevra/i.test(h)?'ginevra':/capri|barcelona/i.test(h)?'capri':null}
- function enh(){
-  document.querySelectorAll('.tc-booker .wpbs_s-search-widget-results').forEach(function(wrap){
-   var res=wrap.querySelectorAll('.wpbs_s-search-widget-result:not(.tc-res-card)');
-   res.forEach(function(r){
-    var a=r.querySelector('a[href]');if(!a)return;var h=a.getAttribute('href'),t=(a.getAttribute('title')||'')+' '+r.textContent,k=key(h)||key(t);if(!k)return;
-    var src=[].filter.call(document.querySelectorAll('article.van'),function(v){var l=v.querySelector('a[href]');return l&&key(l.getAttribute('href'))===k})[0];
-    if(!src)return;
-    var c=src.cloneNode(true);c.querySelectorAll('a[href]').forEach(function(x){x.setAttribute('href',h)});
-    var b=c.querySelector('.van-foot .btn,.van-foot a');if(b)b.textContent='Reservar estas fechas';
-    c.insertAdjacentHTML('afterbegin','<span class="tc-free">✓ Libre en tus fechas</span>');
-    var w=document.createElement('div');w.className='tcp';w.appendChild(c);
-    r.innerHTML='';r.appendChild(w);r.classList.add('tc-res-card');
-   });
-  });
- }
- function rest(){
-  var found={},cards=document.querySelectorAll('.tc-booker .tc-res-card article.van');if(!cards.length)return;
-  cards.forEach(function(v){var l=v.querySelector('a[href]');var k=key(v.querySelector('h3')&&v.querySelector('h3').textContent);if(k)found[k]=1});
-  var all=[].filter.call(document.querySelectorAll('article.van'),function(v){return !v.closest('.tc-booker')});if(!all.length)return;
-  var shown=0;all.forEach(function(v){var k=key(v.querySelector('h3')&&v.querySelector('h3').textContent);
+ function key(t){t=t||'';return /miami/i.test(t)?'miami':/ginevra/i.test(t)?'ginevra':/capri|barcelona/i.test(t)?'capri':null}
+ var last='';
+ function srcCards(){return [].filter.call(document.querySelectorAll('article.van'),function(v){return !v.closest('.tc-own')})}
+ function run(){
+  var bk=document.querySelector('.tc-booker');if(!bk)return;
+  var wrap=bk.querySelector('.wpbs_s-search-widget-results-wrap');
+  var items=bk.querySelectorAll('.wpbs_s-search-widget-results .wpbs_s-search-widget-result');
+  var list=[];[].forEach.call(items,function(r){var a=r.querySelector('a[href]');if(!a)return;var k=key(a.getAttribute('href'))||key((a.getAttribute('title')||'')+' '+r.textContent);if(k&&!list.some(function(x){return x.k==k}))list.push({k:k,h:a.getAttribute('href')})});
+  var own=bk.querySelector('.tc-own');
+  if(!list.length){
+   /* el plugin dice que no hay ninguna libre: quitamos lo nuestro y dejamos su mensaje */
+   if(own&&wrap&&wrap.textContent.trim()&&!items.length){own.remove();bk.classList.remove('tc-has-own');last='';restore()}
+   return}
+  var sig=list.map(function(x){return x.k+x.h}).join('|');if(sig===last&&own)return;last=sig;
+  if(!own){own=document.createElement('div');own.className='tc-own tcp';var w=bk.querySelector('.wpbs_s-search-widget');(w||bk).insertAdjacentElement('afterend',own)}
+  var html='<h2 class="tc-own-h">Libres en tus fechas</h2><div class="vans tc-own-grid">';
+  var src=srcCards();
+  list.forEach(function(x){var s=src.filter(function(v){return key(v.querySelector('h3')&&v.querySelector('h3').textContent)===x.k})[0];if(!s)return;
+   var c=s.cloneNode(true);c.classList.remove('tc-busy');var bt=c.querySelector('.tc-busy-tag');if(bt)bt.remove();c.style.display='';
+   c.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('href',x.h)});
+   var b=c.querySelector('.van-foot .btn,.van-foot a');if(b)b.textContent='Reservar estas fechas';
+   c.insertAdjacentHTML('afterbegin','<span class="tc-free">✓ Libre en tus fechas</span>');html+=c.outerHTML});
+  own.innerHTML=html+'</div>';bk.classList.add('tc-has-own');
+  /* abajo: esconder las que ya salen arriba y marcar las ocupadas */
+  var found={};list.forEach(function(x){found[x.k]=1});var shown=0;
+  src.forEach(function(v){var k=key(v.querySelector('h3')&&v.querySelector('h3').textContent);
    if(found[k]){v.style.display='none'}else{v.style.display='';shown++;v.classList.add('tc-busy');if(!v.querySelector('.tc-busy-tag'))v.insertAdjacentHTML('afterbegin','<span class="tc-busy-tag">Ocupada en esas fechas</span>')}});
-  var sec=all[0].closest('.e-con.e-parent')||all[0].closest('section');if(sec)sec.style.display=shown?'':'none';
+  var sec=src[0]&&src[0].closest('.e-con.e-parent');
+  if(sec){sec.style.display=shown?'':'none';var hd=sec.previousElementSibling;if(hd&&/campers en M/i.test(hd.textContent)&&!hd.querySelector('.tc-booker')){hd.style.display=shown?'':'none';var h=hd.querySelector('h2');if(h&&shown){h.dataset.orig=h.dataset.orig||h.innerHTML;h.innerHTML='Ocupadas en esas fechas'}}}
  }
- function run(){enh();rest()}
- run();var busy=0;new MutationObserver(function(){if(busy)return;busy=1;setTimeout(function(){run();busy=0},50)}).observe(document.documentElement,{childList:true,subtree:true});
+ function restore(){srcCards().forEach(function(v){v.style.display='';v.classList.remove('tc-busy');var t=v.querySelector('.tc-busy-tag');if(t)t.remove()});
+  var s=srcCards()[0];var sec=s&&s.closest('.e-con.e-parent');if(sec){sec.style.display='';var hd=sec.previousElementSibling;if(hd){hd.style.display='';var h=hd.querySelector('h2');if(h&&h.dataset.orig)h.innerHTML=h.dataset.orig}}}
+ run();var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
+ setInterval(run,1500);
 })();</script>
