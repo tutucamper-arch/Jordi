@@ -6,3 +6,6 @@
 
 /* 2. Blog: el artículo destacado ya no se monta sobre la cabecera negra */
 .tcp .bl-feat{margin-top:32px!important}
+
+/* 3. Barra negra de arriba: que no se corte en el móvil */
+@media(max-width:767px){.tch-promo{white-space:normal!important;font-size:12px!important;line-height:1.35!important;padding:7px 12px!important;text-align:center}}
