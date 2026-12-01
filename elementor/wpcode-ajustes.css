@@ -9,3 +9,6 @@
 
 /* 3. Barra negra de arriba: que no se corte en el móvil */
 @media(max-width:767px){.tch-promo{white-space:normal!important;font-size:12px!important;line-height:1.35!important;padding:7px 12px!important;text-align:center}}
+
+/* 4. WhatsApp flotante: por encima de la barra amarilla en móvil */
+@media(max-width:767px){.joinchat{--bottom:92px!important;--sep:14px!important;--s:50px!important}}
