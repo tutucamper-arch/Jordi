@@ -237,7 +237,8 @@ for v in ['miami','ginevra','capri']:
 .tcp-bk input[type=text],.tcp-bk input[type=email],.tcp-bk input[type=tel],.tcp-bk select,.tcp-bk textarea{border:1px solid #E5E2DA!important;border-radius:8px!important;background:#F6F4EF!important;min-height:46px;font:600 16px "Figtree",sans-serif!important;width:100%!important;box-sizing:border-box}
 .tcp-bk label{font:700 13px "Figtree",sans-serif!important;color:#4D4A44!important;text-transform:none!important;letter-spacing:0!important}
 .tcp-bk button,.tcp-bk input[type=submit]{background:#F9AE00!important;color:#111!important;border:0!important;border-radius:8px!important;font:800 17px "Figtree",sans-serif!important;text-transform:none!important;letter-spacing:0!important;min-height:52px;cursor:pointer}
-.tcp-bk .wpbs-calendar{border-radius:10px;overflow:hidden}</style>'''
+.tcp-bk .wpbs-calendar{border-radius:10px;overflow:hidden}
+'''+open(HERE+'/reserva.css',encoding='utf8').read()+'''</style>'''+open(HERE+'/reserva.js.html',encoding='utf8').read()
     secs[0]['elements'][0]['settings']['html']=CPCSS+secs[0]['elements'][0]['settings']['html']
     save('camper-'+v,'TutuCamper · '+('Camper '+v.capitalize()),secs,[mbar('#reserva','Ver fechas y reservar','desde '+str(PRICE[v])+' €/día · 7.º día gratis')])
 

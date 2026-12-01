@@ -1,0 +1,6 @@
+<script>(function(){function f(){document.querySelectorAll('.tcp-bk').forEach(function(b){
+ b.querySelectorAll('.wpbs-payment-method-description-stripe').forEach(function(d){if(/Pay with/i.test(d.textContent))d.textContent='Pagas con tarjeta de forma segura. Hoy solo la señal.'});
+ b.querySelectorAll('.wpbs-form-field-coupon input[type=text]').forEach(function(i){if(!i.placeholder)i.placeholder='¿Tienes un código de descuento?'});
+ b.querySelectorAll('.wpbs-coupon-code-button').forEach(function(x){if(/Aplica/i.test(x.textContent))x.textContent='Aplicar'});
+ b.querySelectorAll('.wpbs-form-submit-button button').forEach(function(x){if(/^\s*Enviar\s*$/i.test(x.textContent))x.textContent='Reservar y pagar la señal'});
+})}f();new MutationObserver(function(){clearTimeout(window.__tcbk);window.__tcbk=setTimeout(f,80)}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
