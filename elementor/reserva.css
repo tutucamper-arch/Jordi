@@ -78,3 +78,8 @@
 .tcp-bk .wpbs-form-container .wpbs-form-field-coupon .wpbs-form-field-label{display:none!important}
 .tcp-bk .wpbs-main-wrapper .wpbs-form-container .wpbs-form-field.wpbs-form-field-product_checkbox .wpbs-form-field-input label,.tcp-bk .wpbs-main-wrapper .wpbs-form-container .wpbs-form-field.wpbs-form-field-payment_method .wpbs-form-field-input label{display:flex!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;float:none!important}
 .tcp-bk .wpbs-main-wrapper .wpbs-container .wpbs-date.wpbs-date-today .wpbs-legend-item-icon,.tcp-bk .wpbs-main-wrapper .wpbs-container .wpbs-date.wpbs-date-today:after{border-color:#111!important;outline-color:#111!important}
+/* TutuCamper · ajustes (pegar en WPCode como CSS, en todo el sitio) */
+/* 1. Números del calendario centrados en su casilla */
+.tcp-bk .wpbs-container .wpbs-calendars .wpbs-calendar table tr td .wpbs-date{position:relative!important}
+.tcp-bk .wpbs-container .wpbs-calendars .wpbs-calendar table tr td .wpbs-date-inner{position:absolute!important;inset:0!important;height:auto!important;display:block!important}
+.tcp-bk .wpbs-container .wpbs-calendars .wpbs-calendar table tr td .wpbs-date-inner .wpbs-date-number{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0!important;margin:0!important}
