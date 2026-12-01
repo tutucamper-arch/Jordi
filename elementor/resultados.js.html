@@ -16,5 +16,14 @@
    });
   });
  }
- enh();new MutationObserver(enh).observe(document.documentElement,{childList:true,subtree:true});
+ function rest(){
+  var found={},cards=document.querySelectorAll('.tc-booker .tc-res-card article.van');if(!cards.length)return;
+  cards.forEach(function(v){var l=v.querySelector('a[href]');var k=key(v.querySelector('h3')&&v.querySelector('h3').textContent);if(k)found[k]=1});
+  var all=[].filter.call(document.querySelectorAll('article.van'),function(v){return !v.closest('.tc-booker')});if(!all.length)return;
+  var shown=0;all.forEach(function(v){var k=key(v.querySelector('h3')&&v.querySelector('h3').textContent);
+   if(found[k]){v.style.display='none'}else{v.style.display='';shown++;v.classList.add('tc-busy');if(!v.querySelector('.tc-busy-tag'))v.insertAdjacentHTML('afterbegin','<span class="tc-busy-tag">Ocupada en esas fechas</span>')}});
+  var sec=all[0].closest('.e-con.e-parent')||all[0].closest('section');if(sec)sec.style.display=shown?'':'none';
+ }
+ function run(){enh();rest()}
+ run();var busy=0;new MutationObserver(function(){if(busy)return;busy=1;setTimeout(function(){run();busy=0},50)}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
