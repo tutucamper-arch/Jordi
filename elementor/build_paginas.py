@@ -14,7 +14,7 @@ IMG={'img/hero.webp':U+'2024/03/05032024-_DSC4847.jpg','img/miami.webp':U+'2025/
  'img/malaga-playa.webp':U+'2025/04/3.png','img/ruta-alpes.webp':U+'2025/06/Lago-Oeschinen-1.jpg','img/interior-ginevra.webp':U+'2025/03/IMG_4997.jpg',
  'img/interior-miami.webp':U+'2026/09/miami6.png','img/cama.webp':U+'2026/09/3-1.png','img/cafe.webp':U+'2025/03/23.png','img/logo.png':U+'2024/11/LOGO-TUTU-CAMPER-S-FONS-1.png'}
 LINK={'#camper-miami':'/camper-miami/','#camper-capri':'/alquiler-camper-capri/','#camper-ginevra':'/alquiler-camper-ginevra/','#campers':'/alquiler-de-campers/',
- '#tarifas':'/tarifas/','#creamos-tu-ruta':'/creamos-tu-ruta/','#nosotros':'/sobre-nosotros/','#condiciones-de-alquiler':'/condiciones-de-alquiler/',
+ '#tarifas':'/tarifas/','#creamos-tu-ruta':'/creamos-tu-ruta/','#nosotros':'/nosotros/','#condiciones-de-alquiler':'/condiciones-de-alquiler/',
  '#preguntas-frecuentes':'/condiciones-de-alquiler/','#blog':'/blog/','#inicio':'/','#rutas':'/#rutas','#resultados':'/alquiler-de-campers/'}
 CAL={'miami':('3','2'),'ginevra':('4','3'),'capri':('5','2')}
 URL={'miami':'/camper-miami/','ginevra':'/alquiler-camper-ginevra/','capri':'/alquiler-camper-capri/'}

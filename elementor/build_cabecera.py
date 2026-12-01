@@ -6,7 +6,7 @@ def tpl(title,typ,html):
        'elements':[{'id':uid(),'elType':'widget','widgetType':'html','settings':{'html':html},'elements':[]}],'isInner':False}
     return {'version':'0.4','title':title,'type':typ,'content':[c],'page_settings':[]}
 LOGO='https://tutucamper.com/wp-content/uploads/2024/11/LOGO-TUTU-CAMPER-S-FONS-1.png'
-MENU=[('Campers','/alquiler-de-campers/'),('Tarifas','/tarifas/'),('Creamos tu ruta','/creamos-tu-ruta/'),('Nosotros','/sobre-nosotros/'),('Condiciones','/condiciones-de-alquiler/'),('Blog','/blog/'),('Contacto','/contacto/')]
+MENU=[('Campers','/alquiler-de-campers/'),('Tarifas','/tarifas/'),('Creamos tu ruta','/creamos-tu-ruta/'),('Nosotros','/nosotros/'),('Condiciones','/condiciones-de-alquiler/'),('Blog','/blog/'),('Contacto','/contacto/')]
 css='''<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 .tch{position:sticky;top:0;z-index:999;background:#fff;border-bottom:1px solid #E5E2DA;font-family:"Figtree",system-ui,sans-serif}
@@ -64,7 +64,7 @@ footer='''<style>
 <footer class="tcf"><div class="tcf-in">
 <div><a class="tcf-logo" href="/"><img src="'''+LOGO+'''" alt="TutuCamper" width="391" height="400" loading="lazy"></a><p style="margin:14px 0 0">Alquiler de furgonetas camper en Málaga y la Costa del Sol. Recogida gratis en el aeropuerto. Jordi y Clara, hermanos y viajeros.</p></div>
 <div><p class="h">Campers</p><ul><li><a href="/camper-miami/">Camper Miami · 2 plazas</a></li><li><a href="/alquiler-camper-ginevra/">Camper Ginevra · 4 plazas</a></li><li><a href="/alquiler-camper-capri/">Camper Capri · 2 plazas</a></li><li><a href="/tarifas/">Tarifas 2027</a></li></ul></div>
-<div><p class="h">Viajar</p><ul><li><a href="/creamos-tu-ruta/">Creamos tu ruta</a></li><li><a href="/condiciones-de-alquiler/">Condiciones y preguntas</a></li><li><a href="/blog/">Blog de rutas</a></li><li><a href="/sobre-nosotros/">Sobre nosotros</a></li></ul></div>
+<div><p class="h">Viajar</p><ul><li><a href="/creamos-tu-ruta/">Creamos tu ruta</a></li><li><a href="/condiciones-de-alquiler/">Condiciones y preguntas</a></li><li><a href="/blog/">Blog de rutas</a></li><li><a href="/nosotros/">Sobre nosotros</a></li></ul></div>
 <div><p class="h">Contacto</p><ul><li><a href="https://wa.me/34668536313" target="_blank" rel="noopener">WhatsApp +34 668 536 313</a></li><li>C. del Jalón, 8 · 29004 Málaga</li><li>✈️ Recogida gratis en el aeropuerto</li><li><a href="https://www.instagram.com/tutucamper/" target="_blank" rel="noopener">Instagram</a></li><li><a href="/contacto/">Escríbenos</a></li></ul></div>
 </div>
 <div class="tcf-legal"><span>© 2026 TutuCamper · Alquiler de campers en Málaga</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/politica-de-privacidad/">Privacidad</a> · <a href="/politica-de-cookies/">Cookies</a></span></div>
