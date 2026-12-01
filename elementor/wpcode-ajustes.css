@@ -3,3 +3,6 @@
 .tcp-bk .wpbs-container .wpbs-calendars .wpbs-calendar table tr td .wpbs-date{position:relative!important}
 .tcp-bk .wpbs-container .wpbs-calendars .wpbs-calendar table tr td .wpbs-date-inner{position:absolute!important;inset:0!important;height:auto!important;display:block!important}
 .tcp-bk .wpbs-container .wpbs-calendars .wpbs-calendar table tr td .wpbs-date-inner .wpbs-date-number{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0!important;margin:0!important}
+
+/* 2. Blog: el artículo destacado ya no se monta sobre la cabecera negra */
+.tcp .bl-feat{margin-top:32px!important}
