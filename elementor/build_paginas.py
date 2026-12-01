@@ -64,6 +64,10 @@ def scope(css):
             if ss: out.append(','.join(ss)+'{'+body+'}')
     return '\n'.join(out)
 EXTRA='''
+.e-con.tcp-sec,.e-con.tcp-sec>.e-con-inner{flex-wrap:nowrap!important}.e-con.tcp-sec>.elementor-widget,.e-con.tcp-sec>.e-con-inner>.elementor-widget{width:100%}
+.tcp .view-title{margin:0 0 14px!important}.tcp label.check{display:flex!important;align-items:center;gap:10px;font-size:15px;cursor:pointer}.tcp label.check input{width:22px;height:22px;margin:0!important;flex:none;accent-color:#F7B000}
+@media(max-width:767px){.tcp .cmp{min-width:0!important;font-size:14px}.tcp .cmp th,.tcp .cmp td{padding:10px 6px!important}.tcp .cmp td:first-child{width:34%}}
+@media(max-width:767px){.tcp .kicker,.tcp .van-foot .from,.tcp .cmp th a,.tcp .cpx-zones h3,.tcp [class^=sz-] small,.tcp .tl-labels span,.tcp .field label,.tcp .calc-lbl,.tcp .rdays,.tcp .tl-tag,.tcp .bl-cat,.tcp .tp-mini-w span{font-size:12px!important}.tcp .yrow.ynum span{font-size:10.5px!important}}
 .tcp{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.65;background:transparent}
 .tcp h1,.tcp h2,.tcp h3,.tcp h4{font-family:var(--display);font-stretch:112%;color:inherit;text-transform:none;letter-spacing:-.01em}
 .tcp .faq summary .q{font:inherit!important;letter-spacing:0!important}
@@ -120,7 +124,7 @@ def fix(h,page):
 
 def styles(): return C([HT('<!-- ESTILOS TUTUCAMPER: no borrar este bloque -->\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;600;700;800&display=swap">\n<style>'+EST+'\n'+SCOPED+'</style>'+COMMON+'\n<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+ICO+'</svg>')],'tc-styles')
 def mbar(href,txt,sub): return C([HT('<div class="tc-mbar"><a class="tc-mbar-go" href="'+href+'"><span>'+txt+'</span><small>'+sub+'</small></a></div>')],'tc-mbar-sec')
-def sec(h,cls='',eid=''): return C([HT('<div class="tcp">'+h+'</div>')],'tcp-sec '+cls,eid)
+def sec(h,cls='',eid=''): return C([HT('<div class="tcp">'+h+'</div>')],'tcp-sec e-no-lazyload '+cls,eid)
 
 def page_from_view(key,cls_extra=''):
     v=V[key];secs=[]
@@ -241,7 +245,7 @@ for v in ['miami','ginevra','capri']:
 v=V['campers'];hero=v['parts'][0]['html']
 hero=re.sub(r'<form class="mini-search page-search".*?</form>\s*<p class="err"[^>]*>.*?</p>','',hero,flags=re.S)
 secs=[sec(fix(hero,'campers'))]
-srch=C([CB([HT('<div class="tcp"><h2 style="font-size:1.25rem;margin:0">Busca por fechas y mira cuáles están libres</h2></div>'),SC('[wpbs-search calendars="all" language="auto" title="no" featured_image="yes" starting_price="yes" results_layout="grid" show_results_on_load="no"]')],'tc-booker')],'tc-booker-sec')
+srch=C([CB([HT('<style>.e-con.tc-booker-sec.tc-bk-camp{margin-top:-56px!important}@media(max-width:767px){.e-con.tc-booker-sec.tc-bk-camp{margin-top:-36px!important}}body:has(.tc-bk-camp) .tcp .tf-hero{padding-bottom:110px!important}@media(max-width:767px){body:has(.tc-bk-camp) .tcp .tf-hero{padding-bottom:70px!important}}</style><div class="tcp"><h2 style="font-size:1.25rem;margin:0">Busca por fechas y mira cuáles están libres</h2></div>'),SC('[wpbs-search calendars="all" language="auto" title="no" featured_image="yes" starting_price="yes" results_layout="grid" show_results_on_load="no"]')],'tc-booker')],'tc-booker-sec tc-bk-camp')
 srch['settings']['content_width']='boxed';srch['settings']['boxed_width']={'unit':'px','size':1240}
 secs.append(srch)
 for it in v['parts'][1]['items']: secs.append(sec('<div class="'+v['parts'][1]['wrap']+'" style="padding-block:24px">'+fix(it,'campers')+'</div>'))

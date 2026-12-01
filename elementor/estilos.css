@@ -354,3 +354,7 @@ body:has(.tc-hero) .entry-header,body:has(.tc-hero) .ast-archive-description{dis
 .tc-usps .tc-usp-hot{margin:0}
 @media(max-width:1024px){.tc-usps{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:767px){.tc-usps{grid-template-columns:1fr 1fr!important}.tc-usps>div{padding:4px 0}.tc-usps .tc-usp-hot{padding:10px 12px}}
+
+/* v10 · revisión: etiquetas del buscador legibles */
+.tc-booker .wpbs_s-search-widget-field label{font-size:12px!important}
+@media(max-width:767px){.tc-usps .tc-usp-hot small{display:block!important;margin-left:0!important}}

@@ -65,7 +65,7 @@ S.append(C([
   T('<p>Las tres se recogen en Málaga. Todas incluyen 150 km al día acumulables, kit de cocina, mesa y sillas exteriores.</p>','tc-lead'),
   C([card('miami','Camper Miami','2 plazas','Cómoda y fácil de conducir. Perfecta para escapadas en pareja.',[('Ducha','a-shower',0),('WC portátil','a-wc',0),('Calefacción','a-flame',1),('Placa solar','a-solar',0),('Cocina','a-stove',0),('Mesa y sillas','a-table',0)],'80 €/día','La más reservada'),
      card('ginevra','Camper Ginevra','4 plazas','Amplia y equipada para viajar en familia o con amigos.',[('Ducha','a-shower',0),('WC portátil','a-wc',0),('Calefacción','a-flame',1),('Placa solar','a-solar',0),('Cocina','a-stove',0),('Literas','a-bed',0)],'115 €/día','Familias'),
-     card('capri','Camper Capri','2 plazas','Placa solar y WC: más autonomía para dormir donde quieras.',[('Agua caliente','a-shower',0),('WC portátil','a-wc',0),('A/A cabina','a-snow',0),('Placa solar','a-solar',0),('Congelador','a-fridge',0),('Cama 1,45 m','a-bed',0)],'80 €/día')],'tc-cards',d='row')
+     card('capri','Camper Capri','2 plazas','Agua caliente y A/A en cabina. Ideal para viajes largos en pareja.',[('Agua caliente','a-shower',0),('WC portátil','a-wc',0),('A/A cabina','a-snow',0),('Placa solar','a-solar',0),('Congelador','a-fridge',0),('Cama 1,45 m','a-bed',0)],'80 €/día')],'tc-cards',d='row')
 ],'tc-sec',boxed=True,inner=False))
 # 4 · Ruta gratis
 S.append(C([

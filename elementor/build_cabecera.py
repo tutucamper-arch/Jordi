@@ -56,6 +56,7 @@ footer='''<style>
 @media(max-width:860px){.tcf-in{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.tcf-in{grid-template-columns:1fr}}
 @media(min-width:768px){.tcf{padding-bottom:48px}}
+@media(max-width:767px){.tcf ul{gap:0}.tcf ul a,.tcf-legal a{display:inline-block;padding:11px 0;min-height:44px;box-sizing:border-box}.tcf-legal{font-size:14px}}
 </style>
 <footer class="tcf"><div class="tcf-in">
 <div><a class="tcf-logo" href="/"><img src="'''+LOGO+'''" alt="TutuCamper" width="391" height="400" loading="lazy"></a><p style="margin:14px 0 0">Alquiler de furgonetas camper en Málaga y la Costa del Sol. Recogida gratis en el aeropuerto. Jordi y Clara, hermanos y viajeros.</p></div>

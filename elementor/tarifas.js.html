@@ -51,7 +51,7 @@ function board(){
 }
 function selBox(){
  var x=P[st.v];
- if(!st.a)return '<div class="tp-sel">Toca en el calendario tus fechas y te digo el <b>precio total</b> al momento.<div style="margin-top:10px"><a class="btn btn-amber" href="'+link(st.v,new Date(2027,st.m,1))+'">Ver fechas libres en '+MES[st.m]+' →</a></div></div>';
+ if(!st.a)return '<div class="tp-sel">Toca en el calendario tus fechas y te damos el <b>precio total</b> al momento.<div style="margin-top:10px"><a class="btn btn-amber" href="'+link(st.v,new Date(2027,st.m,1))+'">Ver fechas libres en '+MES[st.m]+' →</a></div></div>';
  if(!st.b)return '<div class="tp-sel">Recogida: <b>'+st.a.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})+'</b>. Ahora toca el día de <b>devolución</b>.</div>';
  var n=Math.round((st.b-st.a)/864e5)+1,mn=MIN[season(st.a)];
  var base=0;for(var d=new Date(st.a),i=0;i<n;i++,d.setDate(d.getDate()+1))base+=x.p[season(d)];
