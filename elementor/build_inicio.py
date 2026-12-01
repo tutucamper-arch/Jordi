@@ -1,3 +1,4 @@
+import os
 # Genera la plantilla de Elementor de la página de Inicio de TutuCamper.
 import json, random, string, sys
 random.seed(7)
@@ -47,6 +48,7 @@ S.append(C([C([
 S.append(C([C([
   H('Busca tu camper de alquiler <span>Recogida en Málaga o gratis en el aeropuerto · Ves las campers libres al momento</span>','h2','tc-booker-title'),
   W('shortcode',{'shortcode':'[wpbs-search calendars="all" language="auto" title="no" redirect="https://tutucamper.com/alquiler-de-campers/"]'}),
+  W('html',{'html':open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'booker-ph.js.html'),encoding='utf8').read()}),
  ],'tc-booker'),
  tiles([]) if False else HT('<div class="tc-usps"><div class="tc-usp-hot"><svg class="tc-ico"><use href="#a-plane"/></svg><span>Recogida en el aeropuerto<small>Gratis y a cualquier hora</small></span></div><div><svg class="tc-ico"><use href="#i-route"/></svg><span>Ruta personalizada<small>Gratis con tu reserva</small></span></div><div><svg class="tc-ico"><use href="#i-shield"/></svg><span>Seguro a todo riesgo<small>Viaja tranquilo</small></span></div><div><svg class="tc-ico"><use href="#i-cal"/></svg><span>Cancelación gratis<small>Hasta 60 días antes</small></span></div><div><svg class="tc-ico"><use href="#i-phone"/></svg><span>Asistencia 24 h<small>Durante todo el viaje</small></span></div><div><svg class="tc-ico"><use href="#i-paw"/></svg><span>Pet friendly<small>Tu perro viaja gratis</small></span></div><div><svg class="tc-ico"><use href="#a-people"/></svg><span>Trato directo<small>Hablas con Jordi y Clara</small></span></div></div>')
 ],'tc-booker-sec',boxed=True,inner=False,extra={'_element_id':'reservar'}))
