@@ -23,11 +23,14 @@ css='''<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arc
 .tch-phone small{display:block;font-weight:600;font-size:12px;color:#4D4A44}
 .tch-btn{background:#F9AE00;color:#111!important;text-decoration:none!important;font-weight:800;font-size:15px;padding:13px 20px;border-radius:7px;white-space:nowrap}
 .tch-burger{display:none;width:46px;height:46px;border:1px solid #E5E2DA;border-radius:8px;background:#fff;font-size:22px;cursor:pointer;color:#111;padding:0;text-transform:none}
-.tch-panel{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45)}
+.tch-panel{display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45)}
 .tch-panel.open{display:flex;justify-content:flex-end}
 .tch-panel nav{background:#fff;width:min(340px,86vw);height:100%;padding:24px;display:grid;align-content:start;gap:4px;overflow:auto}
-.tch-panel nav a{font:800 20px "Archivo",sans-serif;color:#1B1B1B!important;text-decoration:none!important;padding:13px 0;border-bottom:1px solid #E5E2DA}
-.tch-panel nav a.tch-btn{margin-top:16px;text-align:center;border:0;font:800 17px "Figtree",sans-serif}
+.tch-panel nav a{font:700 18px "Archivo",sans-serif;letter-spacing:-.005em;color:#1B1B1B!important;text-decoration:none!important;padding:14px 0 14px 14px;border-bottom:1px solid #EEEBE4;border-left:3px solid transparent}
+.tch-panel nav a.on{border-left-color:#F9AE00;color:#000!important}
+.tch-panel nav a.tch-wa{margin-top:10px;text-align:center;border:0;border-radius:8px;background:#25D366;color:#0B2E17!important;font:800 16px "Figtree",sans-serif;padding:13px}
+body:has(.tch-panel.open){overflow:hidden}body:has(.tch-panel.open) .tc-mbar,body:has(.tch-panel.open) .tcp-mbar{display:none!important}
+.tch-panel nav a.tch-btn{margin-top:18px;text-align:center;border:0;font:800 17px "Figtree",sans-serif;padding:14px}
 .tch-close{justify-self:end;background:none;border:0;font-size:26px;cursor:pointer;color:#111}
 @media(max-width:1100px){.tch-nav{display:none}.tch-burger{display:grid;place-items:center}}
 @media(max-width:640px){.tch-phone{display:none}.tch-in{height:68px}.tch-logo img{height:50px}.tch-btn{padding:11px 14px;font-size:14px}.tch-promo{font-size:12.5px}}
@@ -41,10 +44,10 @@ header=css+'''<header class="tch">
 <ul class="tch-nav">'''+links+'''</ul>
 <div class="tch-right"><a class="tch-phone" href="https://wa.me/34668536313" target="_blank" rel="noopener"><small>WhatsApp</small>+34 668 536 313</a><a class="tch-btn" href="/#reservar">Reservar</a><button class="tch-burger" type="button" aria-label="Abrir menú">☰</button></div>
 </div>
-<div class="tch-panel"><nav aria-label="Menú"><button class="tch-close" type="button" aria-label="Cerrar menú">✕</button>'''+plinks+'''<a class="tch-btn" href="/#reservar">Reservar</a></nav></div>
+<div class="tch-panel"><nav aria-label="Menú"><button class="tch-close" type="button" aria-label="Cerrar menú">✕</button>'''+plinks+'''<a class="tch-btn" href="/#reservar">Reservar</a><a class="tch-wa" href="https://wa.me/34668536313" target="_blank" rel="noopener">WhatsApp · 668 536 313</a></nav></div>
 </header>
 <script>(function(){var p=document.querySelector('.tch-panel');document.addEventListener('click',function(e){if(e.target.closest('.tch-burger'))p.classList.add('open');else if(e.target.closest('.tch-close')||e.target===p||e.target.closest('.tch-panel a'))p.classList.remove('open')});
-var path=location.pathname;document.querySelectorAll('.tch-nav a').forEach(function(a){if(path.indexOf(a.getAttribute('href'))===0)a.classList.add('on')})})();</script>'''
+var path=location.pathname;document.querySelectorAll('.tch-nav a,.tch-panel nav a:not(.tch-btn):not(.tch-wa)').forEach(function(a){var h=a.getAttribute('href');if(h==='/'?path==='/':path.indexOf(h)===0)a.classList.add('on')})})();</script>'''
 footer='''<style>
 .tcf{background:#111;color:#A9A9A3;font-family:"Figtree",system-ui,sans-serif;font-size:15px;padding:64px 20px 110px}
 .tcf-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
