@@ -67,7 +67,7 @@ footer='''<style>
 <div><p class="h">Viajar</p><ul><li><a href="/creamos-tu-ruta/">Creamos tu ruta</a></li><li><a href="/condiciones-de-alquiler/">Condiciones y preguntas</a></li><li><a href="/blog/">Blog de rutas</a></li><li><a href="/nosotros/">Sobre nosotros</a></li></ul></div>
 <div><p class="h">Contacto</p><ul><li><a href="https://wa.me/34668536313" target="_blank" rel="noopener">WhatsApp +34 668 536 313</a></li><li>C. del Jalón, 8 · 29004 Málaga</li><li>✈️ Recogida gratis en el aeropuerto</li><li><a href="https://www.instagram.com/tutucamper/" target="_blank" rel="noopener">Instagram</a></li><li><a href="/contacto/">Escríbenos</a></li></ul></div>
 </div>
-<div class="tcf-legal"><span>© 2026 TutuCamper · Alquiler de campers en Málaga</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/politica-de-privacidad/">Privacidad</a> · <a href="/politica-de-cookies/">Cookies</a></span></div>
+<div class="tcf-legal"><span>© 2026 TutuCamper · Alquiler de campers en Málaga</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/politica-de-privacidad/">Privacidad</a> · <a href="/politica-de-cookies-ue/">Cookies</a></span></div>
 </footer>'''
 json.dump(tpl('TutuCamper · Cabecera','header',header),open('paginas/cabecera.json','w',encoding='utf8'),ensure_ascii=False)
 json.dump(tpl('TutuCamper · Pie','footer',footer),open('paginas/pie.json','w',encoding='utf8'),ensure_ascii=False)
