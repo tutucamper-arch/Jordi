@@ -221,7 +221,7 @@ for v in ['miami','ginevra','capri']:
             info=fix(info,v)
             cid,fid_=CAL[v]
             bk=CB([HT('<div class="tcp"><div class="bk-head" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="font-size:1.35rem;margin:0">Reserva tu camper</h2><span style="font-weight:800;color:var(--aqua-ink)">desde '+str(PRICE[v])+' €/día</span></div><p style="color:var(--muted);font-size:.95rem;margin:6px 0 0">Elige el día de recogida y el de devolución en el calendario. Por cada semana, 1 día gratis.</p></div>'),
-                  SC('[wpbs id="'+cid+'" form_id="'+fid_+'" title="no" legend="yes" language="auto"]','tcp-bk'),
+                  SC('[wpbs id="'+cid+'" form_id="'+fid_+'" title="no" legend="yes" language="auto" selection_style="normal"]','tcp-bk'),
                   HT('<div class="tcp"><p class="secure" style="text-align:center;color:var(--muted);font-size:.85rem;font-weight:600">🔒 Pago seguro con tarjeta · Señal del 10 % · Cancelación gratis hasta 60 días antes<br>✈️ Recogida gratis en el aeropuerto a cualquier hora</p></div>')],'tc-bkbox')
             bk['settings']['_element_id']='reserva'
             row=C([CB([HT('<div class="tcp">'+info+'</div>')],'tc-cpinfo'),bk],'tc-cprow');boxed(row,'8','24')
