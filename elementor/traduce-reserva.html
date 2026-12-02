@@ -1,0 +1,10 @@
+<script>
+(function(){
+function t(){document.querySelectorAll('.wpbs-main-wrapper *').forEach(function(e){e.childNodes.forEach(function(n){if(n.nodeType!==3)return;var s=n.nodeValue,o=s;
+s=s.replace(/show price breakdown/i,'ver desglose del precio').replace(/hide price breakdown/i,'ocultar desglose');
+if(/20\d\d/.test(s)||/^\s*From\s*$/.test(s)||/^\s*to\s*$/.test(s)){s=s.replace(/^(\s*)From\b/,'$1Del').replace(/\sto\s/g,' al ').replace(/^(\s*)to(\s*)$/,'$1al$2');}
+if(s!==o)n.nodeValue=s;});});}
+if(document.readyState!=='loading')t();else document.addEventListener('DOMContentLoaded',t);
+new MutationObserver(function(){clearTimeout(window.__tct);window.__tct=setTimeout(t,80);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
