@@ -5,6 +5,6 @@ s=s.replace(/show price breakdown/i,'ver desglose del precio').replace(/hide pri
 if(/20\d\d/.test(s)||/^\s*From\s*$/.test(s)||/^\s*to\s*$/.test(s)){s=s.replace(/^(\s*)From\b/,'$1Del').replace(/\sto\s/g,' al ').replace(/^(\s*)to(\s*)$/,'$1al$2');}
 if(s!==o)n.nodeValue=s;});});}
 if(document.readyState!=='loading')t();else document.addEventListener('DOMContentLoaded',t);
-new MutationObserver(function(){clearTimeout(window.__tct);window.__tct=setTimeout(t,80);}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(function(){if(window.__tct)return;window.__tct=setTimeout(function(){window.__tct=0;t();},120);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>

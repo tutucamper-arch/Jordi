@@ -3,4 +3,4 @@
  b.querySelectorAll('.wpbs-form-field-coupon input[type=text]').forEach(function(i){if(!i.placeholder)i.placeholder='Código de descuento'});
  b.querySelectorAll('.wpbs-coupon-code-button').forEach(function(x){if(/Aplica/i.test(x.textContent))x.textContent='Aplicar'});
  b.querySelectorAll('.wpbs-form-submit-button button').forEach(function(x){if(/^\s*Enviar\s*$/i.test(x.textContent))x.textContent='Reservar y pagar la señal'});
-})}f();new MutationObserver(function(){clearTimeout(window.__tcbk);window.__tcbk=setTimeout(f,80)}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+})}f();new MutationObserver(function(){if(window.__tcbk)return;window.__tcbk=setTimeout(function(){window.__tcbk=0;f()},120)}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
