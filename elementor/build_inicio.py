@@ -124,7 +124,7 @@ ld={'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Qu
 faqhtml+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>'
 biz={'@context':'https://schema.org','@type':'AutoRental','name':'TutuCamper','url':'https://tutucamper.com/','telephone':'+34668536313','image':IMG['hero'],'priceRange':'80 € - 140 € por día',
  'description':'Alquiler de furgonetas camper en Málaga para recorrer la Costa del Sol y Andalucía. Campers de 2 y 4 plazas con ducha, WC, cocina y placa solar.',
- 'address':{'@type':'PostalAddress','streetAddress':'C. del Jalón, 8','addressLocality':'Málaga','postalCode':'29004','addressRegion':'Málaga','addressCountry':'ES'},
+ 'address':{'@type':'PostalAddress','streetAddress':'Parking de Sacaba','addressLocality':'Málaga','addressRegion':'Málaga','addressCountry':'ES'},'geo':{'@type':'GeoCoordinates','latitude':36.67931,'longitude':-4.448612},'hasMap':'https://www.google.com/maps?q=36.67931,-4.448612',
  'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],'opens':'09:00','closes':'20:00'}],
  'areaServed':['Aeropuerto de Málaga','Málaga','Costa del Sol','Torremolinos','Benalmádena','Fuengirola','Mijas','Marbella','Estepona','Nerja','Rincón de la Victoria','Andalucía'],
  'sameAs':['https://www.instagram.com/tutucamper/','https://www.google.com/search?q=TUTU+CAMPER+%7C+Alquiler+de+campers']}
