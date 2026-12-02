@@ -1739,7 +1739,7 @@
      "elType": "widget",
      "widgetType": "text-editor",
      "settings": {
-      "editor": "<p>Precio por día con IVA. Incluye 150 km diarios acumulables, seguro a todo riesgo y asistencia 24 h.</p>",
+      "editor": "<p>Precio por día. Incluye 150 km diarios acumulables, seguro a todo riesgo y asistencia 24 h.</p>",
       "_css_classes": "tc-lead"
      },
      "elements": []

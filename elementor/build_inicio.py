@@ -106,7 +106,7 @@ S.append(C([C([
 # 9 · Precios
 S.append(C([
   K('Tarifas 2027'),H('Precio del alquiler de camper en Málaga, sin costes ocultos','h2','tc-h2'),
-  T('<p>Precio por día con IVA. Incluye 150 km diarios acumulables, seguro a todo riesgo y asistencia 24 h.</p>','tc-lead'),
+  T('<p>Precio por día. Incluye 150 km diarios acumulables, seguro a todo riesgo y asistencia 24 h.</p>','tc-lead'),
   HT('<div class="tc-table"><table><thead><tr><th>Camper</th><th>Baja</th><th>Media</th><th>Alta</th><th>Extra</th></tr></thead><tbody><tr><td><b>Miami</b> · 2 plazas</td><td>80 €</td><td>90 €</td><td>95 €</td><td>100 €</td></tr><tr><td><b>Capri</b> · 2 plazas</td><td>80 €</td><td>90 €</td><td>95 €</td><td>100 €</td></tr><tr><td><b>Ginevra</b> · 4 plazas</td><td>115 €</td><td>125 €</td><td>135 €</td><td>140 €</td></tr></tbody></table></div>'),
   HT('<div class="tc-pcards"><div><b>Miami</b><span>2 plazas</span><ul><li>Baja<b>80 €</b></li><li>Media<b>90 €</b></li><li>Alta<b>95 €</b></li><li>Extra<b>100 €</b></li></ul></div><div><b>Capri</b><span>2 plazas</span><ul><li>Baja<b>80 €</b></li><li>Media<b>90 €</b></li><li>Alta<b>95 €</b></li><li>Extra<b>100 €</b></li></ul></div><div><b>Ginevra</b><span>4 plazas</span><ul><li>Baja<b>115 €</b></li><li>Media<b>125 €</b></li><li>Alta<b>135 €</b></li><li>Extra<b>140 €</b></li></ul></div></div>'),
   C([T('<p><b>Alquila 6 días y el 7.º es gratis</b><br>Ideal para una semana completa de ruta.</p>'),B('Ver tarifas y calcular mi precio',L['tarifas'],'tc-btn-black')],'tc-offer',d='row')

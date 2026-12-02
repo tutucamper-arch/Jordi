@@ -57,7 +57,7 @@ function selBox(){
  var base=0;for(var d=new Date(st.a),i=0;i<n;i++,d.setDate(d.getDate()+1))base+=x.p[season(d)];
  var disc=n>=7?Math.round(base/7*100)/100:0,tot=base-disc,f=function(d){return d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})};
  var warn=n<mn?'<p class="tp-warn">En esas fechas el mínimo es de '+mn+' días.</p>':'';
- return '<div class="tp-sel tp-sel-ok"><div class="tp-sel-l"><span>'+x.n+' · '+f(st.a)+' → '+f(st.b)+' · '+n+' días</span><b>'+eur(tot)+'</b>'+(disc?'<small>Incluye '+(Math.floor(n/7)===1?'1 día gratis':Math.floor(n/7)+' días gratis')+' (−'+eur(disc)+')</small>':'<small>'+(n>=4?'Con 7 días, uno te sale gratis':'Precio total con IVA')+'</small>')+'<small>Hoy pagas solo '+eur(Math.round(tot*10)/100)+' (10 %)</small></div>'+warn+(n<mn?'':'<a class="btn btn-amber" href="'+link(st.v,st.a,st.b)+'">Ver si está libre y reservar →</a>')+'<button type="button" class="tp-reset" data-reset="1">Cambiar fechas</button></div>';
+ return '<div class="tp-sel tp-sel-ok"><div class="tp-sel-l"><span>'+x.n+' · '+f(st.a)+' → '+f(st.b)+' · '+n+' días</span><b>'+eur(tot)+'</b>'+(disc?'<small>Incluye '+(Math.floor(n/7)===1?'1 día gratis':Math.floor(n/7)+' días gratis')+' (−'+eur(disc)+')</small>':'<small>'+(n>=4?'Con 7 días, uno te sale gratis':'Precio total')+'</small>')+'<small>Hoy pagas solo '+eur(Math.round(tot*10)/100)+' (10 %)</small></div>'+warn+(n<mn?'':'<a class="btn btn-amber" href="'+link(st.v,st.a,st.b)+'">Ver si está libre y reservar →</a>')+'<button type="button" class="tp-reset" data-reset="1">Cambiar fechas</button></div>';
 }
 function calc(){
  var v=$('c-van').value,x=P[v],f=$('c-from').value,t=$('c-to').value,err=$('c-err');err.hidden=true;$('c-go').href=link(v);
